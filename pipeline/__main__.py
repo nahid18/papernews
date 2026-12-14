@@ -36,9 +36,43 @@ def month_bounds(month: str, today: date) -> tuple[date, date, bool]:
     return start, end, in_progress
 
 
+MONTH_RE = re.compile(r"20\d\d-(0[1-9]|1[0-2])")
+
+
+def _ym_to_idx(ym: str) -> int:
+    return int(ym[:4]) * 12 + int(ym[5:7]) - 1
+
+
+def _idx_to_ym(idx: int) -> str:
+    return f"{idx // 12}-{idx % 12 + 1:02d}"
+
+
+def expand_months(specs: list[str]) -> list[str]:
+    """Expand '2026-01..2026-10', '2026-01,2026-02', or '2026-11' into sorted unique YYYY-MM strings."""
+    out: list[str] = []
+    for raw in specs:
+        for part in re.split(r"[\s,]+", raw.strip()):
+            if not part:
+                continue
+            if ".." in part:
+                a, b = part.split("..", 1)
+                if not (MONTH_RE.fullmatch(a) and MONTH_RE.fullmatch(b)):
+                    raise ValueError(f"Invalid month range '{part}', expected YYYY-MM..YYYY-MM")
+                ia, ib = _ym_to_idx(a), _ym_to_idx(b)
+                if ia > ib:
+                    raise ValueError(f"Month range '{part}' is reversed")
+                out.extend(_idx_to_ym(i) for i in range(ia, ib + 1))
+            else:
+                if not MONTH_RE.fullmatch(part):
+                    raise ValueError(f"Invalid month '{part}', expected YYYY-MM")
+                out.append(part)
+    # Deduplicate while preserving chronological order
+    return sorted(set(out))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build PaperNews multi-feed lists.")
-    ap.add_argument("--month", action="append", help="YYYY-MM to build (repeatable; default: prev if needed + current)")
+    ap.add_argument("--month", action="append", help="YYYY-MM, comma list, or range YYYY-MM..YYYY-MM")
     ap.add_argument("--skip-statgen", action="store_true", help="Do not sync upstream StatGenPapers")
     ap.add_argument("--skip-custom", action="store_true", help="Do not build custom feeds (funcgen, compbio)")
     args = ap.parse_args()
@@ -56,10 +90,10 @@ def main() -> None:
         return
 
     today = date.today()
-    months = args.month or default_months(today)
-    for m in months:
-        if not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", m):
-            ap.error(f"Invalid --month '{m}', expected YYYY-MM")
+    try:
+        months = expand_months(args.month) if args.month else default_months(today)
+    except ValueError as exc:
+        ap.error(str(exc))
 
     custom_feeds = [f for f in cfg.get("feeds", []) if f.get("mode") == "custom"]
     if not custom_feeds:
