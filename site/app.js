@@ -1,9 +1,6 @@
-// PaperNews frontend: HN-style multi-feed viewer backed by static JSON + Cloudflare KV (with localStorage fallback).
+// PaperNews frontend: minimal HN-style multi-feed paper reader.
 
-const LS_STATE = "papernews_local_state_v1";
-const LS_KEY = "papernews_write_key";
 const LS_THEME = "papernews_theme";
-
 const $ = (sel, root = document) => root.querySelector(sel);
 
 const ctx = {
@@ -14,11 +11,8 @@ const ctx = {
   indices: new Map(),       // feedId -> [months]
   monthCache: new Map(),    // "feedId/YYYY-MM" -> json
   tagsTsvCache: new Map(),  // feedId -> Map(doi -> [tags])
-  userState: { likes: {}, tags: {}, added: {} },
-  kvAvailable: false,
-  authRequired: false,
-  sortMode: "score",        // "score" | "saved" | "date"
-  viewMode: "month",        // "month" | "saved" | "search"
+  sortMode: "score",        // "score" | "date"
+  viewMode: "month",        // "month" | "search"
 };
 
 function toast(msg) {
@@ -26,60 +20,7 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove("show"), 2200);
-}
-
-function getWriteKey() {
-  return localStorage.getItem(LS_KEY) || "";
-}
-
-function loadLocalState() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(LS_STATE) || "null");
-    if (parsed && typeof parsed === "object") {
-      return { likes: parsed.likes || {}, tags: parsed.tags || {}, added: parsed.added || {} };
-    }
-  } catch {}
-  return { likes: {}, tags: {}, added: {} };
-}
-
-function saveLocalState() {
-  localStorage.setItem(LS_STATE, JSON.stringify(ctx.userState));
-}
-
-async function persistAction(payload) {
-  // Always update local cache immediately for snappy offline/local experience
-  saveLocalState();
-  if (!ctx.kvAvailable) return true;
-
-  const headers = { "content-type": "application/json" };
-  const key = getWriteKey();
-  if (key) headers["authorization"] = `Bearer ${key}`;
-
-  try {
-    const r = await fetch("/api/state", { method: "POST", headers, body: JSON.stringify(payload) });
-    if (r.status === 401) {
-      toast("Key required");
-      $("#key-panel").hidden = false;
-      return false;
-    }
-    if (!r.ok) {
-      const err = await r.json().catch(() => ({}));
-      toast(err.error || `Save failed (${r.status})`);
-      return false;
-    }
-    const updated = await r.json();
-    ctx.userState = {
-      likes: updated.likes || {},
-      tags: updated.tags || {},
-      added: updated.added || {},
-    };
-    saveLocalState();
-    return true;
-  } catch {
-    toast("Saved locally (offline)");
-    return false;
-  }
+  toast._t = setTimeout(() => el.classList.remove("show"), 2000);
 }
 
 async function fetchJson(url) {
@@ -151,7 +92,7 @@ function normalizeMonthPapers(feedId, month, data) {
 
   for (const p of data.papers || []) {
     seen.add(p.id);
-    items.push({ ...p, _feed: feedId, _month: month, _added: false, _own: false });
+    items.push({ ...p, _feed: feedId, _month: month, _added: false });
   }
 
   // Upstream added_papers (e.g., StatGenPapers community additions)
@@ -174,50 +115,15 @@ function normalizeMonthPapers(feedId, month, data) {
       _feed: feedId,
       _month: month,
       _added: true,
-      _own: false,
-    });
-  }
-
-  // Personal user-added papers from KV / localStorage
-  const userAdded = ctx.userState.added?.[feedId]?.[month] || {};
-  for (const [sid, ap] of Object.entries(userAdded)) {
-    if (seen.has(sid)) continue;
-    seen.add(sid);
-    items.push({
-      id: sid,
-      doi: ap.doi || "",
-      url: ap.url || "",
-      title: ap.title || "",
-      authors: ap.authors || [],
-      journal: ap.journal || "Added",
-      venue_name: ap.journal || "Added",
-      date: ap.date || month,
-      abstract: ap.abstract || "",
-      short_name: ap.short_name || sid,
-      p_pick: null,
-      _feed: feedId,
-      _month: month,
-      _added: true,
-      _own: true,
     });
   }
 
   return items;
 }
 
-function isLiked(feedId, paperId) {
-  return Boolean(ctx.userState.likes?.[feedId]?.[paperId]);
-}
-
-function totalSavedCount(feedId) {
-  return Object.keys(ctx.userState.likes?.[feedId] || {}).length;
-}
-
 function applyAccent(feedObj) {
   const id = feedObj?.id || ctx.feed || "funcgen";
   document.documentElement.dataset.feed = id;
-  // Clear any inline override so light/dark CSS variables per data-feed take full effect
-  document.documentElement.style.removeProperty("--accent");
 }
 
 function renderFeedTabs() {
@@ -257,11 +163,6 @@ function formatAuthorsShort(authors) {
 
 function sortPapers(papers) {
   return [...papers].sort((a, b) => {
-    if (ctx.sortMode === "saved") {
-      const la = isLiked(a._feed, a.id) ? 1 : 0;
-      const lb = isLiked(b._feed, b.id) ? 1 : 0;
-      if (la !== lb) return lb - la;
-    }
     if (ctx.sortMode === "date") {
       return (b.date || "").localeCompare(a.date || "");
     }
@@ -282,7 +183,6 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
   const ordered = sortPapers(papers);
   currentRendered = ordered;
 
-  // Fetch any needed tags.tsv BEFORE touching the DOM to avoid empty-list flash
   const tagsMapCache = new Map();
   if (ordered.length) {
     const uniqueFeeds = [...new Set(ordered.map((p) => p._feed))];
@@ -292,7 +192,7 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
   if (!ordered.length) {
     listEl.replaceChildren();
     emptyEl.hidden = false;
-    emptyEl.textContent = ctx.viewMode === "saved" ? "No saved papers yet." : "No papers found.";
+    emptyEl.textContent = "No papers found.";
     return;
   }
   emptyEl.hidden = true;
@@ -300,19 +200,6 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
   const frag = document.createDocumentFragment();
   for (const p of ordered) {
     const node = tpl.content.firstElementChild.cloneNode(true);
-    const upBtn = $(".up", node);
-    const liked = isLiked(p._feed, p.id);
-    upBtn.setAttribute("aria-pressed", String(liked));
-    upBtn.addEventListener("click", async () => {
-      const next = !isLiked(p._feed, p.id);
-      ctx.userState.likes[p._feed] ||= {};
-      if (next) ctx.userState.likes[p._feed][p.id] = new Date().toISOString().slice(0, 10);
-      else delete ctx.userState.likes[p._feed][p.id];
-      upBtn.setAttribute("aria-pressed", String(next));
-      updateSavedBadge();
-      await persistAction({ action: "toggle_like", feed: p._feed, id: p.id, liked: next });
-      if (ctx.viewMode === "saved" && !next) renderSavedView();
-    });
 
     const titleA = $(".title", node);
     titleA.textContent = p.title;
@@ -333,29 +220,15 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
       const sp = document.createElement("span");
       sp.className = "tag match";
       sp.textContent = term;
-      sp.title = "Watch-term match";
       badges.append(sp);
     }
     const curatedTags = tagsMapCache.get(p._feed)?.get((p.doi || "").toLowerCase()) || [];
-    const personalTags = ctx.userState.tags?.[p._feed]?.[p.id] || [];
-    for (const t of new Set([...curatedTags, ...personalTags])) {
+    for (const t of new Set(curatedTags)) {
       const sp = document.createElement("span");
       sp.className = "tag";
       sp.textContent = t;
       badges.append(sp);
     }
-
-    $(".tag-btn", node).addEventListener("click", async () => {
-      const existing = (ctx.userState.tags?.[p._feed]?.[p.id] || []).join(", ");
-      const input = prompt("Personal tags (comma-separated):", existing);
-      if (input === null) return;
-      const tags = input.split(",").map((s) => s.trim()).filter(Boolean);
-      ctx.userState.tags[p._feed] ||= {};
-      if (tags.length) ctx.userState.tags[p._feed][p.id] = tags;
-      else delete ctx.userState.tags[p._feed][p.id];
-      await persistAction({ action: "set_tags", feed: p._feed, id: p.id, tags });
-      refreshCurrentView();
-    });
 
     const metaParts = [];
     const authStr = formatAuthorsShort(p.authors);
@@ -392,18 +265,6 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
       }
     });
 
-    if (p._own) {
-      const rem = $(".remove-own", node);
-      rem.hidden = false;
-      rem.addEventListener("click", async (e) => {
-        e.preventDefault();
-        if (!confirm(`Remove "${p.title}"?`)) return;
-        delete ctx.userState.added?.[p._feed]?.[p._month]?.[p.id];
-        await persistAction({ action: "remove_paper", feed: p._feed, month: p._month, sid: p.id });
-        refreshCurrentView();
-      });
-    }
-
     if (p._added) $(".added-icon", node).hidden = false;
     $(".pct", node).textContent = typeof p.p_pick === "number" ? `${Math.round(p.p_pick * 100)}%` : "—";
 
@@ -412,14 +273,8 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
   listEl.replaceChildren(frag);
 }
 
-function updateSavedBadge() {
-  const n = totalSavedCount(ctx.feed);
-  $("#saved-count").textContent = n ? `(${n})` : "";
-}
-
 async function renderMonthView() {
   ctx.viewMode = "month";
-  $("#nav-saved").classList.remove("active");
   const data = await getMonthData(ctx.feed, ctx.month);
   const fObj = ctx.feedMap.get(ctx.feed);
   const papers = normalizeMonthPapers(ctx.feed, ctx.month, data);
@@ -427,37 +282,12 @@ async function renderMonthView() {
   const labelMonth = (ctx.month || "").replace("-", "/");
   $("#list-heading").textContent = `${labelMonth} · ${papers.length} papers`;
 
-  const modeMsg = fObj?.mode === "sync_statgen"
+  $("#score-note").textContent = fObj?.mode === "sync_statgen"
     ? "Calibrated probability of interest from the monthly statistical genetics model."
-    : data?.scoring_mode === "trained"
-      ? "Personalized score trained on your saved (▲) papers."
-      : "Semantic relevance + watch-term score. Save 15+ papers (▲) to personalize.";
-  $("#score-note").textContent = modeMsg;
+    : "Semantic relevance + watch-term score from potion-base-32M embeddings.";
 
   await renderList(papers);
   updateUrl();
-}
-
-async function renderSavedView() {
-  ctx.viewMode = "saved";
-  $("#nav-saved").classList.add("active");
-  const months = await getFeedIndex(ctx.feed);
-  const likedIds = new Set(Object.keys(ctx.userState.likes?.[ctx.feed] || {}));
-  const saved = [];
-  const seen = new Set();
-
-  for (const m of [...months].reverse()) {
-    const data = await getMonthData(ctx.feed, m);
-    for (const p of normalizeMonthPapers(ctx.feed, m, data)) {
-      if (likedIds.has(p.id) && !seen.has(p.id)) {
-        seen.add(p.id);
-        saved.push(p);
-      }
-    }
-  }
-  const fObj = ctx.feedMap.get(ctx.feed);
-  $("#list-heading").textContent = `${fObj?.name || ctx.feed} · Saved (${saved.length})`;
-  await renderList(saved);
 }
 
 async function runSearch() {
@@ -487,7 +317,6 @@ async function runSearch() {
         const extraTags = [
           ...(p.match_terms || []),
           ...(tagsTsv.get((p.doi || "").toLowerCase()) || []),
-          ...(ctx.userState.tags?.[fid]?.[p.id] || []),
         ].join(" ");
         const hay = `${p.title} ${p.abstract} ${(p.authors || []).join(" ")} ${p.journal} ${p.doi} ${extraTags}`.toLowerCase();
         if (terms.every((t) => hay.includes(t))) {
@@ -504,7 +333,6 @@ async function runSearch() {
 }
 
 function refreshCurrentView() {
-  if (ctx.viewMode === "saved") return renderSavedView();
   if (ctx.viewMode === "search") return runSearch();
   return renderMonthView();
 }
@@ -515,14 +343,11 @@ async function selectFeed(feedId, desiredMonth = null) {
   const seq = ++feedSwitchSeq;
   const fObj = ctx.feedMap.get(feedId);
 
-  // Immediately update active tab styling so click feels instant
   ctx.feed = feedId;
   applyAccent(fObj);
   renderFeedTabs();
   document.title = `${fObj?.name || feedId} · PaperNews`;
-  updateSavedBadge();
 
-  // Fetch index & month data BEFORE swapping select options or list DOM
   const months = await getFeedIndex(feedId);
   if (seq !== feedSwitchSeq) return;
 
@@ -569,47 +394,6 @@ function buildTsv(papers) {
   return rows.join("\n") + "\n";
 }
 
-function extractDoi(raw) {
-  const s = (raw || "").trim();
-  const nat = s.match(/nature\.com\/articles\/([^\s?#/]+)/i);
-  if (nat) return `10.1038/${nat[1]}`;
-  const m = s.match(/10\.\d{4,9}\/[^\s?#]+/);
-  return m ? m[0].replace(/[.,;)\]]+$/, "").replace(/v\d+$/, "") : "";
-}
-
-async function autofillDoi() {
-  const raw = $("#add-url").value.trim();
-  const doi = extractDoi(raw);
-  const note = $("#add-note");
-  if (!doi) {
-    note.textContent = "No DOI detected — fill in fields manually.";
-    return;
-  }
-  note.textContent = `Looking up ${doi}…`;
-  try {
-    const r = await fetch(`https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}`);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const w = await r.json();
-    if (w.title) $("#add-title").value = w.title;
-    const srcName = w.primary_location?.source?.display_name || (doi.startsWith("10.1101/") ? "Preprint" : "");
-    if (srcName) $("#add-journal").value = srcName;
-    if (w.authorships?.length) {
-      $("#add-authors").value = w.authorships.map((a) => a.author?.display_name).filter(Boolean).join(", ");
-    }
-    if (w.publication_date) $("#add-date").value = w.publication_date.slice(0, 10);
-    if (w.abstract_inverted_index) {
-      const pos = [];
-      for (const [tok, idxs] of Object.entries(w.abstract_inverted_index)) {
-        for (const i of idxs) pos[i] = tok;
-      }
-      $("#add-abstract").value = pos.filter(Boolean).join(" ");
-    }
-    note.textContent = "Filled.";
-  } catch {
-    note.textContent = "Lookup failed — fill manually.";
-  }
-}
-
 function wireEvents() {
   $("#month-select").addEventListener("change", (e) => {
     ctx.month = e.target.value;
@@ -634,61 +418,11 @@ function wireEvents() {
   });
   $("#search-all-feeds").addEventListener("change", runSearch);
 
-  $("#nav-saved").addEventListener("click", (e) => {
-    e.preventDefault();
-    if (ctx.viewMode === "saved") renderMonthView();
-    else renderSavedView();
-  });
-
   $("#nav-sort").addEventListener("click", (e) => {
     e.preventDefault();
-    const order = ["score", "saved", "date"];
-    ctx.sortMode = order[(order.indexOf(ctx.sortMode) + 1) % order.length];
+    ctx.sortMode = ctx.sortMode === "score" ? "date" : "score";
     e.target.textContent = `sort: ${ctx.sortMode}`;
     refreshCurrentView();
-  });
-
-  $("#nav-add").addEventListener("click", (e) => {
-    e.preventDefault();
-    const p = $("#add-panel");
-    p.hidden = !p.hidden;
-    if (!p.hidden) $("#add-url").focus();
-  });
-  $("#add-cancel").addEventListener("click", () => { $("#add-panel").hidden = true; });
-  $("#add-autofill").addEventListener("click", autofillDoi);
-
-  $("#add-panel").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const rawUrl = $("#add-url").value.trim();
-    const doi = extractDoi(rawUrl);
-    const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : (doi ? `https://doi.org/${doi}` : rawUrl);
-    const title = $("#add-title").value.trim();
-    const journal = $("#add-journal").value.trim();
-    const authors = $("#add-authors").value.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
-    const dateStr = $("#add-date").value.trim() || new Date().toISOString().slice(0, 10);
-    const abstract = $("#add-abstract").value.trim();
-    const alsoLike = $("#add-like").checked;
-    const month = ctx.month || dateStr.slice(0, 7);
-    const sid = doi ? doi.replace("/", "_") : `u_${Date.now().toString(36)}`;
-
-    const paper = { doi, url, title, journal, authors, date: dateStr, abstract, short_name: `${journal}_${dateStr.slice(0, 4)}` };
-    ctx.userState.added[ctx.feed] ||= {};
-    ctx.userState.added[ctx.feed][month] ||= {};
-    ctx.userState.added[ctx.feed][month][sid] = paper;
-    if (alsoLike) {
-      ctx.userState.likes[ctx.feed] ||= {};
-      ctx.userState.likes[ctx.feed][sid] = new Date().toISOString().slice(0, 10);
-    }
-
-    const ok = await persistAction({ action: "add_paper", feed: ctx.feed, month, sid, paper, also_like: alsoLike });
-    if (ok) {
-      e.target.reset();
-      $("#add-like").checked = true;
-      $("#add-panel").hidden = true;
-      updateSavedBadge();
-      toast("Paper added");
-      await refreshCurrentView();
-    }
   });
 
   const syncThemeLabel = () => {
@@ -704,26 +438,6 @@ function wireEvents() {
     syncThemeLabel();
   });
 
-  $("#nav-key").addEventListener("click", (e) => {
-    e.preventDefault();
-    const p = $("#key-panel");
-    p.hidden = !p.hidden;
-    $("#key-input").value = getWriteKey();
-    if (!p.hidden) $("#key-input").focus();
-  });
-  $("#key-cancel").addEventListener("click", () => { $("#key-panel").hidden = true; });
-  $("#key-clear").addEventListener("click", () => {
-    localStorage.removeItem(LS_KEY);
-    $("#key-input").value = "";
-    toast("Key cleared");
-  });
-  $("#key-panel").addEventListener("submit", (e) => {
-    e.preventDefault();
-    localStorage.setItem(LS_KEY, $("#key-input").value.trim());
-    $("#key-panel").hidden = true;
-    toast("Key saved");
-  });
-
   $("#score-help").addEventListener("click", (e) => {
     e.preventDefault();
     const pop = $("#score-note");
@@ -737,7 +451,7 @@ function wireEvents() {
   $("#copy-tsv").addEventListener("click", async (e) => {
     e.preventDefault();
     await navigator.clipboard.writeText(buildTsv(currentRendered));
-    toast(`Copied ${currentRendered.length} rows (TSV)`);
+    toast(`Copied ${currentRendered.length} rows`);
   });
   $("#download-tsv").addEventListener("click", (e) => {
     e.preventDefault();
@@ -749,12 +463,9 @@ function wireEvents() {
     URL.revokeObjectURL(a.href);
   });
 
-  // Keyboard shortcuts: 1/2/3 switch feeds, / opens search, Esc closes panels
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input, textarea, select")) {
-      if (e.key === "Escape") {
-        e.target.blur();
-      }
+      if (e.key === "Escape") e.target.blur();
       return;
     }
     if (e.key === "/") {
@@ -763,8 +474,6 @@ function wireEvents() {
       $("#search-input").focus();
     } else if (e.key === "Escape") {
       $("#search-panel").hidden = true;
-      $("#add-panel").hidden = true;
-      $("#key-panel").hidden = true;
       $("#score-note").hidden = true;
     } else if (/^[1-9]$/.test(e.key)) {
       const idx = Number(e.key) - 1;
@@ -775,23 +484,6 @@ function wireEvents() {
 
 async function init() {
   wireEvents();
-
-  // 1. Load remote KV state if available, otherwise localStorage
-  const remoteState = await (window.early?.state || Promise.resolve(null));
-  if (remoteState && remoteState.kv) {
-    ctx.kvAvailable = true;
-    ctx.authRequired = Boolean(remoteState.auth_required);
-    ctx.userState = {
-      likes: remoteState.likes || {},
-      tags: remoteState.tags || {},
-      added: remoteState.added || {},
-    };
-    saveLocalState();
-  } else {
-    ctx.userState = loadLocalState();
-  }
-
-  // 2. Load feeds manifest
   const manifest = await (window.early?.feeds || fetchJson("data/feeds.json"));
   ctx.feeds = manifest.feeds || [];
   for (const f of ctx.feeds) ctx.feedMap.set(f.id, f);

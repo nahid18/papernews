@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaperNews</title>
-<meta name="description" content="Personal multi-feed paper shortlist: StatGen, Functional Genomics, and CompBio & Bioinfo.">
+<meta name="description" content="Personal multi-feed paper shortlist: Functional Genomics, CompBio & Bioinfo, and StatGen.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M2.5%201.5h22.5l4.5%204.5v24.5H2.5z'%20fill='%23fff'%20stroke='%2310204f'%20stroke-width='1.5'%20stroke-linejoin='round'/%3E%3Cpath%20d='M25.0%201.5V6.0H29.5'%20fill='%23c9d6f7'%20stroke='%2310204f'%20stroke-width='1.5'%20stroke-linejoin='round'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-weight='700'%20font-size='13'%20fill='%2310204f'%20text-anchor='middle'%3EPN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,7 @@
   if (month && /^20\d\d-(0[1-9]|1[0-2])$/.test(month)) {
     files[`${feed}/${month}`] = get(`data/${feed}/${month}.json`).catch(() => null);
   }
-  const state = fetch("/api/state", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null), () => null);
-  window.early = { feeds, index, files, state, initialFeed: feed };
+  window.early = { feeds, index, files, initialFeed: feed };
 })();
 </script>
 </head>
@@ -51,17 +50,11 @@
       <select id="month-select" aria-label="Month"></select>
       <span class="sep">|</span>
       <a href="#" id="nav-search">search</a>
-      <span class="sep">|</span>
-      <a href="#" id="nav-add">+ add</a>
-      <span class="sep">|</span>
-      <a href="#" id="nav-saved">saved <span id="saved-count"></span></a>
     </div>
     <div class="account">
       <a href="#" id="nav-sort" class="dashed" title="Toggle sort order">sort: score</a>
       <span class="sep">|</span>
       <a href="#" id="nav-theme" title="Toggle light/dark mode">light</a>
-      <span class="sep">|</span>
-      <a href="#" id="nav-key" title="Sync key">sync</a>
     </div>
   </div>
 </header>
@@ -76,40 +69,10 @@
     <p id="search-status" class="hint"></p>
   </section>
 
-  <form id="key-panel" class="panel" hidden autocomplete="off">
-    <label>Key <input id="key-input" type="password" placeholder="Enter key"></label>
-    <div class="actions">
-      <button type="submit">save</button>
-      <button type="button" id="key-clear">clear</button>
-      <button type="button" id="key-cancel">close</button>
-    </div>
-  </form>
-
-  <form id="add-panel" class="panel" hidden autocomplete="off">
-    <label>DOI or URL
-      <span class="input-with-btn">
-        <input id="add-url" type="text" required maxlength="500" spellcheck="false" placeholder="10.1038/... or URL">
-        <button type="button" id="add-autofill">auto-fill</button>
-      </span>
-    </label>
-    <p id="add-note" class="hint" role="status"></p>
-    <label>Title <input id="add-title" type="text" required maxlength="400"></label>
-    <label>Journal <input id="add-journal" type="text" required maxlength="60" placeholder="NMeth, Nature, Preprint"></label>
-    <label>Authors <input id="add-authors" type="text" maxlength="5000"></label>
-    <label>Date <input id="add-date" type="text" maxlength="10" placeholder="YYYY-MM-DD"></label>
-    <label>Abstract <textarea id="add-abstract" rows="3" maxlength="10000"></textarea></label>
-    <div class="also"><label><input id="add-like" type="checkbox" checked> Also save</label></div>
-    <div class="actions">
-      <button type="submit">add</button>
-      <button type="button" id="add-cancel">close</button>
-      <span id="add-warn" class="hint error" role="status"></span>
-    </div>
-  </form>
-
   <div class="pick-head">
     <span class="title-head">
       <span id="list-heading">Loading…</span>
-      <a href="#" id="copy-tsv" class="icon" title="Copy TSV table (Journal, Short Name, Title, URL)" aria-label="Copy TSV">
+      <a href="#" id="copy-tsv" class="icon" title="Copy TSV" aria-label="Copy TSV">
         <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 2.5H4a1.5 1.5 0 0 0-1.5 1.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </a>
       <a href="#" id="download-tsv" class="icon" title="Download TSV" aria-label="Download TSV">
@@ -136,22 +99,15 @@
 
 <template id="row-tpl">
   <li class="paper">
-    <span class="interest">
-      <button type="button" class="up" aria-label="Save paper" aria-pressed="false" title="Save">
-        <svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0l5 8H0z" fill="currentColor"/></svg>
-      </button>
-    </span>
     <div class="main">
       <div class="title-line">
         <a class="title" target="_blank" rel="noopener noreferrer"></a>
         <span class="source"></span>
         <span class="badges"></span>
-        <button type="button" class="tag-btn" title="Edit personal tags">+</button>
       </div>
       <div class="sub">
         <span class="meta"></span>
         <a href="#" class="toggle dashed" aria-expanded="false">details</a>
-        <a href="#" class="remove-own dashed" hidden>remove</a>
       </div>
       <div class="details" hidden></div>
     </div>
