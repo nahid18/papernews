@@ -418,14 +418,14 @@ async function renderMonthView() {
   const papers = normalizeMonthPapers(ctx.feed, ctx.month, data);
 
   const labelMonth = (ctx.month || "").replace("-", "/");
-  const liveTag = data?.in_progress ? " · in progress" : "";
-  $("#list-heading").textContent = `${fObj?.name || ctx.feed} · ${labelMonth}${liveTag} (${papers.length} of ${(data?.pool || 0).toLocaleString()})`;
+  const liveTag = data?.in_progress ? " (in progress)" : "";
+  $("#list-heading").textContent = `${labelMonth}${liveTag} · ${papers.length} papers`;
 
   const modeMsg = fObj?.mode === "sync_statgen"
-    ? "Synced directly from StatGenPapers' calibrated monthly model."
+    ? "Calibrated probability of interest from the monthly statistical genetics model."
     : data?.scoring_mode === "trained"
-      ? "Personalized logistic regression trained on your saved (▲) papers across past months."
-      : "Cold-start semantic score (potion-base-32M anchors + watch-terms). Save 15+ papers (▲) to switch to a personalized model.";
+      ? "Personalized score trained on your saved (▲) papers."
+      : "Semantic relevance + watch-term score. Save 15+ papers (▲) to personalize.";
   $("#score-note").textContent = modeMsg;
 
   await renderList(papers);
@@ -508,7 +508,6 @@ async function selectFeed(feedId, desiredMonth = null) {
   const fObj = ctx.feedMap.get(feedId);
   applyAccent(fObj);
   renderFeedTabs();
-  $("#feed-desc").textContent = fObj?.description || "";
   document.title = `${fObj?.name || feedId} · PaperNews`;
 
   const months = await getFeedIndex(feedId);

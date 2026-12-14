@@ -155,12 +155,6 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
   padding: .12rem .35rem;
 }
 
-.feed-desc {
-  margin: .6rem 0 .2rem;
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
-
 .panel {
   margin: .65rem 0 .85rem;
   padding: .75rem .9rem;
