@@ -194,41 +194,49 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
   font-variant-numeric: tabular-nums;
 }
 
-.panel {
-  margin: .65rem 0 .85rem;
-  padding: .75rem .9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+.search-bar {
+  margin: .65rem 0 .25rem;
   display: flex;
-  flex-direction: column;
-  gap: .5rem;
-}
-.panel label {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-  font-size: var(--fs-meta);
-  color: var(--muted);
-}
-.panel .also label, .inline-check {
-  flex-direction: row;
   align-items: center;
   gap: .4rem;
-  color: var(--body);
 }
-.search-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
+.search-bar input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: .34rem .65rem;
+  border-radius: var(--radius);
 }
-.search-row input[type="search"] { flex: 1 1 16rem; }
-.input-with-btn { display: flex; gap: .4rem; }
-.input-with-btn input { flex: 1; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.hint { margin: 0; font-size: var(--fs-small); color: var(--muted); }
-.error { color: var(--error); }
+.search-bar input[type="search"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.pill-toggle {
+  flex: none;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  padding: .3rem .65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pill-toggle:hover { color: var(--text); background: var(--subtle); }
+.pill-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.icon-btn {
+  flex: none;
+  padding: .22rem .55rem;
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--muted);
+  border-color: transparent;
+  background: transparent;
+}
+.icon-btn:hover { color: var(--text); background: var(--subtle); }
 
 .pick-head {
   display: flex;

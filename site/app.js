@@ -293,16 +293,15 @@ async function renderMonthView() {
 async function runSearch() {
   const q = $("#search-input").value.trim().toLowerCase();
   if (!q) {
-    $("#search-status").textContent = "";
     await renderMonthView();
     return;
   }
   ctx.viewMode = "search";
-  const allFeeds = $("#search-all-feeds").checked;
+  const allFeeds = $("#search-all-feeds").getAttribute("aria-pressed") === "true";
   const targetFeeds = allFeeds ? ctx.feeds.map((f) => f.id) : [ctx.feed];
   const terms = q.split(/\s+/).filter(Boolean);
 
-  $("#search-status").textContent = "Searching…";
+  $("#list-heading").textContent = "Searching…";
   const matches = [];
   const seen = new Set();
 
@@ -327,8 +326,7 @@ async function runSearch() {
     }
   }
 
-  $("#search-status").textContent = `${matches.length} result${matches.length === 1 ? "" : "s"}`;
-  $("#list-heading").textContent = `Search: "${q}" (${matches.length})`;
+  $("#list-heading").textContent = `Search: "${q}" · ${matches.length} paper${matches.length === 1 ? "" : "s"}`;
   await renderList(matches, { showFeedBadge: allFeeds });
 }
 
@@ -416,7 +414,12 @@ function wireEvents() {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(runSearch, 180);
   });
-  $("#search-all-feeds").addEventListener("change", runSearch);
+  $("#search-all-feeds").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    const next = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", String(next));
+    if ($("#search-input").value.trim()) runSearch();
+  });
 
   $("#nav-sort").addEventListener("click", (e) => {
     e.preventDefault();

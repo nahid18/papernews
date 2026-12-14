@@ -60,13 +60,10 @@
 </header>
 
 <main>
-  <section id="search-panel" class="panel" hidden>
-    <div class="search-row">
-      <input id="search-input" type="search" placeholder="Search…" autocomplete="off">
-      <label class="inline-check"><input id="search-all-feeds" type="checkbox"> all feeds</label>
-      <button type="button" id="search-close">close</button>
-    </div>
-    <p id="search-status" class="hint"></p>
+  <section id="search-panel" class="search-bar" hidden>
+    <input id="search-input" type="search" placeholder="Search papers…" autocomplete="off">
+    <button type="button" id="search-all-feeds" class="pill-toggle" aria-pressed="false">all feeds</button>
+    <button type="button" id="search-close" class="icon-btn" aria-label="Close search" title="Close (Esc)">×</button>
   </section>
 
   <div class="pick-head">
