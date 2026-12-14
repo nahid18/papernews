@@ -1,4 +1,45 @@
 :root {
+  --bg: #121418;
+  --surface: #181b21;
+  --subtle: #1d2129;
+  --text: #eceef2;
+  --body: #c9cdd6;
+  --muted: #98a0af;
+  --border: #2a2f3a;
+  --accent: #4fd1c5;
+  --accent-strong: #b2f5ea;
+  --accent-soft: #133130;
+  --error: #ff8a7a;
+  --shadow: 0 4px 16px rgba(0, 0, 0, .5);
+  --radius: 4px;
+  --fs-small: 12px;
+  --fs-meta: 13px;
+  --fs-body: 14px;
+  --fs-title: 15px;
+  --font: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* Per-feed palettes (dark — default) */
+:root[data-feed="funcgen"] {
+  --accent: #4fd1c5;
+  --accent-strong: #b2f5ea;
+  --accent-soft: #133130;
+}
+:root[data-feed="compbio"] {
+  --accent: #b794f4;
+  --accent-strong: #e9d8fd;
+  --accent-soft: #261b3d;
+}
+/* StatGenPapers exact dark palette (statgenpapers/statgenpapers.github.io) */
+:root[data-feed="statgen"] {
+  --accent: #86a6ff;
+  --accent-strong: #d3deff;
+  --accent-soft: #1d2947;
+}
+
+/* Light mode (opt-in toggle) */
+:root[data-theme="light"] {
   --bg: #f6f6ef;
   --surface: #fff;
   --subtle: #eeeee6;
@@ -11,63 +52,23 @@
   --accent-soft: #e6f6f4;
   --error: #c0392b;
   --shadow: 0 4px 16px rgba(0, 0, 0, .12);
-  --radius: 4px;
-  --fs-small: 12px;
-  --fs-meta: 13px;
-  --fs-body: 14px;
-  --fs-title: 15px;
-  --font: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: light dark;
+  color-scheme: light;
 }
-
-/* Per-feed palettes (light) */
-:root[data-feed="funcgen"] {
+:root[data-theme="light"][data-feed="funcgen"] {
   --accent: #0f766e;
   --accent-strong: #115e59;
   --accent-soft: #e6f6f4;
 }
-:root[data-feed="compbio"] {
+:root[data-theme="light"][data-feed="compbio"] {
   --accent: #7c3aed;
   --accent-strong: #5b21b6;
   --accent-soft: #f3ecff;
 }
-/* StatGenPapers exact palette (statgenpapers/statgenpapers.github.io) */
-:root[data-feed="statgen"] {
+/* StatGenPapers exact light palette (statgenpapers/statgenpapers.github.io) */
+:root[data-theme="light"][data-feed="statgen"] {
   --accent: #2355d8;
   --accent-strong: #0f2a73;
   --accent-soft: #e9effd;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121418;
-    --surface: #181b21;
-    --subtle: #1d2129;
-    --text: #eceef2;
-    --body: #c9cdd6;
-    --muted: #98a0af;
-    --border: #2a2f3a;
-    --accent: #4fd1c5;
-    --accent-strong: #b2f5ea;
-    --accent-soft: #133130;
-    --error: #ff8a7a;
-    --shadow: 0 4px 16px rgba(0, 0, 0, .5);
-  }
-  :root[data-feed="funcgen"] {
-    --accent: #4fd1c5;
-    --accent-strong: #b2f5ea;
-    --accent-soft: #133130;
-  }
-  :root[data-feed="compbio"] {
-    --accent: #b794f4;
-    --accent-strong: #e9d8fd;
-    --accent-soft: #261b3d;
-  }
-  :root[data-feed="statgen"] {
-    --accent: #86a6ff;
-    --accent-strong: #d3deff;
-    --accent-soft: #1d2947;
-  }
 }
 
 * { box-sizing: border-box; }

@@ -17,6 +17,7 @@
   const q = new URLSearchParams(location.search);
   const feed = q.get("feed") || "funcgen";
   document.documentElement.dataset.feed = feed;
+  document.documentElement.dataset.theme = localStorage.getItem("papernews_theme") || "dark";
   const month = q.get("month");
   const feeds = get("data/feeds.json");
   const index = get(`data/${feed}/index.json`).catch(() => ({ months: [] }));
@@ -57,6 +58,8 @@
     </div>
     <div class="account">
       <a href="#" id="nav-sort" class="dashed" title="Toggle sort order">sort: score</a>
+      <span class="sep">|</span>
+      <a href="#" id="nav-theme" title="Toggle light/dark mode">light</a>
       <span class="sep">|</span>
       <a href="#" id="nav-key" title="Sync key">sync</a>
     </div>

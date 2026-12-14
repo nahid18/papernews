@@ -2,6 +2,7 @@
 
 const LS_STATE = "papernews_local_state_v1";
 const LS_KEY = "papernews_write_key";
+const LS_THEME = "papernews_theme";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -689,6 +690,19 @@ function wireEvents() {
       toast("Paper added");
       await refreshCurrentView();
     }
+  });
+
+  const syncThemeLabel = () => {
+    const theme = document.documentElement.dataset.theme || "dark";
+    $("#nav-theme").textContent = theme === "dark" ? "light" : "dark";
+  };
+  syncThemeLabel();
+  $("#nav-theme").addEventListener("click", (e) => {
+    e.preventDefault();
+    const next = (document.documentElement.dataset.theme || "dark") === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem(LS_THEME, next);
+    syncThemeLabel();
   });
 
   $("#nav-key").addEventListener("click", (e) => {
