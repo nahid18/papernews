@@ -219,7 +219,9 @@ biorxiv_categories = ["bioinformatics", "genomics", "systems biology", "genetics
 journals = ["NatMethods", "NatBiotech", "NatCompSci", "Bioinformatics", "GenomeBiol", "GenomeRes", "CellSyst", "PLOSCompBiol", "NAR", "NatCommun", "CG", "Nature", "Science", "Cell"]
 
 must_match = [
-  ["foundation model", "\\bfoundation\\s+model\\b.{0,40}\\b(single[-\\s]cell|genom|transcriptom|dna|rna|cell)\\b"],
+  ["agentic ai", "\\b(agentic\\s+(ai|workflow|framework|system|benchmark|scientist|bioinformatics|biology|model|pipeline|optimization|discovery|research)|ai\\s+scientist|virtual\\s+lab|bio[-\\s]?agent)\\b"],
+  ["llm agent", "\\b(llm|large\\s+language\\s+model|autonomous|multi[-\\s]?|coding)\\s+agents?\\b.{0,50}\\b(biolog|bioinformatic|genom|single[-\\s]cell|scrna|protein|drug|scientific|discovery|workflow|analysis|benchmark)\\b"],
+  ["foundation model", "\\bfoundation\\s+model\\b.{0,40}\\b(single[-\\s]cell|genom|transcriptom|dna|rna|cell|protein|biolog)\\b"],
   ["sc/spatial method", "\\b(single[-\\s]cell|spatial\\s+transcriptomics).{0,40}\\b(algorithm|method|framework|benchmark|package|software)\\b"],
   ["sc tool/benchmark", "\\b(differential\\s+expression|batch\\s+correction|trajectory\\s+inference|cell[-\\s]cell\\s+communication|deconvolution|imputation).{0,40}\\b(method|model|tool|benchmark)\\b"],
   ["vae", "\\bvariational\\s+autoencoder\\b.{0,40}\\b(single[-\\s]cell|transcriptom|genom|multi[-\\s]?omic)\\b"],
@@ -227,6 +229,9 @@ must_match = [
 ]
 
 boost_terms = [
+  "\\bagentic\\b",
+  "\\bmulti[-\\s]?agent\\b",
+  "\\bfoundation\\s+model\\b",
   "\\bwe\\s+(present|introduce|develop|propose)\\b",
   "\\bopen[-\\s]source\\b",
   "\\bgithub\\.com\\b",
@@ -247,7 +252,8 @@ boost_terms = [
 positive_anchors = [
   "A new computational biology and bioinformatics method, statistical model, or open-source software algorithm for analyzing single-cell RNA-seq, single-cell ATAC-seq, and multimodal omics data.",
   "Machine learning, deep learning, variational autoencoders, optimal transport, and foundation models for spatial transcriptomics, trajectory inference, cell state representation, and multi-omics integration.",
-  "Systematic benchmarking and statistical evaluation of bioinformatics pipelines, alignment algorithms, variant callers, genome assembly, pangenome graphs, and RNA velocity methods.",
+  "Agentic AI, large language model agents, multi-agent systems, virtual labs, and autonomous AI scientists for computational biology, bioinformatics analysis, tool use, and scientific discovery benchmarks.",
+  "Systematic benchmarking and statistical evaluation of bioinformatics pipelines, genomic foundation models, alignment algorithms, variant callers, genome assembly, pangenome graphs, and RNA velocity methods.",
   "Scalable Bayesian and probabilistic inference algorithms for high-dimensional genomics, latent factor modeling, non-negative matrix factorization, gene expression deconvolution, and causal inference.",
   "Sequence-to-function deep learning models predicting chromatin accessibility, splicing, transcription factor binding, and gene expression from DNA sequence.",
 ]
