@@ -425,8 +425,7 @@ async function renderMonthView() {
   const papers = normalizeMonthPapers(ctx.feed, ctx.month, data);
 
   const labelMonth = (ctx.month || "").replace("-", "/");
-  const liveTag = data?.in_progress ? " (in progress)" : "";
-  $("#list-heading").textContent = `${labelMonth}${liveTag} · ${papers.length} papers`;
+  $("#list-heading").textContent = `${labelMonth} · ${papers.length} papers`;
 
   const modeMsg = fObj?.mode === "sync_statgen"
     ? "Calibrated probability of interest from the monthly statistical genetics model."
