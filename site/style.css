@@ -6,8 +6,9 @@
   --body: #333843;
   --muted: #6b6f78;
   --border: #dcdcd2;
-  --accent: #2355d8;
-  --accent-soft: #e9effd;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: #e6f6f4;
   --error: #c0392b;
   --shadow: 0 4px 16px rgba(0, 0, 0, .12);
   --radius: 4px;
@@ -19,6 +20,24 @@
   color-scheme: light dark;
 }
 
+/* Per-feed palettes (light) */
+:root[data-feed="funcgen"] {
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: #e6f6f4;
+}
+:root[data-feed="compbio"] {
+  --accent: #7c3aed;
+  --accent-strong: #5b21b6;
+  --accent-soft: #f3ecff;
+}
+/* StatGenPapers exact palette (statgenpapers/statgenpapers.github.io) */
+:root[data-feed="statgen"] {
+  --accent: #2355d8;
+  --accent-strong: #0f2a73;
+  --accent-soft: #e9effd;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121418;
@@ -28,10 +47,26 @@
     --body: #c9cdd6;
     --muted: #98a0af;
     --border: #2a2f3a;
-    --accent: #86a6ff;
-    --accent-soft: #1d2947;
+    --accent: #4fd1c5;
+    --accent-strong: #b2f5ea;
+    --accent-soft: #133130;
     --error: #ff8a7a;
     --shadow: 0 4px 16px rgba(0, 0, 0, .5);
+  }
+  :root[data-feed="funcgen"] {
+    --accent: #4fd1c5;
+    --accent-strong: #b2f5ea;
+    --accent-soft: #133130;
+  }
+  :root[data-feed="compbio"] {
+    --accent: #b794f4;
+    --accent-strong: #e9d8fd;
+    --accent-soft: #261b3d;
+  }
+  :root[data-feed="statgen"] {
+    --accent: #86a6ff;
+    --accent-strong: #d3deff;
+    --accent-soft: #1d2947;
   }
 }
 
@@ -126,9 +161,9 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
   background: var(--subtle);
 }
 .feed-tab.active {
-  background: var(--accent);
+  background: var(--accent-soft);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-strong);
 }
 
 .bar-sub {

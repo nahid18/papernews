@@ -16,6 +16,7 @@
   const get = (path) => fetch(path, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
   const q = new URLSearchParams(location.search);
   const feed = q.get("feed") || "funcgen";
+  document.documentElement.dataset.feed = feed;
   const month = q.get("month");
   const feeds = get("data/feeds.json");
   const index = get(`data/${feed}/index.json`).catch(() => ({ months: [] }));

@@ -1,15 +1,6 @@
 {
  "feeds": [
   {
-   "id": "statgen",
-   "name": "StatGen",
-   "full_name": "Statistical Genetics",
-   "description": "Synced directly from StatGenPapers (statistical genetics monthly shortlist).",
-   "mode": "sync_statgen",
-   "accent": "#2355d8",
-   "upstream_repo": "statgenpapers/statgenpapers.github.io"
-  },
-  {
    "id": "funcgen",
    "name": "Functional Genomics",
    "full_name": "Functional Genomics & Perturbation Biology",
@@ -26,6 +17,15 @@
    "mode": "custom",
    "accent": "#7c3aed",
    "upstream_repo": ""
+  },
+  {
+   "id": "statgen",
+   "name": "StatGen",
+   "full_name": "Statistical Genetics",
+   "description": "Synced directly from StatGenPapers (statistical genetics monthly shortlist).",
+   "mode": "sync_statgen",
+   "accent": "#2355d8",
+   "upstream_repo": "statgenpapers/statgenpapers.github.io"
   }
  ],
  "updated": "2026-12-14"

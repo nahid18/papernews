@@ -213,9 +213,10 @@ function totalSavedCount(feedId) {
 }
 
 function applyAccent(feedObj) {
-  if (feedObj?.accent) {
-    document.documentElement.style.setProperty("--accent", feedObj.accent);
-  }
+  const id = feedObj?.id || ctx.feed || "funcgen";
+  document.documentElement.dataset.feed = id;
+  // Clear any inline override so light/dark CSS variables per data-feed take full effect
+  document.documentElement.style.removeProperty("--accent");
 }
 
 function renderFeedTabs() {

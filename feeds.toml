@@ -138,17 +138,8 @@ abbr = "NAR"
 issn = "0305-1048"
 
 # =====================================================================
-# Feed definitions
+# Feed definitions (first entry is the default feed)
 # =====================================================================
-
-[[feeds]]
-id = "statgen"
-name = "StatGen"
-full_name = "Statistical Genetics"
-description = "Synced directly from StatGenPapers (statistical genetics monthly shortlist)."
-mode = "sync_statgen"
-upstream_repo = "statgenpapers/statgenpapers.github.io"
-accent = "#2355d8"
 
 [[feeds]]
 id = "funcgen"
@@ -267,3 +258,12 @@ negative_anchors = [
   "Wildlife ecology, marine biodiversity, paleontology fossil discovery, plant taxonomy, and agricultural soil microbiome field experiment.",
   "Quantum physics, astrophysics, astronomy, solid-state materials science, battery chemistry, and organic catalysis synthesis.",
 ]
+
+[[feeds]]
+id = "statgen"
+name = "StatGen"
+full_name = "Statistical Genetics"
+description = "Synced directly from StatGenPapers (statistical genetics monthly shortlist)."
+mode = "sync_statgen"
+upstream_repo = "statgenpapers/statgenpapers.github.io"
+accent = "#2355d8"
