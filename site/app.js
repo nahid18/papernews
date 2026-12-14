@@ -58,7 +58,7 @@ async function persistAction(payload) {
   try {
     const r = await fetch("/api/state", { method: "POST", headers, body: JSON.stringify(payload) });
     if (r.status === 401) {
-      toast("Set your Cloudflare write key (click 'sync' in top bar)");
+      toast("Key required");
       $("#key-panel").hidden = false;
       return false;
     }
@@ -291,9 +291,7 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
   if (!ordered.length) {
     listEl.replaceChildren();
     emptyEl.hidden = false;
-    emptyEl.textContent = ctx.viewMode === "saved"
-      ? "No saved papers in this feed yet. Click ▲ on any paper to save it and train your feed."
-      : "No papers found.";
+    emptyEl.textContent = ctx.viewMode === "saved" ? "No saved papers yet." : "No papers found.";
     return;
   }
   emptyEl.hidden = true;
@@ -606,9 +604,9 @@ async function autofillDoi() {
       }
       $("#add-abstract").value = pos.filter(Boolean).join(" ");
     }
-    note.textContent = "Auto-filled from OpenAlex.";
+    note.textContent = "Filled.";
   } catch {
-    note.textContent = "Could not auto-fill from OpenAlex — you can paste fields manually.";
+    note.textContent = "Lookup failed — fill manually.";
   }
 }
 
@@ -698,21 +696,19 @@ function wireEvents() {
     const p = $("#key-panel");
     p.hidden = !p.hidden;
     $("#key-input").value = getWriteKey();
-    $("#storage-hint").textContent = ctx.kvAvailable
-      ? (ctx.authRequired ? "Connected to Cloudflare KV (write key required)." : "Connected to Cloudflare KV (open / Cloudflare Access mode).")
-      : "Running in local preview mode (saving to browser localStorage).";
+    if (!p.hidden) $("#key-input").focus();
   });
   $("#key-cancel").addEventListener("click", () => { $("#key-panel").hidden = true; });
   $("#key-clear").addEventListener("click", () => {
     localStorage.removeItem(LS_KEY);
     $("#key-input").value = "";
-    toast("Write key cleared");
+    toast("Key cleared");
   });
   $("#key-panel").addEventListener("submit", (e) => {
     e.preventDefault();
     localStorage.setItem(LS_KEY, $("#key-input").value.trim());
     $("#key-panel").hidden = true;
-    toast("Write key saved");
+    toast("Key saved");
   });
 
   $("#score-help").addEventListener("click", (e) => {

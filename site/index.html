@@ -58,7 +58,7 @@
     <div class="account">
       <a href="#" id="nav-sort" class="dashed" title="Toggle sort order">sort: score</a>
       <span class="sep">|</span>
-      <a href="#" id="nav-key" title="Configure Cloudflare KV write key">sync</a>
+      <a href="#" id="nav-key" title="Sync key">sync</a>
       <span class="sep">|</span>
       <a href="about.html">about</a>
     </div>
@@ -68,7 +68,7 @@
 <main>
   <section id="search-panel" class="panel" hidden>
     <div class="search-row">
-      <input id="search-input" type="search" placeholder="Search title, abstract, author, journal, or tag… (press /)" autocomplete="off">
+      <input id="search-input" type="search" placeholder="Search…" autocomplete="off">
       <label class="inline-check"><input id="search-all-feeds" type="checkbox"> all feeds</label>
       <button type="button" id="search-close">close</button>
     </div>
@@ -76,32 +76,30 @@
   </section>
 
   <form id="key-panel" class="panel" hidden autocomplete="off">
-    <label>Write key <input id="key-input" type="password" placeholder="Optional WRITE_KEY from Cloudflare Pages"></label>
+    <label>Key <input id="key-input" type="password" placeholder="Enter key"></label>
     <div class="actions">
-      <button type="submit">save key</button>
+      <button type="submit">save</button>
       <button type="button" id="key-clear">clear</button>
       <button type="button" id="key-cancel">close</button>
-      <span id="key-status" class="hint"></span>
     </div>
-    <p class="hint" id="storage-hint"></p>
   </form>
 
   <form id="add-panel" class="panel" hidden autocomplete="off">
     <label>DOI or URL
       <span class="input-with-btn">
-        <input id="add-url" type="text" required maxlength="500" spellcheck="false" placeholder="10.1038/... or 10.1101/... or URL">
+        <input id="add-url" type="text" required maxlength="500" spellcheck="false" placeholder="10.1038/... or URL">
         <button type="button" id="add-autofill">auto-fill</button>
       </span>
     </label>
     <p id="add-note" class="hint" role="status"></p>
     <label>Title <input id="add-title" type="text" required maxlength="400"></label>
-    <label>Journal <input id="add-journal" type="text" required maxlength="60" placeholder="NMeth, Nature, Preprint, …"></label>
-    <label>Authors <input id="add-authors" type="text" maxlength="5000" placeholder="Comma or semicolon separated"></label>
+    <label>Journal <input id="add-journal" type="text" required maxlength="60" placeholder="NMeth, Nature, Preprint"></label>
+    <label>Authors <input id="add-authors" type="text" maxlength="5000"></label>
     <label>Date <input id="add-date" type="text" maxlength="10" placeholder="YYYY-MM-DD"></label>
-    <label>Abstract <textarea id="add-abstract" rows="3" maxlength="10000" placeholder="Used when retraining your model"></textarea></label>
-    <div class="also"><label><input id="add-like" type="checkbox" checked> Also mark ★ saved (trains next run)</label></div>
+    <label>Abstract <textarea id="add-abstract" rows="3" maxlength="10000"></textarea></label>
+    <div class="also"><label><input id="add-like" type="checkbox" checked> Also save</label></div>
     <div class="actions">
-      <button type="submit">add paper</button>
+      <button type="submit">add</button>
       <button type="button" id="add-cancel">close</button>
       <span id="add-warn" class="hint error" role="status"></span>
     </div>
@@ -140,7 +138,7 @@
 <template id="row-tpl">
   <li class="paper">
     <span class="interest">
-      <button type="button" class="up" aria-label="Save / upvote paper" aria-pressed="false" title="Save & upvote (trains your feed)">
+      <button type="button" class="up" aria-label="Save paper" aria-pressed="false" title="Save">
         <svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0l5 8H0z" fill="currentColor"/></svg>
       </button>
     </span>
