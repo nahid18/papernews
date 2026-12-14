@@ -2,11 +2,11 @@ name = "papernews"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "site"
 
-# Bind a Cloudflare KV namespace in the Cloudflare Pages dashboard (Settings -> Functions -> KV namespace bindings)
-# with variable name: PAPERNEWS_KV
-# Optionally add an environment variable WRITE_KEY (encrypted secret) to protect writes.
+# Option 1 (recommended): Bind your KV namespace in Cloudflare Pages Dashboard:
+#   Settings -> Bindings -> Add -> KV Namespace -> Variable name: PAPERNEWS_KV
+#   (and Settings -> Variables & Secrets -> Add secret: WRITE_KEY)
 #
-# For local testing with Wrangler (`npx wrangler pages dev site --kv PAPERNEWS_KV`), this binding works automatically:
-[[kv_namespaces]]
-binding = "PAPERNEWS_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+# Option 2: Uncomment below and paste your KV namespace ID from Cloudflare:
+# [[kv_namespaces]]
+# binding = "PAPERNEWS_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
