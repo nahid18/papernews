@@ -55,7 +55,8 @@
    "score": 1.777,
    "p_pick": 0.622,
    "match_terms": [
-    "agentic ai"
+    "agentic ai",
+    "multi-agent"
    ]
   },
   {
@@ -286,6 +287,31 @@
     "agentic ai"
    ],
    "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.12.04.771407",
+   "doi": "10.64898/2026.12.04.771407",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771407v1",
+   "title": "Modeling ecological dynamics via multi-agent systems of microbial metabolism",
+   "authors": [
+    "Y. Keen",
+    "A.  Abid",
+    "A.  Noronha",
+    "M.  Ben Guebila"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-12-08",
+   "type": "preprint",
+   "abstract": "Metabolic interactions govern the assembly and dynamics of microbial communities. These interactions are studied computationally through genome-scale metabolic reconstructions which assemble an organism's biochemical reaction network from annotated genomes and curated databases. The capabilities of each organism are then predicted by optimizing flux through the resulting metabolic network using flux balance analysis (FBA) over a particular phenotype (growth, for example). In this work, we evaluated the capabilities of language models to replicate predictions of a genome-scale metabolic model, with each organism acting as an agent that chooses its exchange with its environment, which is represented by the model context. We first show that prompted single microbial agents were able to recover key metabolic capabilities quantitatively, albeit at a lesser precision than dynamic flux balance analysis (dFBA), over multiple query rounds. Subsequently, by fine-tuning an open-source model on flux envelopes drawn from 897 reconstructions, microbial agents outperformed metabolic models in predicting metabolite concentrations. Our analysis showed that fine-tuning produced flux distributions that are highly consistent with the constraints of the metabolic network at the level of individual reactions. Then, by scaling to bacterial communities, multi-agent systems correctly captured competition as the main driver of interactions in communities, and correctly modeled smooth network dynamics that transition through building, converging, and stabilizing of the community structure over time, which DyMMM (Dynamic Multispecies Metabolic Modeling), a framework based on dFBA, failed to capture. To do so, we built an observability and evaluation system that was derived from ecological theory and adapted to the multi-agent model setting. Taken together, we present a new framework for modeling microbial communities relevant to bioengineering and biomedicine by using multi-agent large language model systems constructed with domain-specific harnesses. We also propose fine-tuning on metabolic knowledgebases as a strategy to build accurate modeling tools for the prediction of intervention effects in microbial communities and for the design of synthetic communities.",
+   "short_name": "Preprint_Keen_2026_ModelingEcologicalDynamicsMulti",
+   "score": 1.363,
+   "p_pick": 0.492,
+   "match_terms": [
+    "multi-agent"
+   ],
+   "biorxiv_category": "systems biology"
   },
   {
    "id": "10.1093_bioinformatics_btag906",
@@ -623,6 +649,35 @@
    "biorxiv_category": "bioinformatics"
   },
   {
+   "id": "10.64898_2026.12.05.771581",
+   "doi": "10.64898/2026.12.05.771581",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.12.05.771581v1",
+   "title": "Sustained human-AI collaboration on complex biomedical research projects with BioGPT",
+   "authors": [
+    "J. Liu",
+    "Y.  Wang",
+    "J.  Li",
+    "Y.  Yuan",
+    "L.  Tang",
+    "M.  Nie",
+    "X.  Ge",
+    "H.  Wang"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-12-11",
+   "type": "preprint",
+   "abstract": "In multistage biomedical research, parallel analyses guide subsequent tasks. BioGPT (https://github.com/syr-team-co/BioGPT) provides three main workspaces. Research Workspace links dependent tasks to their inputs, execution records, and outputs in a high-resolution project map. Specialist Hub lets researchers configure and reuse agent skills and software environments. In Task Studio, researchers inspect and refine figures, code, or reports through dialogue. In a bladder cancer single-cell RNA sequencing project, we inferred copy-number changes in annotated epithelial cells, then identified coexpression programs in putatively malignant cells. On 31 held-out BixBench questions, BioGPT was noninferior in run-level accuracy to the native coding agents Claude Code and Codex CLI in model-matched comparisons, with approximately twice the median runtime. BioGPT supports sustained, traceable human-AI collaboration across successive analyses and revisions.",
+   "short_name": "Preprint_Liu_2026_SustainedHumanAiCollaboration",
+   "score": 1.093,
+   "p_pick": 0.419,
+   "match_terms": [
+    "llm agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
    "id": "10.1093_bioinformatics_btag911",
    "doi": "10.1093/bioinformatics/btag911",
    "url": "https://doi.org/10.1093/bioinformatics/btag911",
@@ -878,7 +933,7 @@
    "score": 0.99,
    "p_pick": 0.395,
    "match_terms": [
-    "agentic ai"
+    "ai scientist"
    ],
    "biorxiv_category": "bioinformatics"
   },
@@ -1156,25 +1211,70 @@
    "biorxiv_category": "bioinformatics"
   },
   {
-   "id": "10.64898_2026.12.04.771437",
-   "doi": "10.64898/2026.12.04.771437",
-   "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771437v1",
-   "title": "SARGENT: ARG-based modeling of complex traits across populations and through evolutionary time",
+   "id": "10.64898_2026.12.02.770961",
+   "doi": "10.64898/2026.12.02.770961",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.12.02.770961v1",
+   "title": "LAUGH-Claw: An Auditable LLM-Agent Workflow for High-Throughput D-Peptide Candidate Prioritization through a Stereochemistry-Aware Pseudo-Mirror Framework",
    "authors": [
-    "N. Kuru",
-    "S.  Khalid",
-    "A.  Siepel"
+    "M. Zhang",
+    "Y.  Wang",
+    "J.  Shuai",
+    "S.  Rong",
+    "L.  Chen",
+    "W.  Xia",
+    "Y.  Zhou",
+    "M.  Wu",
+    "Y.  Zheng",
+    "J.  Shuai"
    ],
    "venue": "Preprint",
    "venue_name": "bioRxiv",
    "journal": "Preprint",
-   "date": "2026-12-08",
+   "date": "2026-12-03",
    "type": "preprint",
-   "abstract": "With recent advances in the reconstruction of ancestral recombination graphs (ARGs) for large human cohorts, new methods are emerging to leverage ARGs in the analysis of complex traits. It has been shown that ARGs can be naturally accommodated within the traditional framework of linear mixed models, but so far the role of the ARG has been limited to defining an improved genetic relatedness matrix. Here, we develop an ARG-based model for complex traits that unifies linear mixed models with Bayesian sparse regression. Our model, called SARGENT (Sparse ARG-based ENcoding of Traits), explicitly integrates observed genotypes and reconstructed local genealogies, allowing for both known and \"missing\" sources of heritability. We show by simulation that, given sufficiently accurate ARGs, SARGENT can offer improvements over state-of-the-art methods for genomic prediction from individual-level data when at least some causal variants are absent from the genotype matrix. ARG-based modeling additionally reveals that portability of trait prediction across ancestry groups is driven by older alleles, and that the \"allele age spectrum\" (AAS) of a trait predicts its portability. An analysis of several traits from All of Us shows that a summary-statistic extension of SARGENT offers competitive performance in biobank-scale trait prediction, and that the AAS differs substantially across traits. Altogether, these results show that joint modeling of SNPs and ARGs has the potential to improve genomic prediction and offer new insights into the evolutionary history of complex traits.",
-   "short_name": "Preprint_Kuru_2026_SargentArgBasedModeling",
-   "score": 1.522,
-   "p_pick": 0.359,
-   "biorxiv_category": "genetics"
+   "abstract": "Automated high-throughput prioritization of D-peptide candidates remains limited not only by sparse D-peptide training data, but also by the difficulty of coordinating incompatible computational representations across generative design, stereochemical conversion, ligand construction, affinity-oriented scoring, and quality control. Here, we present LAUGH-Claw, an auditable LLM-agent workflow for high-throughput D-peptide candidate prioritization through a stereochemistry-aware pseudo-mirror strategy without retraining foundation biomolecular models. The term high-throughput denotes automated batch processing of hundreds to thousands of computational hypotheses and does not imply superior computational efficiency. The LLM-agent functions as a workflow control layer rather than as an affinity predictor: it plans and coordinates target preparation, BoltzGen L-peptide precursor generation, sliding-window decomposition, RDKit stereochemical inversion, explicit D-peptide SMILES construction, Boltz2 affinity-oriented ranking, QC filtering, and ranked hypothesis export. BoltzGen, RDKit, and Boltz2 remain the domain-specific computational engines, while LAUGH-Claw contributes state tracking, artifact validation, rerunnable command templates, failure-aware filtering, and provenance records across the multi-stage pipeline. Across NDUFA9, NOTCH1, and the 2VSM Nipah virus attachment glycoprotein/ephrin-B2 interface, the workflow generated 1,007 raw D-peptide candidate records and retained 897 QC-filtered entries for target-dependent landscape analysis. NDUFA9 and NOTCH1 were treated as lead-peptide-referenced systems, whereas 2VSM was used as a viral protein-protein interaction benchmark. The resulting libraries showed target-dependent predicted nominal IC50 distributions, sequence-sensitive enrichment, interpretable physicochemical trends, ablation-based calibration behavior, and hypothesis-generating pocket poses. These outputs are reported as computational prioritization evidence, not as experimentally validated binding outcomes. The small retrospective benchmark using natural L-peptides provides limited support for within-target relative ranking but does not validate absolute affinity calibration or D-peptide potency. The demonstrated contribution of LAUGH-Claw is feedback-dependent workflow orchestration and provenance management, with automation, traceability, and rerunnable artifacts as workflow features; comparative superiority in speed, reliability, reproducibility, or cost over conventional workflow systems remains untested.",
+   "short_name": "Preprint_Zhang_2026_LaughClawAuditableLlm",
+   "score": 0.81,
+   "p_pick": 0.36,
+   "match_terms": [
+    "llm agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.12.01.770415",
+   "doi": "10.64898/2026.12.01.770415",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.12.01.770415v1",
+   "title": "Council: reconstructing prospective research trajectories fromrice-breeding literature with multi-agent reasoning",
+   "authors": [
+    "Z. Meng",
+    "N.  Xie",
+    "Q.  Lv",
+    "Y.  Wang",
+    "X.  Wang",
+    "J.  Fan",
+    "Z.  Zhao",
+    "R.  Man",
+    "H.  Wu",
+    "X.  Wang",
+    "J.  Fang",
+    "X.  Li",
+    "Y.  Li",
+    "H.  Liu"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-12-02",
+   "type": "preprint",
+   "abstract": "Extensive genetic, physiological and agronomic evidence is available for rice breeding, yet turning published findings into an experimental plan requires researchers to connect alternative explanations with tests and the decisions that follow from their outcomes. Here, we developed Council, a multi-agent framework that reconstructs these relationships as prospective research trajectories. Independent generation branches prepare experimental programmes and mechanistic hypotheses, which are brought together with conditional predictions by a deterministic composer and assessed by scientific and statistical reviewers. CouncilInstruct comprises 6,670 trajectories linked to their source publications. In matched construction comparisons, Council scored above Direct and retrieval-augmented generation by 0.41 and 0.37 points, respectively, on a 0 to 10 scale, particularly for controls, measurements and statistical specification. Scores for hypothesis discrimination and evidence grounding were lower, indicating that clearer experimental specifications did not consistently translate into more decisive tests. Adapting a compact model with CouncilInstruct also improved question-only research planning. Joint scientific and statistical review increased recall of model-adjudicated planning gaps from 51.4% to 64.3%. In a proposed SRS1/DEP2 study, the trajectories linked established rice phenotypes to alternative mechanistic tests and conditional breeding choices. Exploratory researcher-use evaluations showed higher planning quality and shorter planning time, accompanied by slightly lower biological-plausibility ratings. Council thus provides a source-linked resource for generating, learning and examining research plans in which literature evidence, proposed experiments and subsequent decisions remain connected.",
+   "short_name": "Preprint_Meng_2026_CouncilReconstructingProspectiveRese",
+   "score": 0.317,
+   "p_pick": 0.36,
+   "match_terms": [
+    "multi-agent"
+   ],
+   "biorxiv_category": "bioinformatics"
   }
  ],
  "added": {},

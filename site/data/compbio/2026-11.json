@@ -6,6 +6,33 @@
  "scoring_mode": "cold_start",
  "papers": [
   {
+   "id": "10.1038_s41467-026-78887-x",
+   "doi": "10.1038/s41467-026-78887-x",
+   "url": "https://doi.org/10.1038/s41467-026-78887-x",
+   "title": "Agentic intelligent data engine for scientific large language models",
+   "authors": [
+    "Shufang Xie",
+    "Zequn Liu",
+    "Pan Deng",
+    "Renqian Luo",
+    "Yingce Xia",
+    "Tao Qin",
+    "Rui Yan"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-11-04",
+   "type": "published",
+   "abstract": "Artificial intelligence is reshaping scientific discovery across diverse fields. Yet scientific AI remains constrained by data curation, which demands substantial manual effort and deep domain expertise, creating major cost and scalability barriers. Here we present the Agentic Intelligent Data Engine (AIDE), a multi-agent framework that automates data curation for scientific AI. AIDE collects, selects, and organizes data in three stages, providing an end-to-end pipeline that turns a data request into training-ready datasets. We benchmarked AIDE on 14 tasks across biomedical and chemical domains. Scientific AI models built with AIDE-curated datasets matched or outperformed those built with manually curated data, and AIDE's fully automated preparation delivered significant gains in efficiency and data utilization without compromising quality. These findings provide consistent evidence of AIDE's applicability across scientific domains and usage paradigms and demonstrate its potential to accelerate scientific AI development and democratize access to scientific AI.",
+   "short_name": "NC_Xie_2026_AgenticIntelligentDataEngine",
+   "score": 1.881,
+   "p_pick": 0.657,
+   "match_terms": [
+    "multi-agent"
+   ]
+  },
+  {
    "id": "10.64898_2026.11.28.769826",
    "doi": "10.64898/2026.11.28.769826",
    "url": "https://www.biorxiv.org/content/10.64898/2026.11.28.769826v1",
@@ -90,6 +117,31 @@
    "p_pick": 0.59,
    "match_terms": [
     "foundation model"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.11.13.766436",
+   "doi": "10.64898/2026.11.13.766436",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.13.766436v1",
+   "title": "Evaluating Language Models as Orchestrators in a Tool-First Biomedical Discovery Platform",
+   "authors": [
+    "V. Sapireddy",
+    "B.  Chakrabarty",
+    "N.  Bung",
+    "A.  Roy"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-16",
+   "type": "preprint",
+   "abstract": "Large language models (LLMs) increasingly orchestrate agentic biomedical discovery systems, but cloud deployment raises concerns about inference cost, data privacy, and governance. Small language models (SLMs) that run on-premises are an alternative, provided they orchestrate scientific tools about as well as larger models. We built a tool-first, multi-agent system for scientific discovery in which an orchestrator coordinates six specialized tool systems: differential expression, literature retrieval, pathway enrichment, network-based gene prioritization and knowledge-graph analysis, perturbation signature matching, and structural/druggability assessment. In a tool-first design, specialized tools supply the domain knowledge and computation, so the model's main task is coordination, e.g. choosing tools, passing the right parameters, calling them in the right order, and carrying results across turns. With the tools, prompts, workflow, and benchmark held constant, we compared three orchestrators, Gemma 4 (26B, open-weight and locally deployable), Gemini 2.5 Flash, and Claude Sonnet 5. Evaluation used a custom benchmark of 104 single-turn and multi-turn tests, an LLM-as-judge protocol (groundedness and evidence validity), tool-use accuracy and efficiency metrics, and blind expert review. On single-turn tasks, the three models performed comparably, and reviewers did not rate the SLM below the larger models. In multi-turn tasks, Claude Sonnet 5 showed marginally higher evidence validity, Gemma 4 was weakest when parameters had to be assembled across turns, and all three models struggled with tool ordering on memory-dependent tasks. These differences were illustrated with case studies. Finally, we propose strategies to help SLMs address the multi-turn limitations and support cost- and privacy-aware deployment.",
+   "short_name": "Preprint_Sapireddy_2026_EvaluatingLanguageModelsOrchestrator",
+   "score": 1.639,
+   "p_pick": 0.577,
+   "match_terms": [
+    "multi-agent"
    ],
    "biorxiv_category": "bioinformatics"
   },
@@ -197,7 +249,8 @@
    "score": 1.511,
    "p_pick": 0.536,
    "match_terms": [
-    "agentic ai"
+    "agentic ai",
+    "multi-agent"
    ],
    "biorxiv_category": "bioinformatics"
   },
@@ -486,30 +539,6 @@
    "short_name": "PLOSCB_Liu_2026_SystematicClusteringAlignmentFeature",
    "score": 1.884,
    "p_pick": 0.478
-  },
-  {
-   "id": "10.1038_s41467-026-78887-x",
-   "doi": "10.1038/s41467-026-78887-x",
-   "url": "https://doi.org/10.1038/s41467-026-78887-x",
-   "title": "Agentic intelligent data engine for scientific large language models",
-   "authors": [
-    "Shufang Xie",
-    "Zequn Liu",
-    "Pan Deng",
-    "Renqian Luo",
-    "Yingce Xia",
-    "Tao Qin",
-    "Rui Yan"
-   ],
-   "venue": "NatCommun",
-   "venue_name": "Nature Communications",
-   "journal": "NC",
-   "date": "2026-11-04",
-   "type": "published",
-   "abstract": "Artificial intelligence is reshaping scientific discovery across diverse fields. Yet scientific AI remains constrained by data curation, which demands substantial manual effort and deep domain expertise, creating major cost and scalability barriers. Here we present the Agentic Intelligent Data Engine (AIDE), a multi-agent framework that automates data curation for scientific AI. AIDE collects, selects, and organizes data in three stages, providing an end-to-end pipeline that turns a data request into training-ready datasets. We benchmarked AIDE on 14 tasks across biomedical and chemical domains. Scientific AI models built with AIDE-curated datasets matched or outperformed those built with manually curated data, and AIDE's fully automated preparation delivered significant gains in efficiency and data utilization without compromising quality. These findings provide consistent evidence of AIDE's applicability across scientific domains and usage paradigms and demonstrate its potential to accelerate scientific AI development and democratize access to scientific AI.",
-   "short_name": "NC_Xie_2026_AgenticIntelligentDataEngine",
-   "score": 1.881,
-   "p_pick": 0.477
   },
   {
    "id": "10.1101_2025.09.17.676530",
@@ -1069,7 +1098,8 @@
    "score": 1.101,
    "p_pick": 0.421,
    "match_terms": [
-    "agentic ai"
+    "agentic ai",
+    "llm agent"
    ],
    "biorxiv_category": "bioinformatics"
   },
@@ -1101,27 +1131,6 @@
    "biorxiv_category": "bioinformatics"
   },
   {
-   "id": "10.64898_2025.12.24.696405",
-   "doi": "10.64898/2025.12.24.696405",
-   "url": "https://www.biorxiv.org/content/10.64898/2025.12.24.696405v4",
-   "title": "VINE: Variational inference for scalable Bayesian reconstruction of species and cell-lineage phylogenies",
-   "authors": [
-    "A. Siepel",
-    "R.  Hassett",
-    "S. J.  Staklinski"
-   ],
-   "venue": "Preprint",
-   "venue_name": "bioRxiv",
-   "journal": "Preprint",
-   "date": "2026-11-27",
-   "type": "preprint",
-   "abstract": "Bayesian methods are now widely used in reconstructing both species and cell-lineage phylogenies, but they remain heavily reliant on computationally intensive Markov chain Monte Carlo sampling. Phylogenetic variational inference (VI) circumvents this dependency but so far has been limited in speed and scalability. Here we introduce Variational Inference with Node Embeddings (VINE), a computational method that combines an embedding of taxa in a high-dimensional space and a distance-based \"decoder\" with several algorithmic innovations to dramatically improve phylogenetic VI. VINE supports both standard DNA substitution models and CRISPR barcode-mutation models for inference of cell-lineage trees and tissue-migration histories. In extensive simulation experiments, we show that VINE approaches the best available Bayesian methods in both model fit and uncertainty quantification, at speeds orders of magnitude faster. We then apply VINE to ~1,000 complete SARS-CoV-2 genomes and ~900 lung-cancer cell barcodes, showing reductions in compute time from days to hours or minutes.",
-   "short_name": "Preprint_Siepel_2026_VineVariationalInferenceScalable",
-   "score": 1.705,
-   "p_pick": 0.418,
-   "biorxiv_category": "bioinformatics"
-  },
-  {
    "id": "10.64898_2026.11.18.767745",
    "doi": "10.64898/2026.11.18.767745",
    "url": "https://www.biorxiv.org/content/10.64898/2026.11.18.767745v1",
@@ -1142,6 +1151,30 @@
    "p_pick": 0.406,
    "match_terms": [
     "sc/spatial method"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.11.03.763979",
+   "doi": "10.64898/2026.11.03.763979",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.03.763979v1",
+   "title": "Autonomous generalizability auditing of scientific foundation models",
+   "authors": [
+    "Y. Ektefaie",
+    "S.  Jain",
+    "P.  Sabeti"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-04",
+   "type": "preprint",
+   "abstract": "Determining where scientific foundation models generalize beyond their development data is essential for reliable use, but aggregate benchmarks obscure performance limits and rigorous audits are difficult to conduct routinely. Here, we introduce AutoSPECTRA, a coding-agent protocol for systematic generalizability auditing. To inform its design, we reviewed 38 studies across five biological domains and evaluated coding agents, which generated hypotheses and empirical analyses but applied inconsistent standards for judging evidence. We then structured AutoSPECTRA around measurable generalization axes, prespecified analyses, controlled comparisons and independent confirmation. Across four biological foundation models, audits linked performance to protein sequence composition and relatedness to pretraining data (ESMFold2), representation of perturbations in training (STATE), effective spatial resolution (CONCH), and residue-level genomic, evolutionary and structural context (AlphaMissense). Agents also evaluated alternative explanations and rejected unsupported hypotheses. AutoSPECTRA provides a systematic approach to discovering and testing the limits of scientific foundation models.",
+   "short_name": "Preprint_Ektefaie_2026_AutonomousGeneralizabilityAuditingSc",
+   "score": 1.004,
+   "p_pick": 0.398,
+   "match_terms": [
+    "llm agent"
    ],
    "biorxiv_category": "bioinformatics"
   },
@@ -1247,6 +1280,36 @@
    "biorxiv_category": "bioinformatics"
   },
   {
+   "id": "10.64898_2026.11.26.769339",
+   "doi": "10.64898/2026.11.26.769339",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.26.769339v1",
+   "title": "Enzymado: Are Protein Language Models Getting Better at Enzyme Tasks?",
+   "authors": [
+    "J. M. Barraza Chavez",
+    "R.  Almada Monter",
+    "W.  Chau",
+    "R. A.  Barghout",
+    "A. A.  Rakib",
+    "M.  Kirby",
+    "R.  Mahadevan",
+    "A.  Jinich",
+    "B.  Sanchez-Lengeling"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-28",
+   "type": "preprint",
+   "abstract": "Protein language model (PLM) embeddings are a common representation for enzyme engineering tasks. PLMs are pretrained using vast protein data, and while enzymes are proteins, they are distinguished by their catalytic nature, which is dependent on substrates and reaction mechanisms. Current PLM evaluations test isolated properties with incompatible data, splits, and metrics, leaving open how PLMs can better serve enzymes and what drives their performance. We present Enzymado, a framework for evaluating enzyme representations, with property datasets curated from public databases and experimental protein engineering studies, spanning kinetics, mutation effects, function, binding, solubility, and residue annotations. Enzymado standardizes data cleaning, evaluation splits, prediction heads, and metrics throughout the comparison of 14 PLMs. Representations compete through paired-bootstrap matches with ties set by measured training-seed noise, and a weighted Bradley-Terry model aggregates these matches into ratings with confidence intervals. Datasets, models, and properties are presented as executable cards, so that rating differences trace to modeling attributes and become testable hypotheses. We find that newer PLMs do not rank higher: the six released after December 2024 have the six lowest ratings. Neither parameter count nor embedding size predicts the best rating, while structure-aware pretraining leads, most clearly on catalytic residue tasks. The predictor head has a comparable effect to PLM choice on ratings, and rankings transfer only partly to distant homologs and engineering campaigns. New datasets enter through a documented ingestion workflow, which an LLM coding agent followed to add 28 of the 36 case studies; code, data, and cards are publicly available on GitHub with a live leaderboard offering practical modeling recommendations.",
+   "short_name": "Preprint_Chavez_2026_EnzymadoProteinLanguageModels",
+   "score": 0.926,
+   "p_pick": 0.381,
+   "match_terms": [
+    "llm agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
    "id": "10.64898_2026.11.03.763968",
    "doi": "10.64898/2026.11.03.763968",
    "url": "https://www.biorxiv.org/content/10.64898/2026.11.03.763968v1",
@@ -1290,6 +1353,35 @@
    "p_pick": 0.36,
    "match_terms": [
     "optimal transport"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.11.25.769346",
+   "doi": "10.64898/2026.11.25.769346",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.25.769346v1",
+   "title": "DASTevolve: Evolving executable protein-design programs with large language models",
+   "authors": [
+    "Y. Zhao",
+    "Z.  Gao",
+    "J.  Wang",
+    "K.  Wang",
+    "J.  Chen",
+    "C.  Gu",
+    "P.-A.  Heng",
+    "C.-Y.  Hsieh"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-28",
+   "type": "preprint",
+   "abstract": "Protein engineering often requires improving one property while preserving others across multiple regions or molecular states. An aggregate score can reveal a poor design yet offer little guidance about which decision to revise. We introduce DASTevolve, which represents a design task as two linked abstract syntax trees. The functional tree specifies objectives and state relationships, and its links to the structural tree identify where edits are permitted for each objective. A large language model (LLM), as inspired by the recent works on coding agents, proposes program revisions from evaluation feedback, and a sequence optimizer searches within the compiled constraints. In an -synuclein binder-design ablation with 2,000 candidate evaluations per method, the best feasible DASTevolve candidate achieved an ESMFold binder-chain confidence score (pLDDT) of 63.1, compared with 52.9 for the strongest of three controls, a single-tree controller. In an enzyme-scaffold redesign comparison with one retained trajectory per condition, four of the first ten accepted proposals under region- and objective-specific feedback revised editing rules or functional mappings. Neither control trajectory showed such revisions over the same window. Additional case studies illustrate how the representation accommodates antibody design, peptide selectivity, and ligand-responsive design. Together, these results show how an LLM can use evaluation feedback to revise an executable protein design program while preserving a traceable link from functional objectives to individual sequence edits.",
+   "short_name": "Preprint_Zhao_2026_DastevolveEvolvingExecutableProtein",
+   "score": 0.41,
+   "p_pick": 0.36,
+   "match_terms": [
+    "llm agent"
    ],
    "biorxiv_category": "bioinformatics"
   },
@@ -1366,6 +1458,29 @@
    "biorxiv_category": "bioinformatics"
   },
   {
+   "id": "10.1038_s41467-026-79242-w",
+   "doi": "10.1038/s41467-026-79242-w",
+   "url": "https://doi.org/10.1038/s41467-026-79242-w",
+   "title": "LitMOF: An LLM Multi-Agent for Literature-Validated Metal-Organic Frameworks Database Correction and Expansion",
+   "authors": [
+    "Honghui Kim",
+    "Dohoon Kim",
+    "Jihan Kim"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-11-23",
+   "type": "published",
+   "abstract": "Metal–organic framework databases have grown rapidly through experimental deposition and large-scale literature extraction, yet recent analyses indicate that nearly half of their entries contain substantial structural errors. These errors propagate through high-throughput screening and machine-learning workflows, limiting the reliability of data-driven materials discovery. Repairing them is difficult because the necessary evidence is scattered across crystallographic files, synthesis descriptions, and the primary literature. Here we present LitMOF, a multi-agent framework driven by large language models that reads the original publication for each structure and cross-validates it against the deposited entry to repair errors. Applying LitMOF to the metal–organic framework subset of the Cambridge Structural Database, we assembled LitMOF-DB, a curated set of 189,567 computation-ready structures that includes 9,277 repaired entries, or 69.1% of the not-computation-ready structures in the latest CoRE MOF database. The system also recovered 8,771 synthesized but undeposited frameworks missing from existing resources. Using direct air capture screening as a case study, we show that structural errors distort predicted adsorption energies and CO 2 /H 2 O selectivity, which misranks materials, produces false positives, and omits high-performing candidates. This work offers a route toward self-correcting scientific databases and toward database curation driven by large language models.",
+   "short_name": "NC_Kim_2026_LitmofLlmMultiAgent",
+   "score": 0.251,
+   "p_pick": 0.36,
+   "match_terms": [
+    "multi-agent"
+   ]
+  },
+  {
    "id": "10.1093_nar_gkag1334",
    "doi": "10.1093/nar/gkag1334",
    "url": "https://doi.org/10.1093/nar/gkag1334",
@@ -1387,6 +1502,63 @@
    "match_terms": [
     "sc/spatial method"
    ]
+  },
+  {
+   "id": "10.64898_2026.09.28.755102",
+   "doi": "10.64898/2026.09.28.755102",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.09.28.755102v2",
+   "title": "Whole-catalog reference distributions for reading one person's polygenic scores, built by an agent-optimized GPU scorer",
+   "authors": [
+    "A. Afyouni",
+    "B.  Yang",
+    "C.  Liu"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-19",
+   "type": "preprint",
+   "abstract": "Objective: A polygenic score (PGS) is interpretable only as a percentile within a reference distribution, so a person who wants their risk across many diseases/traits needs every candidate model calibrated against a reference distribution. A precalculated frozen reference scoring every genome in a reference panel against every PGS model requires extensive computing resources using current software. Materials and Methods: We reformulated PGS calculation as a sparse matrix product on a GPU and had an autonomous coding agent optimize it under strict numerical validation against pgsc_calc, once on a frozen synthetic training set and once on a 1000 Genomes (1000G) training set, and reran the synthetic training loop three times to assess the variances. Results: On its synthetic training set the scorer sped up 10.6-fold and ran 71-fold faster than pgsc_calc. On 10 genomes and 10 models from the 1000G validation set, the synthetic-trained scorer was 15.3-fold slower than the 1000G-trained version and diverged from pgsc_calc (maximum absolute difference 3.7x10-1 vs. 3.1x10-4). Across three reruns, agent trajectory variance explained 91 to 96% of wall-clock variance. A memory-bounded rebuild then scored all 3,202 individuals' genotypes against all 5,385 models in 6.5 h within a 72 GB memory cap. Discussion: Checking an agent's code only on the data it was tuned on cannot catch overfitting, and reruns of the same prompt differ widely. Conclusion: We release ancestry-stratified reference distributions for the whole PGS Catalog, so a new person's score can be read without rescoring the reference panel.",
+   "short_name": "Preprint_Afyouni_2026_WholeCatalogReferenceDistributions",
+   "score": 0.585,
+   "p_pick": 0.36,
+   "match_terms": [
+    "llm agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.11.11.765839",
+   "doi": "10.64898/2026.11.11.765839",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765839v1",
+   "title": "SPIDER: Contextualizing Biomedical Knowledge for Evidence-Grounded Scientific Reasoning",
+   "authors": [
+    "M. Liu",
+    "W.  Zhao",
+    "J.  Chen",
+    "X.  Quan",
+    "X.  Wang",
+    "J.  Feng",
+    "X.  Zhou",
+    "J.  Han",
+    "Y.  Zhang",
+    "Y.  Wang",
+    "X.  Zhang",
+    "W.  Xie"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-18",
+   "type": "preprint",
+   "abstract": "Aggregated relations in biomedical knowledge graphs can obscure evidence and study conditions, complicating the distinction between scientific disagreement and contextual differences. Here we introduce SPIDER, a multi-agent framework grounding biomedical relations in literature evidence and extracting study conditions for interpretation. Applied to a graph integrating 48 databases and ontologies, SPIDER analyzed 1.95 million PubMed abstracts, adding 2.31 million previously unrepresented, literature-supported entity pairs to construct SPIDER-KG. Daily updates incorporate relations and evidence from newly indexed PubMed records. Across 89,937 evidence-supported comparisons of potentially incompatible relations, SPIDER classified 79.0% as contextual differences, and 6.1% as genuine disagreement, achieving 80.3% macro-F1 averaged across both categories against expert annotations. On SPIDER-Bench and four biomedical reasoning benchmarks, SPIDER-KG improved large language models' interpretation of evidence-supported biomedical relationships. Retrospective analysis of newly reported gene--disease relationships further demonstrated how evidence-linked knowledge can contextualize emerging discoveries. SPIDER-KG provides a reusable, incrementally extensible evidence layer for biomedical reasoning.",
+   "short_name": "Preprint_Liu_2026_SpiderContextualizingBiomedicalKnowl",
+   "score": 0.197,
+   "p_pick": 0.36,
+   "match_terms": [
+    "multi-agent"
+   ],
+   "biorxiv_category": "bioinformatics"
   },
   {
    "id": "10.1371_journal.pcbi.1014828",
@@ -1445,6 +1617,39 @@
     "sc tool/benchmark"
    ],
    "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.11.11.766014",
+   "doi": "10.64898/2026.11.11.766014",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.766014v1",
+   "title": "Large language models complement established workflows for mechanistic model construction and refinement in systems biology",
+   "authors": [
+    "D. Doresic",
+    "Y.  Liu",
+    "V.  Wieland",
+    "P. J.  Jost",
+    "M.  Huth",
+    "S.  Merkt",
+    "C.  Alvarez-Garavito",
+    "P. R.  Moore Dillems",
+    "C.  Thiele",
+    "L.  Seep",
+    "D.  Pathirana",
+    "J.  Hasenauer"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-13",
+   "type": "preprint",
+   "abstract": "Mechanistic models provide a framework for describing, understanding, and predicting biological processes, but their development requires an interdisciplinary team with expertise in biology, mathematics, and computation. Here we present Octomod, a multi-agent workflow based on large language models (LLMs) that integrates biological knowledge retrieval, model construction, parameter estimation, and hypothesis testing. Built on established software tools, including AMICI and pyPESTO, and community standards, including SBML and PEtab, Octomod supports model development and refinement through natural-language interaction with a user. The agents' proposals must pass defined checks and the user's decision before they are used. Every input, model, check, and decision is recorded, so that model building remains transparent and reproducible. We applied Octomod to four problems. Three used published data and differ in model size and in how much the user guided the run: Octomod constructed a model that matched a published model without user guidance, supported the interactive refinement of a gene-regulatory model, and built models of cell-cell communication that explained the responses of five immune cell types to different stimuli. In the fourth application, on newly generated and unpublished lipidomics data, Octomod helped to determine which processes the measurements could inform, identify unresolved label fluxes, and reduce a supplied model to those processes. Together, these results show how LLMs can strengthen and complement established workflows for constructing and refining biologically informed models.",
+   "short_name": "Preprint_Doresic_2026_LargeLanguageModelsComplement",
+   "score": 0.793,
+   "p_pick": 0.36,
+   "match_terms": [
+    "multi-agent"
+   ],
+   "biorxiv_category": "systems biology"
   },
   {
    "id": "10.1101_2025.03.12.642799",
@@ -1524,6 +1729,28 @@
    "match_terms": [
     "sc/spatial method"
    ]
+  },
+  {
+   "id": "10.64898_2026.11.04.760946",
+   "doi": "10.64898/2026.11.04.760946",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.04.760946v1",
+   "title": "European LD proxies lose tagging for 43% of GWAS leads in the African panel: a chromosome 22 analysis with SwiftLD, an 826-fold faster, byte-identical vcftools LD",
+   "authors": [
+    "J. Christensen"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-11-05",
+   "type": "preprint",
+   "abstract": "SwiftLD is a drop-in replacement for the pairwise linkage disequilibrium (LD) modes of vcftools 0.1.17, --hap-r2 and --geno-r2, which population-genetic pipelines use to compute r2, D and D' between nearby variants. On three regions of 1000 Genomes chromosome 22 with 503 to 2,504 samples it wrote the same output as vcftools, byte for byte, and was 826-fold faster (geometric mean at two threads on an AVX-512 CPU). It was also 7.6-fold faster than PLINK 2, the fastest alternative, from VCF input to LD output on all five regions tested; PLINK 2 writes a different file, although its r2 values agree with vcftools' within 10^-6. One megabase with 503 samples took vcftools 29 s and SwiftLD 0.049 s, and on an ordinary AVX2 laptop SwiftLD was 102-fold faster than vcftools at 12 threads. vcftools was slow because it repeatedly re-reads genotypes from a temporary file, counts haplotypes individually and flushes every output row. I built SwiftLD with correctness-gated coding agents (Claude Opus 5.5): every change had to keep the output byte-identical to vcftools. No output byte differed in 167,749 differential tests on three machines. On chromosome 22, the best European LD proxy of a GWAS lead kept r2 >= 0.8 for 57.4% of leads in the African panel and 85.6% to 92.7% in other panels (98.1% in a European split-half control). Code and a two-command reproduction: https://github.com/joe-b-christensen/swiftld.",
+   "short_name": "Preprint_Christensen_2026_EuropeanLdProxiesLose",
+   "score": 0.499,
+   "p_pick": 0.36,
+   "match_terms": [
+    "llm agent"
+   ],
+   "biorxiv_category": "bioinformatics"
   },
   {
    "id": "10.64898_2026.10.28.762506",

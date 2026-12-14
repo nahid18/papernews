@@ -219,8 +219,10 @@ biorxiv_categories = ["bioinformatics", "genomics", "systems biology", "genetics
 journals = ["NatMethods", "NatBiotech", "NatCompSci", "Bioinformatics", "GenomeBiol", "GenomeRes", "CellSyst", "PLOSCompBiol", "NAR", "NatCommun", "CG", "Nature", "Science", "Cell"]
 
 must_match = [
-  ["agentic ai", "\\b(agentic\\s+(ai|workflow|framework|system|benchmark|scientist|bioinformatics|biology|model|pipeline|optimization|discovery|research)|ai\\s+scientist|virtual\\s+lab|bio[-\\s]?agent)\\b"],
-  ["llm agent", "\\b(llm|large\\s+language\\s+model|autonomous|multi[-\\s]?|coding)\\s+agents?\\b.{0,50}\\b(biolog|bioinformatic|genom|single[-\\s]cell|scrna|protein|drug|scientific|discovery|workflow|analysis|benchmark)\\b"],
+  ["agentic ai", "\\bagentic\\s+(ai|workflow|framework|system|benchmark|bioinformatics|biology|model|pipeline|optimization|discovery|research|ecosystem|prediction)\\b"],
+  ["ai scientist", "\\b(ai\\s+scientist|virtual\\s+lab|autonomous\\s+scientist|scientific\\s+agent)\\b"],
+  ["llm agent", "\\b((llm|large\\s+language\\s+model|coding|tool[-\\s]using)[-\\s]+agents?|bio[-\\s]?agent)\\b"],
+  ["multi-agent", "\\bmulti[-\\s]agent\\s+(system|framework|workflow|architecture|llm|ai|model|pipeline|benchmark|discovery|collaboration)\\b"],
   ["foundation model", "\\bfoundation\\s+model\\b.{0,40}\\b(single[-\\s]cell|genom|transcriptom|dna|rna|cell|protein|biolog)\\b"],
   ["sc/spatial method", "\\b(single[-\\s]cell|spatial\\s+transcriptomics).{0,40}\\b(algorithm|method|framework|benchmark|package|software)\\b"],
   ["sc tool/benchmark", "\\b(differential\\s+expression|batch\\s+correction|trajectory\\s+inference|cell[-\\s]cell\\s+communication|deconvolution|imputation).{0,40}\\b(method|model|tool|benchmark)\\b"],
