@@ -1,0 +1,1500 @@
+{
+ "month": "2026-07",
+ "generated": "2026-12-14",
+ "in_progress": false,
+ "pool": 3072,
+ "scoring_mode": "cold_start",
+ "papers": [
+  {
+   "id": "10.64898_2026.07.04.736527",
+   "doi": "10.64898/2026.07.04.736527",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.04.736527v1",
+   "title": "BertST: BERT-based Spatial Domain Identification in Patient Data",
+   "authors": [
+    "G. O. Nnadi"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-09",
+   "type": "preprint",
+   "abstract": "AO_SCPLOWBSTRACTC_SCPLOWSpatial transcriptomics enables the study of gene expression within its native tissue context, providing critical insights into cellular organization and microenvironment-driven biological processes. A key challenge in this field is spatial domain identification, which aims to partition tissue into coherent regions by jointly leveraging gene expression and spatial information. Existing approaches are predominantly based on Graph Neural Networks (GNNs), and approach based on Transformers particularly, Bidirectional Encoder Reppresentation Transformer (BERT) model for modelling both local and long-range dependencies remains largely unexplored. In this work, we propose BERT for Spatial Transcriptomics (BertST), a transformer-based framework that reformulates spatial transcriptomics as a graph-to-text representation learning problem. Building upon the BERTwalk paradigm, we construct a task-specific multi-graph representation integrating spatial adjacency, pruned gene-expression similarity, and a fully connected gene-expression graph. This design enables the modelling of both local spatial structure and global molecular relationships. Random walks over these graphs are treated as sequences, allowing a BERT model to learn contextualised node embeddings. To further enhance representation quality, we introduce a hierarchical multi-graph propagation strategy, where embedding refinement is performed sequentially: first on the fully connected graph to capture global structure, followed by the pruned graph to refine molecular relationships, and finally on the spatial graph to enforce local smoothness. This ordering ensures that global information is effectively distributed and progressively constrained by biologically meaningful neighbourhoods. We also improve computational efficiency by leveraging PecanPy, a fast and scalable implementation of node2vec, enabling efficient random walk generation on dense graphs. Experimental results on multiple 10x Visium datasets, including DLPFC and Human Breast Cancer, demonstrate that BertST consistently outperforms or matches GNN-based methods such as ConST, CCST, and SpaceFlow in terms of Adjusted Rand Index (ARI) and Adjusted Mutual Information (AMI). Overall, BertST highlights the potential of transformer-based architectures for spatial omics analysis by effectively capturing both local and long-range spatial-molecular dependencies, offering a promising alternative to traditional graph-based methods.",
+   "short_name": "Preprint_Nnadi_2026_BertstBertBasedSpatial",
+   "score": 2.082,
+   "p_pick": 0.725,
+   "match_terms": [
+    "sc/spatial method"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag250",
+   "doi": "10.1093/bioinformatics/btag250",
+   "url": "https://doi.org/10.1093/bioinformatics/btag250",
+   "title": "Agentomics: an agentic system that autonomously develops novel state-of-the-art solutions for biomedical machine learning tasks",
+   "authors": [
+    "Vlastimil Martinek",
+    "Andrea Gariboldi",
+    "Dimosthenis Tzimotoudis",
+    "Mark Galea",
+    "Elissavet Zacharopoulou",
+    "Aitor Alberdi Escudero",
+    "Edward Blake",
+    "David Čechák",
+    "Luke Cassar",
+    "Alessandro Balestrucci",
+    "Panagiotis Alexiou"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Extracting knowledge from biomedical data is crucial for advancing our understanding of biological systems and developing novel therapeutics. The quantity, quality, and resolution of biomedical data constantly evolves, requiring the automation of biomedical machine learning (ML). Existing Automated ML tools lack flexibility, while large language models (LLMs) struggle to consistently deliver reproducible machine learning codebases, and existing LLM Agent-powered solutions lag behind human-engineered ML models. RESULTS: Here, we introduce Agentomics, an autonomous LLM-powered agentic system for end-to-end ML experimentation. Given a biomedical dataset, Agentomics implements various ML modeling strategies, and produces a ready-to-use ML model. Agentomics introduces strict validation checkpoints for standard ML development steps, allowing gradual development on top of working code with defined interfaces and validated artifacts. Further, it offers native support for biomedical foundation models that can be leveraged during experimentation. The generic nature of Agentomics allows the user to create ML solutions for a large variety of datasets and use various LLMs. We evaluate Agentomics across 20 datasets from the domains of Protein Engineering, Drug Discovery, and Regulatory Genomics. When benchmarked against other agentic systems, Agentomics outperformed them in all tested domains. When benchmarked against human expert solutions, Agentomics generated novel state-of-the-art models for 11/20 established benchmark datasets. AVAILABILITY AND IMPLEMENTATION: Agentomics is implemented in Python. Source code and documentation are freely available at: https://github.com/BioGeMT/Agentomics-ML.",
+   "short_name": "Bioinfo_Martinek_2026_AgentomicsAgenticSystemAutonomously",
+   "score": 2.065,
+   "p_pick": 0.719,
+   "match_terms": [
+    "agentic ai",
+    "llm agent"
+   ]
+  },
+  {
+   "id": "10.64898_2026.07.07.736993",
+   "doi": "10.64898/2026.07.07.736993",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.07.736993v1",
+   "title": "Metagenomic contextualization of proteins with state space models",
+   "authors": [
+    "N. Azbijari",
+    "J. H.  Wynne",
+    "M.  David",
+    "A. R.  Thurber"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-11",
+   "type": "preprint",
+   "abstract": "Genomic foundation models have emerged as powerful tools for learning representations of biological sequences, but existing approaches predominantly rely on Transformer architectures, whose quadratic attention complexity limits their ability to capture long-range genomic context. This limitation is particularly relevant for metagenomics, where sequencing data have increased more than 500-fold since 2011, generating increasingly large and diverse datasets. For example, gLM2, a Transformer-based mixed-modality genomic language model, was trained with a context window of 4,096 tokens, limiting its ability to capture extended genomic context within metagenomic contigs. Developing scalable architectures capable of processing longer sequences while integrating protein and nucleotide information is therefore essential for advancing genomic foundation models. We introduce Nammu, a 167-million-parameter, bidirectional Mamba-based genomic foundation model that integrates protein and nucleotide sequences within a 20,000-token context window. Leveraging the linear scaling of state-space models, Nammu was trained using a curriculum learning strategy on the OpenMetaGenomic (OMG) corpus, first incorporating 64 million protein sequences followed by 32 million mixed-modality metagenomic contigs. Despite using approximately 37\\% fewer training tokens than gLM2, Nammu outperformed this Transformer-based model in taxonomic classification across all evaluated taxonomic ranks on a marine metagenomic dataset from the Critical Assessment of Metagenome Interpretation (CAMI). On the exact-feature-unmatched CAMI II Strain Madness test set, Nammu achieved higher all-contig genus-classification accuracy than Kraken2 (0.9182 versus 0.8142). Nammu further outperformed gLM2 (150M) in KEGG Orthology prediction using deep-sea metagenome-assembled genomes. Together, these results demonstrate the potential of state-space architectures for scalable, multimodal genomic representation learning and highlight their ability to support accurate taxonomic and functional predictions from metagenomic sequences.",
+   "short_name": "Preprint_Azbijari_2026_MetagenomicContextualizationProteins",
+   "score": 2.007,
+   "p_pick": 0.699,
+   "match_terms": [
+    "foundation model"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1371_journal.pcbi.1014492",
+   "doi": "10.1371/journal.pcbi.1014492",
+   "url": "https://doi.org/10.1371/journal.pcbi.1014492",
+   "title": "Popformer: Learning general signatures of positive selection with a self-supervised transformer",
+   "authors": [
+    "Leon Zong",
+    "Sorelle A. Friedler",
+    "Sara Mathieson"
+   ],
+   "venue": "PLOSCompBiol",
+   "venue_name": "PLOS Computational Biology",
+   "journal": "PLOSCB",
+   "date": "2026-07-15",
+   "type": "published",
+   "abstract": "Understanding natural selection can help shed light on the genetics underpinning adaptive evolution. The widespread availability of large-scale human genetic variation data has led to the development of data-driven methods for detecting signatures of selection, many of which are based on deep learning. However, these methods often fail to generalize well to the diversity of selection signatures across a broad range of evolutionary scenarios. We propose a novel transformer-based model, Popformer, for learning encodings of general patterns of genetic variation. Popformer includes site-wise and haplotype-wise attention, allowing us to capture variation among both genetic positions and individuals. It additionally learns relative positional embeddings for inter-SNP distances. The model is pre-trained with an analog of the masked language modeling objective across a range of real human genomic data, similar to the task of genetic imputation. Using dimensionality reduction, we show that the pre-trained model learns meaningful embeddings of genomic windows that correspond with population structure. We also show that the model can accurately perform genotype imputation. We further fine-tune the model on selection classification and demonstrate that our model is more accurate than other selection classification methods, on selection simulations of both well-specified and mis-specified demographic models. Using a novel real data validation approach, we apply Popformer to human data from the 1000 Genomes Project and reveal its ability to generalize from simulated data to the diversity of real data. Overall, our method provides a new direction for population genetic inference methods, with future fine-tuning applications including the inference of recombination rates, introgression, and local ancestry.",
+   "short_name": "PLOSCB_Zong_2026_PopformerLearningGeneralSignatures",
+   "score": 1.899,
+   "p_pick": 0.663,
+   "match_terms": [
+    "sc tool/benchmark"
+   ]
+  },
+  {
+   "id": "10.64898_2026.07.23.740319",
+   "doi": "10.64898/2026.07.23.740319",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.23.740319v1",
+   "title": "GPSNorm: Gaussian Process Spatial Normalization for Spatial Transcriptomics",
+   "authors": [
+    "A. Taychameekiatchai",
+    "X.  Zhan",
+    "G.  Xiao",
+    "P.  Ruan"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-27",
+   "type": "preprint",
+   "abstract": "Spatial transcriptomics technologies enable measurement of gene expression while preserving spatial tissue organization, but they remain highly sensitive to technical variability such as library size differences, slide-level effects, and spatial artifacts. Most existing normalization approaches treat normalization as a preprocessing step and perform downstream analyses on normalized values as fixed inputs, ignoring the uncertainty introduced during normalization. We introduce GPSNorm (Gaussian Process Spatial Normalization), a Bayesian spatial normalization framework that jointly models technical variation, spatial structure, and biological signal within a unified hierarchical model. GPSNorm represents gene expression counts using a negative binomial latent Gaussian model whose spatial component is a Gaussian Markov random field approximating a Gaussian process and performs efficient approximate Bayesian inference using the Integrated Nested Laplace Approximation (INLA), producing posterior estimates that propagate normalization uncertainty into downstream differential expression analysis. In simulations anchored to empirical spatial transcriptomics data, GPSNorm accurately recovers spatial technical structure and improves log-fold change estimation compared with existing normalization methods. Applications to three spatial transcriptomics datasets--including human dorsolateral prefrontal cortex Visium data, a GeoMx COVID-19 lung damage study, and the Spatial Organ Atlas kidney dataset--demonstrate improved preservation of biologically expected spatial patterns and marker gene contrasts. These results show that jointly modeling normalization and downstream inference can improve the robustness and interpretability of spatial transcriptomics analyses.An open-source R implementation of GPSNorm is available at https://github.com/Tiny-Quant/GPSNorm.",
+   "short_name": "Preprint_Taychameekiatchai_2026_GpsnormGaussianProcessSpatial",
+   "score": 2.313,
+   "p_pick": 0.62,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag508",
+   "doi": "10.1093/bioinformatics/btag508",
+   "url": "https://doi.org/10.1093/bioinformatics/btag508",
+   "title": "Structural-information guided fusion for spatial domain identification from spatial transcriptomics",
+   "authors": [
+    "MF Zhang",
+    "Peng Gao",
+    "C Chen",
+    "X Y Ma",
+    "Xin Chen",
+    "Shaoqing Feng"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Accurate spatial domain identification is essential for understanding tissue organization and pathological mechanisms in spatial transcriptomics. However, existing methods mainly rely on expression profiles and spatial coordinates. Intercellular interactions are often overlooked. At the same time, preserving both local neighborhood continuity and global topological structure remains difficult. RESULTS: We propose SGFST (Structural-information Guided Fusion for spatial domain identification from Spatial Transcriptomics), a novel framework for spatial domain identification in spatial transcriptomics. SGFST integrates a spatial graph and a signal graph, and employs a dual-branch graph convolutional network with attention-based fusion to capture complementary spatial and functional information. In addition, SGFST jointly optimizes a Bayesian personalized ranking loss, a zero-inflated negative binomial loss, and a distance structural information constraint to preserve local neighborhood continuity, reconstruct expression signals, and maintain global topological consistency. Experimental results on multiple datasets demonstrate that SGFST outperforms several state-of-the-art methods in spatial domain identification. AVAILABILITY AND IMPLEMENTATION: The code of SGFST is available at Github (https://github.com/xkmaxidian/SGFST) and Zenodo (DOI: 10.5281/zenodo.20624899).",
+   "short_name": "Bioinfo_Zhang_2026_StructuralInformationGuidedFusion",
+   "score": 1.766,
+   "p_pick": 0.618,
+   "match_terms": [
+    "sc/spatial method"
+   ]
+  },
+  {
+   "id": "10.1093_bioinformatics_btag506",
+   "doi": "10.1093/bioinformatics/btag506",
+   "url": "https://doi.org/10.1093/bioinformatics/btag506",
+   "title": "Cross-dataset annotation harmonization for cell-type hierarchy construction",
+   "authors": [
+    "Tianhong Zhou",
+    "Yixin Chen",
+    "Zhu Y",
+    "Jinmeng Jia",
+    "Xuegong Zhang",
+    "Lei Wei"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Single-cell transcriptomic datasets annotate cell types with diverse schemes and varying resolution. This poses challenges in building unified hierarchical cell-type structures and hinders integration of large-scale datasets. To address this, several computational methods have been developed to harmonize cell type annotations across datasets and build data-driven hierarchies of cell types. RESULTS: Here, we benchmarked three state-of-the-art methods: scHPL, treeArches, and CellHint. We evaluated these methods across five simulated scenarios and five real-world scenarios across cell types and organs. To assess harmonization results, we designed three metrics, Annotation Harmonization F1-score (AH-F1), Tree Edit Distance Similarity and Parent-Children Branches Similarity, comparing the constructed cell-type hierarchies and the knowledge-based ones. Based on the benchmarking results, we found that methods performed well in simulated scenarios but still have room for improvement in complex real-world data. Thus, we developed OTHarmonizer, a tool based on partial optimal transport (OT) for cell-type harmonization and hierarchy construction. OTHarmonizer excels in accurately capturing equivalent and hierarchical relationships between cell types, offering a more effective approach for the cell-type hierarchy construction across datasets. AVAILABILITY AND IMPLEMENTATION: The simulated and real-world datasets in the benchmark are available on https://figshare.com/articles/dataset/OTHarmonizer/28243205. The source codes for the benchmark and OTHarmonizer are available online on GitHub at https://github.com/Duck-Boss/OTHarmonizer.",
+   "short_name": "Bioinfo_Zhou_2026_CrossDatasetAnnotationHarmonization",
+   "score": 1.739,
+   "p_pick": 0.609,
+   "match_terms": [
+    "optimal transport"
+   ]
+  },
+  {
+   "id": "10.64898_2026.07.08.737248",
+   "doi": "10.64898/2026.07.08.737248",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.08.737248v1",
+   "title": "OCellus: A Language-Model Framework for Single-Cell, Spatial, and Perturbation Biology with Natural-Language Reasoning",
+   "authors": [
+    "C. Zhang",
+    "J.  Sun",
+    "Z.  Xu",
+    "R.  Liao",
+    "A.  Yin",
+    "H.  Gao",
+    "E.  Liu",
+    "Y.  Bao",
+    "L.  Zhao",
+    "G.  Wang"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-12",
+   "type": "preprint",
+   "abstract": "Computational modeling of cellular behavior--the virtual cell--has emerged as a stated grand challenge at the intersection of artificial intelligence and biology, yet existing foundation models remain specialized: single-cell models process dissociated transcriptomes only, spatial models require dedicated spatial-aware architectures, and perturbation predictors depend on manually curated knowledge bases that cap generalization. Here we introduce OCellus, a single nine-billion-parameter language model (Qwen3.5-9B) fine-tuned on twenty-two biological tasks that simultaneously addresses all three limitations through three coordinated technical contributions on a shared backbone. First, EvenClock encodes two-dimensional spatial coordinates as eighteen clockface sectors of text, enabling spatial reasoning on a vanilla language model without architectural modification; on ten spatial transcriptomics tasks OCellus attains 77 percent spatial-neighborhood accuracy, 96 percent spatial-cellchat accuracy, and 0.70 proportion-cosine similarity on spatial deconvolution, all without any spatial-aware architectural components. Second, per-gene language-model embeddings replace the Gene Ontology annotations that GEARS depends on, achieving Pearson correlation 0.945 on the Replogle 2022 perturbation benchmark versus 0.84 for GEARS across 457 completely unseen knockout genes. Third, OCellus-Agent provides a Planner-Router-Verifier natural-language interface that achieves 75 percent pipeline accuracy on eighty multi-task queries. Removing language-model embeddings collapses perturbation Pearson to 0.06, confirming that learned functional representations--not graph topology--drive the gain. As a cell-type encoder, OCellus ranks first among fourteen foundation models in linear-probe accuracy at 95.1 percent across four benchmark datasets, and reaches 72.6 percent average across twenty-two evaluated biological tasks--a 57-percentage-point absolute gain over the strongest baseline configuration. As a language model, OCellus uniquely generates natural-language explanations of its predictions, a capability absent from all competing methods. Code, pre-trained model weights, the graph-neural-network module, and the agent system will be made available upon publication.",
+   "short_name": "Preprint_Zhang_2026_OcellusLanguageModelFramework",
+   "score": 2.236,
+   "p_pick": 0.595,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag227",
+   "doi": "10.1093/bioinformatics/btag227",
+   "url": "https://doi.org/10.1093/bioinformatics/btag227",
+   "title": "Benchmarking AI scientists for omics data–driven biological discovery",
+   "authors": [
+    "Erpai Luo",
+    "Jinmeng Jia",
+    "Yifan Xiong",
+    "Xiangyu Li",
+    "Xiaobo Guo",
+    "Baoqi Yu",
+    "Minsheng Hao",
+    "Lei Wei",
+    "Xuegong Zhang"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Recent advances in large language models have enabled the emergence of AI scientists that aim to autonomously analyze biological data and assist scientific discovery. Despite rapid progress, it remains unclear to what extent these systems can extract meaningful biological insights from real experimental data. Existing benchmarks either evaluate reasoning in the absence of data or focus on predefined analytical outputs, failing to reflect realistic, data-driven biological research. RESULTS: Here, we introduce BAISBench (Biological AI Scientist Benchmark), a benchmark for evaluating AI scientists on real single-cell transcriptomic datasets. BAISBench comprises two tasks: cell type annotation across 15 expert-labeled datasets, and scientific discovery through 193 multiple-choice questions derived from biological conclusions reported in 41 published single-cell studies. We evaluated several representative AI scientists using BAISBench and, to provide a human performance baseline, invited five graduate-level bioinformaticians to collectively complete the same tasks. The results show that while current AI scientists fall short of fully autonomous biological discovery, they already demonstrate substantial potential in supporting data-driven biological research. These results position BAISBench as a practical benchmark for characterizing the current capabilities and limitations of AI scientists in biological research. We expect BAISBench to serve as a practical evaluation framework for guiding the development of more capable AI scientists and for helping biologists identify AI systems that can effectively support real-world research workflows. AVAILABILITY AND IMPLEMENTATION: https://github.com/EperLuo/BAISBench, https://huggingface.co/datasets/EperLuo/BaisBench.",
+   "short_name": "Bioinfo_Luo_2026_BenchmarkingAiScientistsOmics",
+   "score": 1.674,
+   "p_pick": 0.588,
+   "match_terms": [
+    "ai scientist"
+   ]
+  },
+  {
+   "id": "10.1093_bioinformatics_btag259",
+   "doi": "10.1093/bioinformatics/btag259",
+   "url": "https://doi.org/10.1093/bioinformatics/btag259",
+   "title": "Diffusion-based representation integration for foundation models improves spatial transcriptomics analysis",
+   "authors": [
+    "Atishay Jain",
+    "Tuan Minh Pham",
+    "David H. Laidlaw",
+    "Ying Ma",
+    "Ritambhara Singh"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: We propose DRIFT, a framework that integrates spatial context into the input representations for foundation models by leveraging diffusion on spatial graphs derived from spatial transcriptomics (ST) data. ST captures gene expression profiles while preserving spatial context, enabling downstream analysis tasks such as cell-type annotation, clustering, and cross-sample alignment. However, due to its emerging nature, there are very few foundation models that can utilize ST data to generate embeddings generalizable across multiple tasks. Meanwhile, well-documented foundational models trained on large-scale single-cell gene expression (scRNA-seq) data have demonstrated generalizable performance across scRNA-seq assays, tissues, and tasks; however, they do not leverage the spatial information in ST data. We use heat kernel diffusion to propagate embeddings across spatial neighborhoods, incorporating the local neighborhood context of the ST data while preserving the transcriptomic representations learned by state-of-the-art single-cell foundation models. RESULTS: We systematically benchmark five foundational models (both scRNA-seq and ST-based) across key ST tasks such as annotation, alignment, and clustering, ensuring a comprehensive evaluation of our proposed framework. Our results show that DRIFT significantly improves the performance of existing foundational models on ST data over specialized state-of-the-art methods. Overall, DRIFT is an effective, accessible, and generalizable framework that bridges the gap toward universal models for modeling spatial transcriptomics. AVAILABILITY AND IMPLEMENTATION: Code and data are available at https://github.com/rsinghlab/DRIFT.",
+   "short_name": "Bioinfo_Jain_2026_DiffusionBasedRepresentationIntegrat",
+   "score": 2.21,
+   "p_pick": 0.587
+  },
+  {
+   "id": "10.64898_2026.07.08.737358",
+   "doi": "10.64898/2026.07.08.737358",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.08.737358v1",
+   "title": "EcoXAI: Autonomous Agentic Ecosystem for Explainable Artificial Intelligence and Biomedical Discovery",
+   "authors": [
+    "N. Matsumoto",
+    "H.  Choi",
+    "P. J.  Freda",
+    "M. E.  Hernandez",
+    "Z. P.  Wang",
+    "J. H.  Moore"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-13",
+   "type": "preprint",
+   "abstract": "Motivation: As biomedical datasets and knowledge graphs continue to grow in size, complexity, and heterogeneity, navigating and extracting actionable insights from them presents a major bottleneck for researchers. There is a clear need for autonomous analytical solutions that can utilize recent advancements in agentic AI such as agent harnessing and loop engineering without introducing hallucination or workflow fragmentation. Researchers, regardless of technical expertise, need tools that streamline complex data analysis and deliver meaningful, actionable insights grounded in both data and established biomedical knowledge. EcoXAI addresses this by introducing a modular, customizable, containerized multi-agent system that structures analysis into explicit pipeline execution stages, lowering the computational barrier for clinical and translational researchers. Result: EcoXAI replaces monolithic AI text interfaces with an autonomous execution-driven framework with specialized bioinformatics agents for delivering proactive, data-driven insights grounded in established biological knowledge. Unlike purely LLM-driven or less integrated AI solutions prone to hallucinations or biologically implausible outcomes, EcoXAI's multi-agent framework, which leverages modern agentic management and explicit knowledge graph integration, provides greater transparency and verifiability in its reasoning. In our use case in drug repurposing for Alzheimer's Disease, EcoXAI evaluated 103 drug candidates and identified 79 novel candidates whose predictive models exceeded a randomized baseline, including the CCR5 antagonist Maraviroc, whose generated hypothesis was subsequently supported by the literature. These results demonstrate the potential of knowledge graph-grounded AI agents to accelerate hypothesis-driven biomedical research.",
+   "short_name": "Preprint_Matsumoto_2026_EcoxaiAutonomousAgenticEcosystem",
+   "score": 1.659,
+   "p_pick": 0.583,
+   "match_terms": [
+    "agentic ai",
+    "multi-agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag485",
+   "doi": "10.1093/bioinformatics/btag485",
+   "url": "https://doi.org/10.1093/bioinformatics/btag485",
+   "title": "PLNFGL: joint estimation of multi-condition gene networks from single-cell RNA-seq data",
+   "authors": [
+    "Wenli Zhai",
+    "Dan Zhou",
+    "Zhongshang Yuan",
+    "Jiadong Ji"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Graphical models have been widely used in bioinformatics to infer the conditional dependence structure among random variables, but traditional Gaussian graphical models (GGMs) are suboptimal for single-cell RNA sequencing (scRNA-seq) due to dropout events and distributional mismatch. Moreover, most existing methods estimate networks under a single condition, limiting their utility in multi-condition studies. RESULTS: We propose PLNFGL (Poisson Log-Normal Fused Graphical Lasso), a joint network estimation framework for scRNA-seq data. PLNFGL uses a multivariate Poisson log-normal model to accommodate dropout effects and estimates the covariance via moment methods. A joint graphical model is then employed to infer condition-specific precision matrices. Simulations show improved estimation accuracy. Applications to scRNA-seq data of Alzheimer's disease and spatial transcriptomics of lung cancer reveal cell-type-specific interaction networks. Edge set enrichment enables pathway analysis, validating known interactions and highlighting novel disease-related targets. This work provides a powerful tool for the integrative analysis of scRNA-seq data. AVAILABILITY AND IMPLEMENTATION: The R implementation of PLNFGL is available at https://github.com/jijiadong/PLNFGL, and an archival version is available on Zenodo at https://doi.org/10.5281/zenodo.20744172.",
+   "short_name": "Bioinfo_Zhai_2026_PlnfglJointEstimationMulti",
+   "score": 2.158,
+   "p_pick": 0.57
+  },
+  {
+   "id": "10.1093_bioinformatics_btag578",
+   "doi": "10.1093/bioinformatics/btag578",
+   "url": "https://doi.org/10.1093/bioinformatics/btag578",
+   "title": "NicheDeSig: niche-aware deconvolution and adaptive signature analysis for spatial transcriptomics",
+   "authors": [
+    "Wen Xue",
+    "Juncheng Zhang",
+    "Tianyi Chen",
+    "Wenjun Shen",
+    "Jinjin Ma",
+    "Yong Xu",
+    "Hau−San Wong",
+    "Si Wu"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-30",
+   "type": "published",
+   "abstract": "MOTIVATION: For spot-based spatial transcriptomics (ST), accurate cell-type deconvolution is essential for downstream analysis since each spot captures mixtures of multiple cell types. Meanwhile, spatial niches define distinct micro-environmental contexts, also salient for biological interpretation. However, existing deconvolution methods usually rely on fixed reference signatures or mapping single cells onto ST spots, without incorporating niche priors or modeling niche-dependent shifts. Consequently, existing methods remain focused on spot-level proportion estimation, with limited ability to support functional analysis of niche-associated molecular programs. RESULTS: We present NicheDeSig for niche-aware deconvolution. NicheDeSig models each cell type through adaptive signatures, enabling spot deconvolution under context-dependent signatures and supporting niche-aware analysis of cell-state variation across spatial micro-environments. Our method achieves strong deconvolution performance across the simulated benchmark datasets and improves spatial fidelity in the simulated colon dataset. The learned signatures recover laminar and white-matter-associated programs in the human dorsolateral prefrontal cortex (DLPFC), domain-stratified tumor microenvironment patterns in breast cancer (BRCA), and region-associated signatures in pancreatic ductal adenocarcinoma sample A (PDAC-A) and colorectal liver metastasis analyses. AVAILABILITY AND IMPLEMENTATION: Source code and the archived code snapshot are available at https://github.com/Davidcoach/NicheDeSig and https://doi.org/10.5281/zenodo.20685597.",
+   "short_name": "Bioinfo_Xue_2026_NichedesigNicheAwareDeconvolution",
+   "score": 1.6,
+   "p_pick": 0.564,
+   "match_terms": [
+    "sc tool/benchmark"
+   ]
+  },
+  {
+   "id": "10.1093_bioinformatics_btag579",
+   "doi": "10.1093/bioinformatics/btag579",
+   "url": "https://doi.org/10.1093/bioinformatics/btag579",
+   "title": "Accelerating inference in genomic and proteomic foundation models via speculative decoding",
+   "authors": [
+    "Kimonas Provatas",
+    "Aris Karatzikos",
+    "Charalampos Koilakos",
+    "Michail Patsakis",
+    "Alexandros Tzanakakis",
+    "Akshatha Nayak",
+    "Georgios A. Pavlopoulos",
+    "Ioannis Mouratidis",
+    "Evangelos Ioannis Avgoulas",
+    "Ilias Georgakopoulos‐Soares"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-31",
+   "type": "published",
+   "abstract": "MOTIVATION: Genomic and protein foundation models (GFMs and PFMs) have demonstrated strong performance in learning the language of DNA and proteins, but their use in large-scale sequence generation is limited by the latency of autoregressive decoding. Because every token triggers a forward pass of a large Transformer, whose inference is relatively slow, long-sequence generation quickly becomes costly. RESULTS: In this work we adapt speculative decoding to a representative GFM: the DNA model DNAGPT and two representative PFMs: ProGen2 and ProtGPT2. We implement a probabilistic variant of speculative decoding, in which a lightweight draft model proposes short token spans and a larger target model verifies or corrects them in parallel, while preserving the target model's sampling distribution. Across all three models we systematically study the effect of speculation window length, temperature, draft architecture and prompt length, and we benchmark tokens per second over multiple runs per configuration. Speculative decoding yields consistent speedups over standard key-value cached decoding, with maximum observed speedup reaching 100% increase, while average gains across models ranging between 20% and 40% (e.g. 1.2×-1.4×), without changing the underlying target model predictions. Our results show that speculative decoding is a practical and model-agnostic strategy for accelerating genomic and proteomic sequence generation without sacrificing prediction quality. AVAILABILITY AND IMPLEMENTATION: All code and results are freely available at https://github.com/Georgakopoulos-Soares-lab/BioSpecDec.",
+   "short_name": "Bioinfo_Provatas_2026_AcceleratingInferenceGenomicProteomi",
+   "score": 2.13,
+   "p_pick": 0.56
+  },
+  {
+   "id": "10.64898_2026.07.06.736807",
+   "doi": "10.64898/2026.07.06.736807",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.06.736807v1",
+   "title": "CellPilot: an agentic framework that pilots small language models through autonomous single-cell annotation",
+   "authors": [
+    "S. Jiang",
+    "C.  Qi",
+    "Y.  Chen",
+    "X.  Song",
+    "Z.  Wei"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-10",
+   "type": "preprint",
+   "abstract": "Large language models can annotate cell types from marker gene lists, but they typically operate after preprocessing and clustering are complete, treating annotation as a terminal labeling step rather than controlling the analytical decisions that produce the evidence for cell identity. We present CellPilot, an agentic framework that guides a locally deployable small language model through the full single-cell analysis workflow, from raw count matrices to cluster-level annotation. CellPilot combines standard single-cell analysis tools with structured workflow control and observation-guided reasoning, allowing the model to plan analyses, execute tools, inspect intermediate results and revise decisions within a traceable session. On GTEx, structured workflow orchestration raised the same 8B model from 0.39 in a prompt-only setting to 0.89, closing most of the gap to GPT-4o (0.92) within the same framework; the framework gain was substantially larger for the smaller backbone across datasets (+0.35 versus +0.19). Across GTEx, Tabula Sapiens, and Mouse Cell Atlas, CellPilot achieves cluster-level annotation accuracies of 0.891, 0.750, and 0.773, outperforming representative reference-based, marker-based, and LLM-based methods. CellPilot confidence scores were associated with annotation correctness and supported post hoc filtering, while complete execution traces were retained for each analysis. These results suggest that structured workflow orchestration can be a critical determinant of performance in multi-step single-cell analysis, enabling locally deployable small language models to approach larger proprietary models while preserving transparency and practical usability.",
+   "short_name": "Preprint_Jiang_2026_CellpilotAgenticFrameworkPilots",
+   "score": 1.572,
+   "p_pick": 0.555,
+   "match_terms": [
+    "agentic ai"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.07.27.740999",
+   "doi": "10.64898/2026.07.27.740999",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.27.740999v1",
+   "title": "RKMR: A Rapid Kernel Machine Regression Framework for Optimal Marker Detection in Spatial Omics Data",
+   "authors": [
+    "S. Seal",
+    "B.  Neelon",
+    "A.  Chakraborty",
+    "C.  Mattila",
+    "M.  Rubinstein",
+    "D.  Chung",
+    "P.  Angel",
+    "D.  Ghosh"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-30",
+   "type": "preprint",
+   "abstract": "High-throughput spatial omics technologies enable molecular profiling within intact tissue architecture, yet identifying concise, predictive, and biologically interpretable marker panels for cell types, tissue domains, and disease-associated tissue classes remains challenging. This limitation hinders the development of actionable panels for targeted validation and downstream translation. Existing pipelines rely largely on univariate differential-expression analyses, which ignore joint molecular structure and provide limited predictive insight. Multivariate machine-learning methods, including random forest,XGBoost, elastic net, and specialized single-cell panel-selection approaches, can capture predictive patterns but typically lack explicit spatial modeling and probabilistic feature selection, relying instead on model-specific importance scores or user-specified panel sizes. We develop rapid kernel machine regression (RKMR), a scalable framework for spatial-omics marker discovery that integrates nonlinear kernel modeling, spike-and-slab variable selection, and spatial dependence. RKMR uses automatic relevance determination (ARD) kernels and sparsity-inducing priors to capture nonlinear marker-outcome relationships and implicit feature interactions while producing approximate posterior inclusion probabilities (PIPs) that quantify model-based uncertainty in feature inclusion. To scale inference to large spatial datasets, RKMR combines low-rank kernel approximations with stochastic variational optimization. In simulations, RKMR consistently achieves higher AUPRC than competing methods across a range of molecular-signal and spatial-effect settings. Across spatial transcriptomics and scRNA-seq datasets, RKMR identifies parsimonious marker sets that recover reported cell-type signatures and reproducible tissue-layer markers. These results establish RKMR as a scalable and uncertainty-aware framework for translating high-dimensional spatial omics data into robust, experimentally actionable marker panels.",
+   "short_name": "Preprint_Seal_2026_RkmrRapidKernelMachine",
+   "score": 2.067,
+   "p_pick": 0.539,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag561",
+   "doi": "10.1093/bioinformatics/btag561",
+   "url": "https://doi.org/10.1093/bioinformatics/btag561",
+   "title": "Theseus: fast and optimal affine-gap sequence-to-graph alignment",
+   "authors": [
+    "Albert Jiménez-Blanco",
+    "Lorién López‐Villellas",
+    "Juan Carlos Moure",
+    "Miquel Moretó",
+    "Santiago Marco‐Sola"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-27",
+   "type": "published",
+   "abstract": "MOTIVATION: Sequence-to-graph alignment is a central problem in bioinformatics, with applications in multiple sequence alignment (MSA) and pangenome analysis, among others. However, current algorithms for optimal affine-gap alignment impose high memory and computational requirements, limiting their scalability to aligning long sequences to complex graphs. Practical solutions partially address this problem using heuristic strategies that ultimately trade off optimality for speed. RESULTS: This work presents Theseus, a novel, fast, and optimal affine-gap sequence-to-graph alignment algorithm. Theseus leverages similarities between genomic sequences to accelerate the alignment computation and reduces the overall memory requirements without compromising optimality. To that end, Theseus processes only a subset of the dynamic programming cells, using a sparse-data strategy that enables efficient sequence-to-graph alignment. Moreover, our algorithm supports optimal affine-gap alignment on arbitrary directed graphs, including those with cycles. We evaluate Theseus on two key problems: MSA and pangenome read mapping. For MSA, we compare it against SPOA, abPOA, and POASTA. Theseus is 1.6× to 17.6× faster than POASTA, and 7.3× faster, on average, than SPOA, both optimal aligners. Compared with abPOA, Theseus ensures optimality and scales to the largest problems. For pangenome read mapping, we benchmark Theseus against the alignment stage of the mapping tool vg map, along with the alignment kernels of SPOA, abPOA, and POASTA. Theseus outperforms the other methods, showing a 1.9× to 16.9× speedup on short reads. Moreover, Theseus is 1.5× to 36.3× faster than vg when aligning against synthetic cyclic graphs. AVAILABILITY AND IMPLEMENTATION: Theseus code and documentation are publicly available at https://github.com/albertjimenezbl/theseus-lib.",
+   "short_name": "Bioinfo_JimnezBlanco_2026_TheseusFastOptimalAffine",
+   "score": 2.049,
+   "p_pick": 0.533
+  },
+  {
+   "id": "10.1101_2025.07.14.664802",
+   "doi": "10.1101/2025.07.14.664802",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.07.14.664802v4",
+   "title": "Leviathan: A fast, memory-efficient, and scalable taxonomic and pathway profiler for (pan)genome-resolved metagenomics and metatranscriptomics",
+   "authors": [
+    "J. L. Espinoza",
+    "A.  Phillips",
+    "C. L.  Dupont"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-24",
+   "type": "preprint",
+   "abstract": "Functional profiling of meta-omics is essential for understanding microbial communities, yet support for custom genome-resolved reference databases is limited. We introduce Leviathan for integrated taxonomic and functional profiling at both genome and pangenome resolution. Leviathan combines Sylph for ultrafast alignment-free taxonomic profiling with Salmon for pseudo-alignment-based read quantification in DNA-space against (pan)genome-resolved gene catalogs, producing dual metrics per (pan)genome: pathway abundance and graph-based pathway coverage. Benchmarking alignment backends on synthetic metagenomes, we show that DNA-space pseudo-alignments retain competitive (pan)genome-level classification performance compared to traditional alignment, reducing computational runtime and memory requirements, while translated searches in protein-space lose classification resolution from ambiguous mapping events. Leviathans utility is demonstrated through two case studies: a marine plastisphere metagenomics dataset analyzing metabolic shifts between early and mature biofilm communities and a dental caries metatranscriptomics dataset where co-expression network analysis identified organism-specific transcriptional patterns diagnostic of health and disease states. Leviathan is available at https://github.com/jolespin/leviathan. ImportanceUnderstanding what microbes can do, not just which ones are present, is central to translating microbiome research into actionable insight. Existing functional profiling tools either rely on fixed reference databases or require complex multi-step pipelines when applied to custom genome collections, and none natively compute per-(pan)genome pathway abundance and graph-based pathway completeness in a single workflow. This limits the ability for researchers to directly compare functional profiles to tangential analyses on their specific genome catalogs. Leviathan addresses this gap with integrated taxonomic and functional profiling against user-defined (pan)genome-resolved references using pseudo-alignment, achieving competitive classification accuracy with substantially lower runtime and memory requirements compared to current methods. Native pangenome support enables routine quantification of metabolic potential and transcriptional activity at both genome and pangenome resolution, revealing functional variation across related strains that single-genome or community-level analyses obscure.",
+   "short_name": "Preprint_Espinoza_2026_LeviathanFastMemoryEfficient",
+   "score": 2.026,
+   "p_pick": 0.526,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1101_2024.10.24.619766",
+   "doi": "10.1101/2024.10.24.619766",
+   "url": "https://www.biorxiv.org/content/10.1101/2024.10.24.619766v4",
+   "title": "CpGPT: a Foundation Model for DNA Methylation",
+   "authors": [
+    "L. P. de Lima Camillo",
+    "R.  Sehgal",
+    "J.  Armstrong",
+    "M.  Melnikas",
+    "H. E.  Miller",
+    "J.  Ding",
+    "L.  Ferrucci",
+    "J. A.  Lasky-Su",
+    "A. T.  Higgins-Chen",
+    "S.  Horvath",
+    "B.  Wang"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-20",
+   "type": "preprint",
+   "abstract": "DNA methylation is a type of epigenetic modification that plays a significant role in development, aging, and disease. Despite extensive research, how genome-wide DNA methylation patterns collectively encode and influence complex phenotypes such as aging and disease remains difficult to characterize with conventional approaches. Foundation models are a class of machine learning model that leverage vast quantities of data to make sense of complex data types, such as genome sequences or single-cell transcriptomes. Here, we present the Cytosine-phosphate-Guanine Pretrained Transformer (CpGPT), a novel foundation model pretrained on CpGCorpus, a novel database with more than 2,000 DNA methylation datasets encompassing over 150,000 samples from diverse conditions. CpGPT lever-ages an improved transformer architecture to learn comprehensive representations of methylation patterns, allowing it to impute and reconstruct genome-wide methylation profiles from limited input data. By capturing sequence, positional, and epigenetic contexts, CpGPT outperforms specialized models when finetuned for aging-related tasks, including the state-of-the-art GrimAge2 and PCGrimAge for mortality and morbidity estimation. The model is highly adaptable and can impute beta values across different methylation platforms, tissue types, mammalian species, and even single-cell data. As a foundation model, CpGPT can be leveraged as a new tool for biological discovery in the field of epigenetics. The open-source code and model can be found at http://github.com/lucascamillomd/CpGPT. HighlightsO_LICpGPT is a novel foundation model for DNA methylation analysis, pretrained on over 2,000 datasets encompassing 150,000+ samples. C_LIO_LIThe model demonstrates strong performance in zero-shot tasks including imputation, array conversion, and reference mapping. C_LIO_LICpGPT achieves state-of-the-art results in mortality prediction and chronological age estimation. C_LI",
+   "short_name": "Preprint_Camillo_2026_CpgptFoundationModelDna",
+   "score": 1.461,
+   "p_pick": 0.521,
+   "match_terms": [
+    "foundation model"
+   ],
+   "biorxiv_category": "systems biology"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag261",
+   "doi": "10.1093/bioinformatics/btag261",
+   "url": "https://doi.org/10.1093/bioinformatics/btag261",
+   "title": "Seqwin: ultrafast identification of signature sequences in microbial genomes",
+   "authors": [
+    "Michael Wang",
+    "Bryce L. Kille",
+    "Michael Nute",
+    "Siyi Zhou",
+    "Lauren B. Stadler",
+    "Todd J. Treangen"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Polymerase chain reaction (PCR) enables rapid, cost-effective diagnostics but requires prior identification of genomic regions that allow sensitive and specific detection of target microbial groups, herein referred to as microbial signature sequences. We introduce Seqwin, an open-source framework designed to automate microbial genome signature discovery. Tens of thousands of microbial genomes are now available for a single species, limiting the application of existing manual and automated approaches for identifying signatures. Modern approaches that are capable of leveraging all available microbial genomes will ensure sensitive and accurate DNA signature identification and enable robust pathogen detection for clinical, environmental, and public health applications. RESULTS: Seqwin builds weighted pan-genome minimizer graphs and uses a traversal algorithm to identify signature sequences that occur frequently in target genomes but remain rare in non-targets. Unlike earlier tools that depend on strict presence or absence of sequences, Seqwin accommodates natural sequence variation and scales to very large genome collections. When applied to genomes from C. difficile, M. tuberculosis, and S. enterica, Seqwin recovered more high-quality signatures than alternative methods with lower computational burden. Seqwin's analysis of nearly 15 000 S. enterica genomes yielded over 200 candidate signatures in three minutes. Seqwin provides an open-source solution for the long-standing need for scalable microbial signature discovery and diagnostic assay design. AVAILABILITY AND IMPLEMENTATION: Seqwin is available on GitHub (https://github.com/treangenlab/Seqwin) and can be installed via Bioconda (https://bioconda.github.io/recipes/seqwin/README.html). Benchmarking datasets, outputs, and scripts are available on Zenodo (https://doi.org/10.5281/zenodo.19874011).",
+   "short_name": "Bioinfo_Wang_2026_SeqwinUltrafastIdentificationSignatu",
+   "score": 2.01,
+   "p_pick": 0.52
+  },
+  {
+   "id": "10.64898_2026.07.05.736638",
+   "doi": "10.64898/2026.07.05.736638",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.05.736638v1",
+   "title": "Mind the Alignment Gap: A Spatial Transcriptomics Benchmark for Scientific Coding Agents",
+   "authors": [
+    "Y. T. Chen",
+    "S. C.  Hicks"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-09",
+   "type": "preprint",
+   "abstract": "AO_SCPLOWBSTRACTC_SCPLOWScientific coding agents are difficult to benchmark because many research tasks require executable work yet produce ambiguous or hard-to-verify outputs. Because benchmark construction requires substantial time and resources, automation offers a path to accelerating methods evaluation. We introduce an interactive framework for constructing scientificagent benchmarks from peer-reviewed papers and diagnosing agent behavior through trace inspection. We apply it as a case study in spatial transcriptomics alignment, constructing 40 tasks from SABench in which agents submit coordinate tables aligning pairs of two-dimensional tissue slices. Across 120 runs and three configurations, we compare a basic prompt, a package-aware prompt, and a full prompt with a prebuilt virtual environment. In this setting, richer package and environment context increased tool exploration but reduced the mean alignment score relative to the basic prompt (0.36 vs. 0.43; 95% CI, [-0.11,-0.03]). Trace inspection showed that added scaffolding often induced unnecessary transformations, fragile package-first workflows, and infrastructure failures. These results illustrate how specialized tooling can alter agent behavior and why scientific-agent benchmarks should evaluate agent traces and the workflows that produce them in addition to the final outputs.",
+   "short_name": "Preprint_Chen_2026_MindAlignmentGapSpatial",
+   "score": 1.431,
+   "p_pick": 0.512,
+   "match_terms": [
+    "llm agent",
+    "sc/spatial method"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.07.07.736950",
+   "doi": "10.64898/2026.07.07.736950",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.07.736950v1",
+   "title": "Rectangle: robust and scalable multiscale deconvolution informed by single-cell RNA sequencing data",
+   "authors": [
+    "B. Eder",
+    "I.  Rigato",
+    "A.  Dietrich",
+    "L.  Merotto",
+    "G.  Sturm",
+    "T.  Treis",
+    "M.  List",
+    "F.  Theis",
+    "F.  Finotello"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-09",
+   "type": "preprint",
+   "abstract": "Bulk RNA-seq enables effective profiling of large cohorts and complex experimental designs, but current single-cell-informed deconvolution methods incompletely resolve closely related cell phenotypes, do not scale efficiently to large single-cell datasets, or fail to account for cellular content not represented in the reference. Here, we present Rectangle, an scverse Python framework for single-cell-informed deconvolution of bulk RNA-seq data. Rectangle combines multiscale deconvolution, capturing cellular composition across multiple resolution levels, with explicit modeling of unknown cellular content. In a diverse, cross-method benchmark, Rectangle achieved consistently strong performance across all evaluated metrics, demonstrating high accuracy, high resolution, low spillover, strong scalability and efficiency, and robustness to unknown cellular content. By bridging the resolution of single-cell transcriptomics with the scale and cost-efficiency of bulk RNA-seq, Rectangle enables cell-type and cell-state profiling at scale, supporting population-scale cellular biomarker discovery and tracking of cellular dynamics in settings impractical for comprehensive single-cell sequencing.",
+   "short_name": "Preprint_Eder_2026_RectangleRobustScalableMultiscale",
+   "score": 1.964,
+   "p_pick": 0.505,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag270",
+   "doi": "10.1093/bioinformatics/btag270",
+   "url": "https://doi.org/10.1093/bioinformatics/btag270",
+   "title": "A dependency-aware deep generative model for inferring RNA velocity from spatial transcriptomics",
+   "authors": [
+    "Sishuo Chen",
+    "Liyi Yu",
+    "Peng Jiang",
+    "Lihua Zhang",
+    "Tian Tian"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: The development of spatial transcriptomics enables transcriptome-wide profiling of cells within their tissue context, offering new opportunities to study spatially organized cellular state transitions. RNA velocity provides a powerful framework for inferring transcriptional dynamics from snapshot data, but most existing methods were designed for dissociated single-cell data and ignore spatial dependency. RESULTS: We present spaVelo, a dependency-aware deep generative model for RNA velocity inference from spatial transcriptomics data. spaVelo integrates spatial information into transcriptional kinetics using a spatial-aware variational autoencoder and a spatially modulated transcriptional scaling factor, enabling the modeling of spot-specific and heterogeneous dynamics. Across simulated and real datasets, spaVelo reconstructs biologically coherent velocity fields and developmental trajectories, outperforming existing methods, particularly in tissues with complex spatial organization. AVAILABILITY AND IMPLEMENTATION: The source code of spaVelo is available at: https://github.com/1062638515/spaVelo.",
+   "short_name": "Bioinfo_Chen_2026_DependencyAwareDeepGenerative",
+   "score": 1.956,
+   "p_pick": 0.502
+  },
+  {
+   "id": "10.1093_bioinformatics_btag469",
+   "doi": "10.1093/bioinformatics/btag469",
+   "url": "https://doi.org/10.1093/bioinformatics/btag469",
+   "title": "MCFST: spatial domain identification method based on multi-view graph convolutional network and graph fusion network",
+   "authors": [
+    "Zilong Zhang",
+    "Hao Duan",
+    "Xin Gao"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: The emergence of spatial transcriptomics, which integrates spatial and gene expression information, has greatly advanced research in disease mechanisms and developmental biology. A core task in this field is spatial domain identification, which reveals regions with shared molecular signatures and histological features, thereby facilitating the study of tissue function and pathology. Although existing methods have achieved promising performance, many of them still face limitations in effectively integrating heterogeneous information from multiple views, such as gene expression, spatial coordinates, and spatially informed expression profiles. In particular, discrepancies across views may lead to inconsistent representations and distorted similarity relationships, which can reduce the accuracy and robustness of spatial domain recognition. RESULTS: To address these limitations, we propose MCFST, a graph neural network framework that integrates multi-view graph convolution with a fusion module guided by mutual information maximization. By incorporating diverse views of spatial data and aligning their representations, MCFST effectively captures latent patterns and achieves robust domain recognition. We evaluated MCFST against state-of-the-art methods on two simulated datasets with varying sparsity and noise levels, as well as three real spatial transcriptomics datasets. Results show that MCFST consistently outperforms baselines in spatial domain identification, highlighting its robustness and efficiency. Moreover, spatially variable genes detected from MCFST-derived domains exhibited clear spatial expression patterns, further confirming the accuracy and utility of MCFST. AVAILABILITY: The code implementation of the MCFST algorithm is publicly available at https://github.com/dw666666/MCFST.",
+   "short_name": "Bioinfo_Zhang_2026_McfstSpatialDomainIdentification",
+   "score": 1.936,
+   "p_pick": 0.495
+  },
+  {
+   "id": "10.64898_2026.07.15.738660",
+   "doi": "10.64898/2026.07.15.738660",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.15.738660v1",
+   "title": "scRepresenter: a workflow for computing, integrating and benchmarking cellular representations in single-cell transcriptomics",
+   "authors": [
+    "G. Pocas",
+    "M.  Umar",
+    "O.  Davis",
+    "M.  Hemberg",
+    "A.  Lamurias",
+    "A.  Lakatos",
+    "M.  Asif"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-20",
+   "type": "preprint",
+   "abstract": "MotivationSingle-cell RNA sequencing (scRNA-seq) has become an attractive tool for studying complex diseases, in which transient cell states affecting diverse cell populations characterise disease development and progression. However, due to data sparsity and disease heterogeneity analysis is often challenging. With recent advances in machine learning, two widely used approaches have emerged for learning cellular representations: large-scale foundation models and biological knowledge-guided methods. Despite their complementary strengths, there is currently no unified workflow for systematically comparing and integrating these approaches. ResultsHere, we present scRepresenter, an open-source workflow for computing, integrating, and validating cellular embeddings derived from foundation models and biological knowledge-guided methods in the context of complex diseases. It consists of two components: a command-line workflow that computes cellular embeddings and performs downstream analyses, and an interactive Shiny application for visualizing and comparing the computed embeddings. scRepresenter supports four categories of cellular representations: (1) expression-based, (2) knowledge-guided, (3) foundation model-derived, and (4) hybrid embeddings that combine foundation model-derived representations with knowledge-guided representations. This approach takes a cell-by-gene count matrix as input and outputs an integrated object containing the computed embeddings. Then, this object can be uploaded into our interactive Shiny application to compare different embeddings. AvailabilityThe workflow is available at https://github.com/GuilhermePocas/scRepresenter ContactAL291@cam.ac.uk; MA2129@cam.ac.uk",
+   "short_name": "Preprint_Pocas_2026_ScrepresenterWorkflowComputingIntegr",
+   "score": 1.927,
+   "p_pick": 0.492,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1371_journal.pcbi.1014480",
+   "doi": "10.1371/journal.pcbi.1014480",
+   "url": "https://doi.org/10.1371/journal.pcbi.1014480",
+   "title": "A parallel dual-stream state-space module for reliable and efficient biomedical relation extraction",
+   "authors": [
+    "Yaxun Jia",
+    "Zhu Yuan",
+    "Zhu Lian",
+    "Bing Han",
+    "Li Ren",
+    "Zuo‐Lin Xiang"
+   ],
+   "venue": "PLOSCompBiol",
+   "venue_name": "PLOS Computational Biology",
+   "journal": "PLOSCB",
+   "date": "2026-07-30",
+   "type": "published",
+   "abstract": "Automated drug-drug interaction (DDI) extraction is a cornerstone of global pharmacovigilance, yet its progress is stymied by a fundamental linguistic paradox: relations are signaled by localized morphological cues while being governed by long-range semantic logic. Current monolithic architectures, including Transformer-based models, often face challenges in resolving this feature entanglement, where local clinical descriptors often distort the distal logical chain, leading to noise propagation and reasoning failures. To address this, we present DuSSM, a parallel state-space framework that structurally disentangles surface patterns from semantic evolution. DuSSM implements a bifurcated pipeline: an explicit convolutional stream acting as a local pattern recognizer to isolate syntactic triggers, and an implicit stream leveraging selective state-space modeling (Mamba) to maintain stable semantic states. Although the initial contextual encoding retains a quadratic complexity (𝒪(N2)), this decoupled downstream reasoning module operates with a strictly linear 𝒪(N) complexity. Our extensive experiments across four diverse biomedical benchmarks (DDI-2013, ChemProt, GAD, EU-ADR) demonstrate that this dual-stream feature separation generalizes exceptionally well, achieving a robust Fl-score of 82.27% on the DDI benchmark. Notably, DuSSM yields 94.32% precision on non-interaction cases, effectively mitigating the alert fatigue that can arise from the probabilistic nature of generative large language models (LLMs) in zero-shot settings. By reconciling computational efficiency with mechanistic interpretability, DuSSM provides a scalable and trustworthy paradigm for deciphering complex biological interactions within massive electronic health records. All code and data have been publicly released at: https://github.com/Hero-Legend/DuSSM.",
+   "short_name": "PLOSCB_Jia_2026_ParallelDualStreamState",
+   "score": 1.918,
+   "p_pick": 0.489
+  },
+  {
+   "id": "10.1101_2025.10.22.684047",
+   "doi": "10.1101/2025.10.22.684047",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.10.22.684047v2",
+   "title": "Tokenizing single-cell transcriptomes as a native language for large language models",
+   "authors": [
+    "C. Xiao",
+    "Y.  Ding",
+    "H.  Bian",
+    "Y.  Chen",
+    "L.  Wei",
+    "X.  Zhang"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-11",
+   "type": "preprint",
+   "abstract": "Large language models (LLMs) can process diverse forms of information once they are represented as tokens in a shared sequence space. However, single-cell transcriptomes remain a foreign modality to LLMs because they are continuous, high-dimensional molecular profiles rather than discrete linguistic units. Here, we propose CellTok, a tokenized single-cell language modeling approach that converts transcriptomic profiles into compact cellular token sequences and incorporates them into the vocabulary of a pretrained LLM. By representing cells as native tokens, CellTok enables cellular measurements, textual instructions, biological context, and multi-cell populations to be jointly processed within the same autoregressive modeling framework. Across diverse tasks, CellTok enable LLMs to recognize individual cells, interpret homogeneous and heterogeneous cell populations, infer disease-associated cellular states, predict cell-cell communication, model developmental trajectories, and generate cellular states. Moreover, prompt-based experiments show that providing appropriate biological context improves performance, indicating that CellTok can leverage LLM knowledge and contextual reasoning to support cellular data interpretation. These results demonstrate that single-cell transcriptomes can be transformed from a foreign molecular modality into a native language for LLMs, establishing a unified interface for modeling cells, populations, and biological knowledge in a shared token space.",
+   "short_name": "Preprint_Xiao_2026_TokenizingSingleCellTranscriptomes",
+   "score": 1.339,
+   "p_pick": 0.485,
+   "match_terms": [
+    "sc tool/benchmark"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag236",
+   "doi": "10.1093/bioinformatics/btag236",
+   "url": "https://doi.org/10.1093/bioinformatics/btag236",
+   "title": "ADAMIXTURE: adaptive first-order optimization for biobank-scale genetic clustering",
+   "authors": [
+    "Joan Saurina i Ricós",
+    "Daniel Mas Montserrat",
+    "Alexander G. Ioannidis"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Estimating genetic clusters from sequencing data is a fundamental task in population and medical genetics, enabling demographic inference and adjustment for population structure in association studies. ADMIXTURE, a widely used model-based clustering method, employs an accelerated Expectation-Maximization (EM) algorithm to infer population parameters; however, its computational demands scale poorly, limiting its usefulness for modern biobank-sized datasets. While recent EM acceleration strategies employing second-order quasi-Newton schemes preserve accuracy, they remain computationally intensive. Conversely, EM-free approaches that prioritize speed often compromise solution quality. RESULTS: We introduce ADAMIXTURE, a novel optimization framework that integrates the EM algorithm with Adaptive Moment Estimation (Adam). Unlike traditional acceleration methods, ADAMIXTURE utilizes first-order gradients with adaptive learning rates derived from raw and squared moments to approximate curvature information, bypassing the computational overhead of Hessian approximations. This approach surpasses the convergence efficiency of second-order methods while maintaining the low computational complexity of first-order updates. Across simulated and large-scale empirical datasets, ADAMIXTURE demonstrates substantial reductions in wall-clock runtime and enhanced scalability compared to state-of-the-art methods, while maintaining comparable or improved inference accuracy. Its GPU implementation runs in under 2 h on half a million samples and variants, a two order of magnitude speedup over current state-of-the-art. AVAILABILITY AND IMPLEMENTATION: Source code is available at: https://github.com/AI-sandbox/ADAMIXTURE.",
+   "short_name": "Bioinfo_Rics_2026_AdamixtureAdaptiveFirstOrder",
+   "score": 1.899,
+   "p_pick": 0.483
+  },
+  {
+   "id": "10.1093_bioinformatics_btag532",
+   "doi": "10.1093/bioinformatics/btag532",
+   "url": "https://doi.org/10.1093/bioinformatics/btag532",
+   "title": "Global StationaryOT: trajectory inference for aging time courses of single-cell snapshots",
+   "authors": [
+    "Cole Boyle",
+    "Elias Ventre",
+    "Geoffrey R. Schiebinger"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-23",
+   "type": "published",
+   "abstract": "MOTIVATION: Trajectory inference (TI) methods for single-cell snapshots of developmental systems have yielded numerous insights into the gene regulatory networks (GRNs) that control cell differentiation. Many TI algorithms have been proposed for recovering cell trajectories from single samples containing cells spanning a spectrum of differentiation states; however, these methods cannot leverage temporal information when a time course of such diverse samples is available. As interest grows in understanding how the regulation of GRNs changes as an organism ages, current TI theory and methods must be adapted to take advantage of all information in aging time courses of single-cell data. RESULTS: In this paper, we present our novel age-conscious method, global StationaryOT, which exploits the temporal information in aging time courses to simultaneously reconstruct debiased cell trajectories at all ages. We demonstrate that this first-of-its-kind method achieves more accurate, biologically consistent trajectories in synthetic and real biological contexts where data sparsity produces significant noise in the outputs of current TI methods when they are applied to time course samples independently. AVAILABILITY: An open-source Python implementation of global StationaryOT, including documentation and examples, is available at https://github.com/ColeBoyle/global-stationaryOT. The source code, data processing scripts, and processed data for reproducing the results in this paper are archived at https://doi.org/10.5281/zenodo.20723235. The raw hematopoiesis data from Li et al. (The dynamics of hematopoiesis over the human lifespan. Nat Methods 2025;22 422-34.) can be accessed at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi? acc=GSE189161.",
+   "short_name": "Bioinfo_Boyle_2026_GlobalStationaryotTrajectoryInferenc",
+   "score": 1.889,
+   "p_pick": 0.479
+  },
+  {
+   "id": "10.64898_2026.07.15.738632",
+   "doi": "10.64898/2026.07.15.738632",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.15.738632v1",
+   "title": "GCM: metric-guided clustering by genetic algorithm for correlation-defined modules",
+   "authors": [
+    "L. J. Madrigal-Roca",
+    "J. K.  Kelly"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-20",
+   "type": "preprint",
+   "abstract": "Gene co-expression analyses identify \"good\" modules by a correlation criterion. However, standard pipelines detect modules with greedy algorithms that optimize other quantities and only measure correlation afterwards. We present a method called Genetic Clustering by Metric(GCM hereafter), an open-source Python tool that closes this gap by treating module detection as maximum-likelihood inference and solving it globally. In GCM, the correlation objective is, up to a constant and the sample-size factor, the profile log-likelihood of an explicit generative model: a block-diagonal one-factor Gaussian in which each module is a single regulator with equal-magnitude {+/-} loadings. This bases model selection on a principled footing through a genuine BIC/AIC in correlation space. GCM maximizes this likelihood with a memetic genetic algorithm: a population-based search hybridized with a greedy local refinement that reassigns genes after the fact, a move the agglomerative clustering at the core of co-expression pipelines cannot make. Across a replicated noise sweep, GCM reproducibly surpasses hierarchical correlation clustering and k-means with the lowest variance, and an ablation shows the local-search step is responsible; the advantage persists when the number of modules is unknown and when unstructured genes must be ignored. GCM faithfully optimizes geometric indices on the Iris benchmark dataset. For a breast-cancer RNA-seq it recovers coherent modules that predict tumor-versus-normal status. GCM depends only on NumPy and SciPy and exposes one swappable-metric interface with single- and multi-objective modes. Author summaryWhen biologists group genes by how similarly they are expressed, they usually run a standard clustering method and then score the result with a separate quality measure. The method, however, was never trying to do well on that measure because it optimizes its own internal objective. We built a tool, GCM, that removes this gap: the user picks the quality measure they actually care about, and the tool searches directly for the grouping that scores best on it. The search is performed by a genetic algorithm, a population-based optimizer that mixes and mutates candidate groupings over many generations. GCM includes a purpose-built score for \"modules\" of co-expressed genes, as well as several widely used geometric scores, and it can balance two competing scores at once to choose how many groups the data support. We show on synthetic data with a known answer, on a textbook dataset, and on real expression data that the tool recovers the intended structure and lets researchers make explicit, and optimize for, their own definition of a good cluster.",
+   "short_name": "Preprint_MadrigalRoca_2026_GcmMetricGuidedClustering",
+   "score": 1.887,
+   "p_pick": 0.479,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.07.20.739620",
+   "doi": "10.64898/2026.07.20.739620",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.20.739620v1",
+   "title": "Beyond Expression Prediction: Benchmarking Differential Expression Classification in Single-Cell Perturbation Models",
+   "authors": [
+    "J. Sun",
+    "Y.  He",
+    "O.  Zhu",
+    "Y. T.  Chen"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-24",
+   "type": "preprint",
+   "abstract": "Accurate predictions of transcriptomic responses to genetic perturbations could unlock our understanding of gene functions and regulatory networks. While a growing number of methods and benchmarks target this task, existing evaluations focus on mean expression accuracy alone. This overlooks differential expression (DE), which captures both mean and variance and forms the basis for biological interpretation and experimental follow-up. Here, we systematically evaluate a diverse set of deep learning and non-deep-learning methods for their ability to predict DE outcomes under two generalization regimes: unseen perturbations within the same cell line, and unseen cellular contexts across cell lines. We find that simple baselines, such as embedding-based nearest neighbors, are competitive and often outperform specialized deep learning models for DE classification across datasets and evaluation metrics. We further show that sparsity calibration, motivated by the structure of single-cell data, substantially improves DE classification for deep learning models that do not explicitly account for sparsity. Together, our findings establish practical baselines and evaluation principles for benchmarking perturbation models on DE prediction.",
+   "short_name": "Preprint_Sun_2026_BeyondExpressionPredictionBenchmarki",
+   "score": 1.88,
+   "p_pick": 0.476,
+   "biorxiv_category": "genomics"
+  },
+  {
+   "id": "10.64898_2026.01.20.700366",
+   "doi": "10.64898/2026.01.20.700366",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.01.20.700366v2",
+   "title": "JanusX: an integrated and high-performance platform for scalable genome-wide association studies and genomic selection",
+   "authors": [
+    "J. Fu",
+    "A.  Jia",
+    "H.  Wang",
+    "H.-J.  Liu"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-16",
+   "type": "preprint",
+   "abstract": "As genomic datasets expand in both sample size and marker density, genome-wide association studies (GWAS) and genomic selection (GS) require workflows that remain statistically rigorous, computationally efficient, and reproducible across the full analysis path, from genotype matrix to decision-relevant outputs. Here we present JanusX, an integrated high-performance framework that provides a streamlined, user-oriented workflow for GWAS and GS by unifying data handling, model execution, and visualization. Across simulated and real datasets, JanusX maintained high concordance with established baselines while substantially reducing runtime and memory usage. In GWAS, JanusX achieved up to a 19-fold speedup over GEMMA in linear mixed model (LMM) inference, and implemented additional LMM inference based on a sparse genomic relationship matrix with GRAMMAR-Gamma calibration, alleviating computational and memory bottlenecks in large-scale cohorts. JanusX also provides a FarmCPU implementation within its GWAS module, achieving a median 11.4-fold runtime improvement and reducing peak memory usage by 84.9% relative to rMVP. In GS, JanusX integrates an optimized best linear unbiased prediction (BLUP) backend that adaptively selects sample- and SNP-space solvers and incorporates a Preconditioned Conjugate Gradient (PCG) solver. This implementation efficiently completes five-fold cross-validation of 500k individuals x 500k single-nucleotide polymorphisms (SNPs) in 35.1 minutes with only 14.3 gibibyte (GiB) of peak memory. Beyond BLUP, JanusX integrates Bayesian and machine-learning predictors under a single interface with compact automatic tuning to ensure robust cross-model performance. JanusX therefore enables efficient locus discovery and genomic prediction under consistent analytical assumptions, even in large-scale cohorts.",
+   "short_name": "Preprint_Fu_2026_JanusxIntegratedHighPerformance",
+   "score": 1.872,
+   "p_pick": 0.474,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1038_s41467-026-74460-8",
+   "doi": "10.1038/s41467-026-74460-8",
+   "url": "https://doi.org/10.1038/s41467-026-74460-8",
+   "title": "Spike-based alignment learning solves the weight transport problem",
+   "authors": [
+    "Timo Gierlich",
+    "Andreas Baumbach",
+    "Ákos F. Kungl",
+    "Kevin Max",
+    "Mihai A. Petrovici"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-07-07",
+   "type": "published",
+   "abstract": "Learning algorithms are often subject to symmetry constraints that are difficult to reconcile with local computation in physical neuronal networks. For example, contrastive Hebbian learning typically assumes symmetric connectivity, while error backpropagation requires knowledge of the forward weights in the backward pass. To solve this weight transport problem, we introduce spike-based alignment learning (SAL), a synapse-local learning rule that harnesses noise for weight alignment. This rule can operate simultaneously with other functional learning rules to maintain the necessary symmetry throughout learning and thereby ensure the correct local representation of gradients. SAL implicitly alleviates any discrepancy arising from the neuron and synapse variability that is ubiquitous in analog substrates, whether biological or artificial. We demonstrate the efficacy of our mechanism using different network models for spiking Bayesian inference and bio-plausible error backpropagation, and benchmark it in a deep learning computer vision task.",
+   "short_name": "NC_Gierlich_2026_SpikeBasedAlignmentLearning",
+   "score": 1.866,
+   "p_pick": 0.472
+  },
+  {
+   "id": "10.64898_2025.12.19.695616",
+   "doi": "10.64898/2025.12.19.695616",
+   "url": "https://www.biorxiv.org/content/10.64898/2025.12.19.695616v2",
+   "title": "Hidden sampling biases inflate performance in gene regulatory network inference",
+   "authors": [
+    "M. Stock",
+    "F.  Ratajczak",
+    "P.  Bertin",
+    "E.  Hoermanseder",
+    "Y.  Bengio",
+    "J.  Hartford",
+    "P.  Falter-Braun",
+    "M.  Heinig",
+    "A.  Tong",
+    "A.  Scialdone"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-14",
+   "type": "preprint",
+   "abstract": "Accurate reconstruction of gene regulatory networks (GRNs) from single-cell transcriptomic data remains a major methodological challenge. Recent machine learning approaches, particularly graph neural networks and graph autoencoders, have reported improved performance, yet these gains do not consistently translate to realistic biological settings. Here, we show that a key reason for that is the way negative regulatory interactions are sampled for supervised training and evaluation. We find that widely used sampling strategies introduce node-degree biases that allow models to exploit trivial graph-structural cues rather than biological signals. Across multiple benchmarks, simple degree-based heuristics match or exceed state-of-the-art graph neural network models under these biased evaluation protocols. We further introduce a degree-aware sampling approach that eliminates these artifacts and provides more reliable assessments of GRN inference methods. Our results call for standardized, bias-aware benchmarking practices to ensure meaningful progress in supervised GRN inference from single-cell RNA-seq data.",
+   "short_name": "Preprint_Stock_2026_HiddenSamplingBiasesInflate",
+   "score": 1.863,
+   "p_pick": 0.471,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1038_s41467-026-75762-7",
+   "doi": "10.1038/s41467-026-75762-7",
+   "url": "https://doi.org/10.1038/s41467-026-75762-7",
+   "title": "cellGeometry: ultra-fast single-cell deconvolution of bulk RNA-Seq using a geometric solution",
+   "authors": [
+    "Rachel Lau",
+    "Cankut Çubuk",
+    "Athina Spiliopoulou",
+    "Pedro Martínez-Paz",
+    "Anna E. A. Surace",
+    "Liliane Fossati‐Jimack",
+    "Soumya Raychaudhuri",
+    "Costantino Pitzalis",
+    "Myles Lewis"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-07-23",
+   "type": "published",
+   "abstract": "Single-cell analysis has rapidly expanded to produce cell atlases encompassing all human tissues. However, computational methods to deconvolute bulk samples using single-cell reference data have failed to keep pace with the increasing data size. Here we present cellGeometry, which uses non-negative geometric deconvolution (NGD), an intuitive vector projection method featuring non-negative matrix regularisation. Using matrix operations, cellGeometry scales to massive datasets and is ultrafast. Benchmarked using simulations from single-cell/nucleus RNA-Seq datasets with >3 million cells, cellGeometry is more accurate than existing methods and more robust against noise simulating different sequencing chemistries. It identifies outlying residual genes which may unveil pathogenic changes in gene expression and the presence of cell types absent from the reference. cellGeometry's flexible architecture allows merging of single-cell reference signatures to expand the range of cell types being deconvoluted. Validated against real bulk RNA blood and tissue samples, cellGeometry produces more accurate and realistic results.",
+   "short_name": "NC_Lau_2026_CellgeometryUltraFastSingle",
+   "score": 1.277,
+   "p_pick": 0.467,
+   "match_terms": [
+    "sc tool/benchmark"
+   ]
+  },
+  {
+   "id": "10.64898_2026.07.18.739221",
+   "doi": "10.64898/2026.07.18.739221",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.18.739221v1",
+   "title": "FastEBM: Fast, Scalable, and Uncertainty-Aware Event-Based Disease Progression Modeling",
+   "authors": [
+    "S. Javid",
+    "T. M.  Nir",
+    "A. H.  Zhu",
+    "R. R.  Bhatt",
+    "L. M.  Aksman",
+    "N.  Jahanshad",
+    "for the Alzheimer's Disease Neuroimaging Initiative"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-22",
+   "type": "preprint",
+   "abstract": "Event-based models (EBMs) are used to infer ordering of biomarker alteration patterns with respect to disease progression. However, EBM approaches rely on computationally expensive permutation-based inference, assumptions of feature independence, and likelihood optimization that can limit scalability and stability in high-dimensional settings. Here, we introduce Fast Event-Based Model (FastEBM), a scalable, uncertainty aware, Markov- chain-based framework that reformulates disease progression inference as a subject-ordering problem on a data-driven diffusion manifold. The progression uncertainty, used to derive positional variance diagrams, is quantified using first-passage-time variability derived directly from the inferred Markov process. Using synthetic experiments varying feature dimensionality, cohort size, noise level, and feature-correlation structure, we compared FastEBM with established methods, including Gaussian mixture model EBM (GMM-EBM), kernel density estimation EBM (KDE-EBM), and discriminative EBM (DEBM). FastEBM achieved the best accuracy and runtime. In low-subject/high-dimensional stress tests, FastEBM retained event-order recovery. FastEBM remained robust in simulations containing correlated and redundant features after decorrelation and feature-group handling. We applied FastEBM to real-world data to characterize biomarker progression in Alzheimers disease. First, we evaluated a low-dimensional multi- modal dataset from The Alzheimers Disease Prediction Of Longitudinal Evolution (TAD- POLE) challenge. Second, to demonstrate high-dimensional disease progression mapping, we applied FastEBM to regional cortical tau-PET data from the Alzheimers Disease Neuroimaging Initiative (ADNI). In both cases, FastEBM recovered progression patterns broadly consistent with the literature, also revealing lateralized progression trends. These results show that diffusion-based Markov geometry provides a scalable and robust alternative to conventional event-based modeling. FastEBM is available at: https://github.com/sjusc07/FastEBM.",
+   "short_name": "Preprint_Javid_2026_FastebmFastScalableUncertainty",
+   "score": 1.851,
+   "p_pick": 0.467,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.07.07.737048",
+   "doi": "10.64898/2026.07.07.737048",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.07.737048v1",
+   "title": "Coding agents author interpretable single-cell embedding models from the literature",
+   "authors": [
+    "N. Brunn",
+    "S. M.  Krissmer",
+    "M.  Frosch",
+    "M.  Frick",
+    "M.  Prinz",
+    "H.  Binder"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-09",
+   "type": "preprint",
+   "abstract": "The single-cell literature catalogs cell states as validated marker-gene programs -- a sparse, compositional prior. Conventional embedding methods do not leverage this prior and learn cell-state structure de novo from the expression matrix, producing dense dimensions needing post-hoc interpretation and batch correction. Here we show coding agents can author single-cell embedding models directly from the literature. Given a scenario that focuses this literature lens on a chosen biological subdomain, the agent edits a structured Python template, curating named, literature-cited gene programs and composing them into axes, without a gene-set database, training, or sight of the data. Across mouse and human tissues these zero-shot embeddings are competitive in biological quality with conventional, foundation-model, and program-informed baselines, batch-robust by construction and reproducible across runs, complementing data-driven embeddings. Because each dimension is a named, cited gene program, the embedding is interpretable and auditable, and its composable axes can be steered into a developmental tree.",
+   "short_name": "Preprint_Brunn_2026_CodingAgentsAuthorInterpretable",
+   "score": 1.264,
+   "p_pick": 0.464,
+   "match_terms": [
+    "llm agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.07.16.738892",
+   "doi": "10.64898/2026.07.16.738892",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.16.738892v1",
+   "title": "CSOA: A Novel Single-Cell Gene Set Enrichment Analysis Method with Comprehensive Benchmarking",
+   "authors": [
+    "A.-F. Stoica",
+    "K.  Yao",
+    "J.  Wang",
+    "X.  Xu"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-21",
+   "type": "preprint",
+   "abstract": "Single-cell gene set enrichment analysis is widely used to evaluate the activity of gene sets in individual cells, as measured by single-cell sequencing technologies. However, existing methods often generate ambiguous scores that cannot reliably distinguish cells enriched for a biological signal from background cells. To address this limitation, we developed Cell Set Overlap Analysis (CSOA), a novel method for gene set enrichment analysis that leverages gene pair relationships by quantifying pairwise overlaps between high-expression cell sets constructed for each signature gene. We benchmarked CSOA against sixteen established methods representing five methodological classes: direct scoring, rank-based scoring, model-based scoring, matrix decomposition, and overrepresentation analysis. Our evaluation framework introduces novel metrics tailored for the gene set scoring problem, such as score coverage and silhouette rank alignment. They are used alongside traditional metrics for binary classification, such as the Matthews correlation coefficient and area under the receiver operating characteristic (AUROC). CSOA showed superior accurate annotation of cell types and specific biological processes compared with competing approaches. This advantage was particularly pronounced in the class boundary determination benchmark, where it ranked the first in all evaluated datasets. CSOA also outperformed most of the compared methods in computational efficiency. Notably, CSOAs combination of outstanding performance in the score coverage metric and solid overall performance positions it as a uniquely well-suited method for distinguishing cells enriched for specific biological signals.",
+   "short_name": "Preprint_Stoica_2026_CsoaSingleCellGene",
+   "score": 1.256,
+   "p_pick": 0.462,
+   "match_terms": [
+    "sc/spatial method"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2025.12.24.696405",
+   "doi": "10.64898/2025.12.24.696405",
+   "url": "https://www.biorxiv.org/content/10.64898/2025.12.24.696405v3",
+   "title": "VINE: Variational inference for scalable Bayesian reconstruction of species and cell-lineage phylogenies",
+   "authors": [
+    "A. Siepel",
+    "R.  Hassett",
+    "S. J.  Staklinski"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-28",
+   "type": "preprint",
+   "abstract": "Bayesian methods are now widely used in reconstructing both species and cell-lineage phylogenies, but they remain heavily reliant on computationally intensive Markov chain Monte Carlo sampling. Phylogenetic variational inference (VI) circumvents this dependency but so far has been limited in speed and scalability. Here we introduce Variational Inference with Node Embeddings (VINE), a computational method that combines an embedding of taxa in a high-dimensional space and a distance-based \"decoder\" with several algorithmic innovations to dramatically improve phylogenetic VI. VINE supports both standard DNA substitution models and CRISPR barcode-mutation models for inference of cell-lineage trees and tissue-migration histories. In extensive simulation experiments, we show that VINE approaches the best available Bayesian methods in both model fit and uncertainty quantification, at speeds orders of magnitude faster. We then apply VINE to ~1,000 complete SARS-CoV-2 genomes and ~900 lung-cancer cell barcodes, showing reductions in compute time from days to hours or minutes.",
+   "short_name": "Preprint_Siepel_2026_VineVariationalInferenceScalable",
+   "score": 1.836,
+   "p_pick": 0.462,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag248",
+   "doi": "10.1093/bioinformatics/btag248",
+   "url": "https://doi.org/10.1093/bioinformatics/btag248",
+   "title": "Deciphering key factors of active learning performance in biomolecular design",
+   "authors": [
+    "Zhi Yixuan",
+    "Qixiu Du",
+    "Han Yu",
+    "Lei Wei",
+    "Xiaowo Wang"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Employing machine learning (ML) to efficiently design biomolecules has become an emerging trend in genetic engineering. Active learning (AL) algorithms, as scalable approaches for ML-guided discovery, can automatically identify promising samples for function (i.e. fitness) optimization, and have therefore attracted growing interest across scientific domains. However, applying AL in genetic engineering presents several challenges. The regulatory patterns between sequence and fitness are highly complex, noisy, and sparse, making the existing evaluation of AL algorithm efficiency unreliable. Therefore, a comprehensive benchmark and thorough investigation into the key determinants of AL performance are urgently required to resolve these challenges. RESULTS: We created a benchmark across multiple large-scale libraries of proteins and DNA regulatory sequences, evaluating uncertainty quantification (UQ) algorithms on metrics including calibration and accuracy, demonstrating the robustness and generality of ensemble-based algorithms. Moreover, we systematically assessed the efficiency of existing sampling strategies for fitness optimization. Our results show that no single sampling strategy is universally optimal across datasets, although greedy iterative strategies perform well in many practical scenarios. Finally, we evaluated the factors influencing optimization efficiency, and found that optimization efficiency is mainly determined by the choice of initial settings, distribution sparsity, and sequence similarity in high-fitness regions, rather than by the specific AL algorithm. Based on this, we proposed two quantifiable metrics to interpret the strategy performance and provide a practical reference for strategy selection. These findings offer valuable insights for the implementation of AL pipelines in biomolecular sequence design scenarios. AVAILABILITY AND IMPLEMENTATION: The source code and supporting datasets used in this work are openly available on GitHub at https://github.com/WangLabTHU/biomolecule-al-decipher and have been archived on Zenodo at https://doi.org/10.5281/zenodo.19661002.",
+   "short_name": "Bioinfo_Yixuan_2026_DecipheringKeyFactorsActive",
+   "score": 1.835,
+   "p_pick": 0.461
+  },
+  {
+   "id": "10.1093_bioinformatics_btag554",
+   "doi": "10.1093/bioinformatics/btag554",
+   "url": "https://doi.org/10.1093/bioinformatics/btag554",
+   "title": "Taming the reference genome jungle: the refget sequence collection standard",
+   "authors": [
+    "Donald R. Campbell",
+    "Timothée Cezard",
+    "Sveinung Gundersen",
+    "Andrew D. Yates",
+    "Robert M. Davies",
+    "John Marshall",
+    "Sang‐Hoon Park",
+    "Alex Handler Wagner",
+    "Michael I. Love",
+    "Reggan Thomas",
+    "Oliver Hofmann",
+    "Nathan C. Sheffield"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-31",
+   "type": "published",
+   "abstract": "MOTIVATION: Reference genomes are foundational to genomics but suffer from widespread ambiguity and incompatibility due to inconsistent naming, undocumented differences, and lack of formal mechanisms for comparison. RESULTS: To address this, we introduce the GA4GH refget Sequence Collections (seqcol) standard. Refget seqcol is a framework for unambiguous representation, retrieval, and comparison of sequence collections such as reference genomes and transcriptomes. The seqcol standard comprises four components: a structured data schema, a canonical encoding algorithm that produces content-based, globally unique identifiers, a retrieval API, and a comparison protocol. This standard enables precise identification of sequence collections, even across decentralized or private systems, and allows compatibility assessments beyond exact identity, such as order-relaxed matches or shared coordinate systems. We applied the refget seqcol standard to 60 human and 36 mouse reference genomes sourced from major providers. Using digest-based comparisons, we quantified levels of similarity across attributes including sequence names, lengths, coordinate systems, and actual sequence content. Our analysis revealed some consistent subsets of sequences or coordinate systems, as well as substantial incompatibility among references and duplicate references under different names. This work offers a scalable, reproducible solution to the reference genome compatibility crisis, enabling improved transparency, reuse, and integration in genomic analyses. Refget seqcol enhances interoperability across tools and datasets, making genomic research more robust and reproducible. AVAILABILITY AND IMPLEMENTATION: To support adoption of refget seqcol, we provide a Python package implementing the full standard, a web API, and a comparison interface allowing users to assess local references against a curated database. The formal specification is hosted at https://ga4gh.github.io/refget/ and the reference implementation can be found at https://github.com/refgenie/refget.",
+   "short_name": "Bioinfo_Campbell_2026_TamingReferenceGenomeJungle",
+   "score": 1.831,
+   "p_pick": 0.46
+  },
+  {
+   "id": "10.1038_s41467-026-74928-7",
+   "doi": "10.1038/s41467-026-74928-7",
+   "url": "https://doi.org/10.1038/s41467-026-74928-7",
+   "title": "RETROFIT: Reference-free deconvolution of cell-type mixtures in spatial transcriptomics",
+   "authors": [
+    "Roopali Singh",
+    "Xi He",
+    "Xinyue Wang",
+    "A Park",
+    "Ross C. Hardison",
+    "Xiang Zhu",
+    "Qunhua Li"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-07-24",
+   "type": "published",
+   "abstract": "Spatial transcriptomics enables genome-wide measurement of gene expression in intact tissues, but typically captures mixtures of multiple cell types at each spatial location. Deconvolving these mixtures is essential for resolving cell-type-specific spatial organization and transcriptional programs. Existing approaches often rely on matched single-cell references or curated marker genes, which may be unavailable, incomplete, or difficult to integrate across platforms. We present RETROFIT, a Bayesian framework for reference-free deconvolution of spatial transcriptomics data that operates directly on sequencing measurements and incorporates external information only at a post hoc annotation stage when available. Across extensive simulations and multiple real datasets, RETROFIT demonstrates robust performance, outperforming existing reference-free methods and matching or exceeding reference-based approaches when references are imperfect. Notably, RETROFIT remains effective at near-single-cell resolution, as demonstrated on Visium HD data, recovering fine-grained spatial patterns without requiring single-cell references or marker genes. These results establish RETROFIT as a broadly applicable approach for reference-free spatial transcriptomics analysis across platforms and resolutions. RETROFIT is available at https://bioconductor.org/packages/retrofit/ .",
+   "short_name": "NC_Singh_2026_RetrofitReferenceFreeDeconvolution",
+   "score": 1.824,
+   "p_pick": 0.458
+  },
+  {
+   "id": "10.1093_bioinformatics_btag303",
+   "doi": "10.1093/bioinformatics/btag303",
+   "url": "https://doi.org/10.1093/bioinformatics/btag303",
+   "title": "RAmpSim: a thermodynamic simulator for hybridization capture in metagenomic sequencing",
+   "authors": [
+    "Aidan Zhang",
+    "Christina A. Boucher",
+    "Noelle Robertson Noyes",
+    "Yun William Yu"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "MOTIVATION: Simulators that generate synthetic datasets help address the lack of ground truth for developing and benchmarking computational tools. Many read simulators assume uniform sampling across reference genomes; however, for newer capture-based sequencing technologies (e.g. TELSeq), this assumption is intentionally broken to oversample regions of interest. Along with systematic biases arising from probe multiplicity, sequence composition, and species abundances inherent to capture-based sequencing, this mismatch between modeling assumptions and the characteristics of real data necessitates the design of a new capture-based sequencing-specific simulator. RESULTS: We present RAmpSim, a fast simulator that models bait-target hybridization and fragment capture using a thermodynamic nearest-neighbor energy model and Boltzmann-weighted sampling of binding sites. Fragments are generated through multinomial sampling parameterized by bait concentration, binding energy, and genomic abundance before being passed to existing models of platform-specific errors. Implemented in Rust, RAmpSim reproduces empirical within-genome coverage and cross-species enrichment patterns observed in capture-based metagenomic datasets. RAmpSim generally outperforms a uniform baseline with respect to position-based earth mover's distance when compared against the empirical coverage distribution. Classification analysis also shows high recall in recovering empirical high-coverage regions while outperforming a uniform baseline. AVAILABILITY: Code, example scripts, and data sources are available at https://github.com/az002/RAmpSim.git.",
+   "short_name": "Bioinfo_Zhang_2026_RampsimThermodynamicSimulatorHybridi",
+   "score": 1.819,
+   "p_pick": 0.456
+  },
+  {
+   "id": "10.1101_2025.05.13.653434",
+   "doi": "10.1101/2025.05.13.653434",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.05.13.653434v2",
+   "title": "ATaRVa: Analysis of Tandem Repeat Variation from Long Read Sequencing data",
+   "authors": [
+    "A. K. Sivakumar",
+    "A.  Sharma",
+    "S.  Sudarsanam",
+    "S. S.  Krishnavajjhala",
+    "H.  Dashnow",
+    "A. K.  Avvaru",
+    "D. T.  Sowpati"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-14",
+   "type": "preprint",
+   "abstract": "Tandem Repeats (TRs) are contiguous repetitions of DNA motifs whose variations modulate key cellular processes and traits. Their expansions are causally linked to over 70 neurological disorders in humans. Historically, genotyping TRs has been challenging due to their low sequence complexity and allele lengths exceeding typical short-read sequencing capabilities. While long-read sequencing improves TR genotyping by spanning large expansions and sequencing native DNA molecules, existing long-read genotypers often are inaccurate, computationally inefficient, and show platform-specific biases. Here, we present ATaRVa, a genotyper that achieves superior accuracy across both PacBio and Oxford Nanopore platforms, while running [~]15x faster than existing tools. Beyond genotyping, ATaRVa features sequence-level motif decomposition and methylation profiling. Evaluated across diverse datasets and genome-wide catalogs, ATaRVa especially excels in low coverage datasets, and accurately identifies known pathogenic expansions in clinical samples. Importantly, by quantifying uninterrupted target motifs in a population scale analysis, the tool systematically resolves false positives caused by benign, interrupted alleles. In addition, we present VisuaMiTRa, an auxiliary interface that enables interactive visualization of motif-level decomposition and base-level methylation of the TR alleles. By combining high computational efficiency with sequence-level structural awareness, ATaRVa provides a highly scalable framework for TR analysis in both population cohorts and clinical settings.",
+   "short_name": "Preprint_Sivakumar_2026_AtarvaAnalysisTandemRepeat",
+   "score": 1.817,
+   "p_pick": 0.455,
+   "biorxiv_category": "genomics"
+  },
+  {
+   "id": "10.64898_2026.07.14.738542",
+   "doi": "10.64898/2026.07.14.738542",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.14.738542v1",
+   "title": "Genomic foundation model embeddings encode higher-order viral genome architecture beyond sequence composition: a benchmark of Evo 2",
+   "authors": [
+    "D. Amgarten",
+    "A.  Schinaid",
+    "F.  de Mello Malta",
+    "A. R.  Marra",
+    "J. R.  Rebello Pinho"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-16",
+   "type": "preprint",
+   "abstract": "Genomic foundation models such as Evo 2 are increasingly applied to microbial genomics, yet how well their representations capture viral genome organisation, and how reliably they generate viral sequence, remain poorly characterised. We present a reproducible benchmark of Evo 2 on viral genomes. Using a pre-registered RefSeq viral corpus (19,429 genomes, organised by Baltimore class and host domain), we evaluated three axes: linear probes decoding Baltimore class, host domain and viral family from mean-pooled embeddings; ridge-regression probes recovering genomic features, including higher-order architectural properties such as gene density, coding fraction and gene overlap; and generative completion of fragmented genomes, scored on a leakage-safe set of eukaryote-infecting viruses (excluded from Evo 2s training corpus by design) against a bacteriophage comparator. All probes used cross-validation with sequence-identity-clustered folds, benchmarked against both a GC-and-length control and a 6-mer composition representation. From its optimal intermediate layer, the 20B embedding classified Baltimore class at 0.96 accuracy and host domain at 0.99, exceeding both baselines; for viral family, however, 6-mer composition (0.89) matched the embedding (0.91. Most informatively, the embedding decoded coding fraction, gene density and gene overlap (R{superscript 2} = 0.61, 0.77 and 0.64) far beyond 6-mer composition (0.10, 0.38 and 0.27), evidencing genuine encoding of genome architecture rather than nucleotide composition (p < 0.001). Performance scaled with model size. In generation, perplexity was lower for bacteriophages (1.18 bits/nt) than for held-out eukaryotic viruses (1.80). Evo 2 encodes functional viral genome architecture beyond composition, while taxonomic and generative behaviour partly reflect composition and training exposure.",
+   "short_name": "Preprint_Amgarten_2026_GenomicFoundationModelEmbeddings",
+   "score": 1.813,
+   "p_pick": 0.454,
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1093_bioinformatics_btag541",
+   "doi": "10.1093/bioinformatics/btag541",
+   "url": "https://doi.org/10.1093/bioinformatics/btag541",
+   "title": "RelAgent: a multi-agent solution for molecular relationship grounding",
+   "authors": [
+    "Rubing Chen",
+    "Jiaxin Wu",
+    "Chen Zhang",
+    "Xiao-Yong Wei",
+    "Qing Li"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-23",
+   "type": "published",
+   "abstract": "MOTIVATION: Molecular captions, patents, and medicinal-chemistry notes describe substructures and their relations in natural language, whereas computational models operate on formal representations such as SMILES. Bridging this semantic-structural gap is important for patent interpretation, structural relationship analysis, and controllable molecular editing, yet current large language models struggle to ground textual references to precise molecular components. RESULTS: We propose RelAgent, a cooperative multi-agent framework for molecular relationship grounding. RelAgent decomposes the task into three interpretable stages: entity extraction, substructure localization, and ontology-guided relationship reasoning, and then uses verifier agents to rank structurally plausible candidates. This design supports fine-grained reasoning over molecular substructure and substantially improves performance on the MolGround benchmark. RelAgent achieves 81.4% entity-extraction F1, 56.0% exact-match localization F1, and 54.6% relationship F1 on an open-source LLaMA3.1-8B model, improving the REL F1 from 0.1% to 54.6% and exceeding the vanilla Gemini-3.1-Pro baseline in our experiments. These results indicate that agentic, structure-aware reasoning is a practical direction for interpretable molecular understanding in bioinformatics. AVAILABILITY AND IMPLEMENTATION: The source code for RelAgent is available at https://github.com/Anya-RB-Chen/RelAgent.",
+   "short_name": "Bioinfo_Chen_2026_RelagentMultiAgentSolution",
+   "score": 1.207,
+   "p_pick": 0.448,
+   "match_terms": [
+    "multi-agent"
+   ]
+  },
+  {
+   "id": "10.1186_s13059-026-04205-9",
+   "doi": "10.1186/s13059-026-04205-9",
+   "url": "https://doi.org/10.1186/s13059-026-04205-9",
+   "title": "Integrating single-cell sQTL mapping with deep-learning splicing prediction identifies causal variants under influenza infection",
+   "authors": [
+    "Liuyang Wang",
+    "Guinevere G. Connelly",
+    "Trisha Dalapati",
+    "Angela G. Jones",
+    "Benjamin H. Schott",
+    "Joseph D. Trimarco",
+    "Nicholas S. Heaton",
+    "Dennis C. Ko"
+   ],
+   "venue": "GenomeBiol",
+   "venue_name": "Genome Biology",
+   "journal": "GB",
+   "date": "2026-07-18",
+   "type": "published",
+   "abstract": "BACKGROUND: Realizing the full potential of human genetics requires identifying causal variants and genes underlying association signals. Molecular quantitative trait locus (molQTL) analyses, such as expression QTL (eQTL) and splicing QTL (sQTL), link genetic variants to intermediate molecular phenotypes, but pinpointing causal variants and their regulatory effects remains challenging. Here, we integrate sQTL analysis with deep learning-based splicing effect annotation to identify causal genetic variants and elucidate their functional effects on human phenotypes. RESULTS: Applying a single-cell GWAS method, scHi-HOST, across 96 lymphoblastoid cell lines with and without influenza A virus (IAV) infection, we identify approximately 43,000 sQTL SNP-junctions pairs associated with 217 genes during infection. Integrating sQTL mapping with AI based splice prediction and statistical fine-mapping, we prioritize 57 likely causal variants that affect cis-acting molecular splicing components, including 5' donor and 3' acceptor sites. We experimentally validate one such variant, rs2297616, in PARP2, encoding poly (ADP-ribose) polymerase 2. This variant alters the 5' splice donor site in the second intron of PARP2, generating two protein isoforms differing by 13 amino acids. The derived A allele is associated with the longer protein isoform and increased IAV levels in lymphoblastoid cell lines. CRISPR mediated editing validates the causal effect of this variant on both protein length and IAV infection. Furthermore, these 57 putative causal sQTLs are linked to over 100 GWAS traits, including many variants associated with autoimmune diseases. CONCLUSIONS: Our work provides a catalog of causal sQTL with direct splicing impacts, providing causal mechanistic insights from genotype to disease susceptibility.",
+   "short_name": "GB_Wang_2026_IntegratingSingleCellSqtl",
+   "score": 1.116,
+   "p_pick": 0.425,
+   "match_terms": [
+    "sc/spatial method"
+   ]
+  },
+  {
+   "id": "10.1038_s41467-026-75283-3",
+   "doi": "10.1038/s41467-026-75283-3",
+   "url": "https://doi.org/10.1038/s41467-026-75283-3",
+   "title": "An enzyme-specific protein language model for catalytic property prediction",
+   "authors": [
+    "Chong Wang",
+    "Mengyao Li",
+    "Shaolei Geng",
+    "Weidong Li",
+    "Xuezhi Zhou",
+    "Yu Guang Wang",
+    "Yi Yu",
+    "Tianyun Wang",
+    "Yiqing Shen"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-07-17",
+   "type": "published",
+   "abstract": "Enzymes drive cellular metabolism, yet predicting catalytic properties from amino acid sequences remains challenging. Existing protein language models (PLMs) provide powerful general-purpose representations but are often inefficient for high-throughput screening and insufficiently adapted to enzyme-specific tasks. Here, we propose EnzGFM, an enzyme-specific PLM based on a Mamba-Transformer hybrid architecture with hierarchical pre-training to capture enzyme-specific patterns. Across enzyme property prediction benchmarks, EnzGFM consistently outperforms Transformer-based PLMs with 2-5-fold acceleration, achieving relative improvements of 16.67% in kinetic parameter prediction, 15.69% in enzyme-reaction mapping, 13.19% in EC number classification, and 20.04% in mutation effect assessment. Building on EnzGFM, we develop EnzGFM-Agent, an enzyme-focused agentic pipeline. Experimental validation further suggests that EnzGFM-Agent can enrich beneficial variants within small candidate pools. Together, these results demonstrate that EnzGFM captures enzyme-specific sequence-function patterns, while EnzGFM-Agent translates these predictions into experimentally actionable candidates and can help reduce wet-lab screening burden for practical enzyme engineering.",
+   "short_name": "NC_Wang_2026_EnzymeSpecificProteinLanguage",
+   "score": 1.098,
+   "p_pick": 0.421,
+   "match_terms": [
+    "agentic ai"
+   ]
+  },
+  {
+   "id": "10.1101_2025.10.14.682427",
+   "doi": "10.1101/2025.10.14.682427",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.10.14.682427v2",
+   "title": "Stellar quality control for single-cell image-based profiling with coSMicQC",
+   "authors": [
+    "J. Tomkinson",
+    "D.  Bunten",
+    "G. P.  Way"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-23",
+   "type": "preprint",
+   "abstract": "Over the past twenty years, high-content imaging has transformed our ability to measure cell phenotypes. The need to bioinformatically process these phenotypes led to the development of a research field called image-based profiling. However, because the standard image-based profiling approach involves averaging data, single-cell quality control (QC) has been historically ignored. The conventional approach of aggregating single cells into bulk profiles conserves computational resources and reduces, but does not completely remove, the impact of low-quality single cells. As software scalability improves, researchers are increasingly turning to single-cell image-based profiling to reveal important signals of phenotypic heterogeneity. Therefore, this evolution toward single cells compels single-cell QC standards to ensure that observed morphology differences are driven by biology and not technical interference. We address these challenges with coSMicQC (Single cell Morphology Quality Control), a reproducible Python package with comprehensive tutorials that supports systematic, human-in-the-loop filtering of low-quality single cells. CoSMicQC integrates seamlessly into standard image-based profiling protocols, providing an interactive, Jupyter-compatible user interface to set thresholds and flag technical outliers. Applied to four real-world datasets, coSMicQC achieves data-quality gains comparable to labor-intensive manual annotation, at a fraction of the effort. We show how coSMicQC optimizes assay conditions, outperforms the alternative outlier detector PyOD at single-cell phenotype classification, detects mycoplasma contamination, and rescues lead compounds in a large-scale drug screen that would otherwise have been missed. Overall, coSMicQC is a reliable, scalable method for removing technical outliers, reducing noise, and strengthening image-based profiling insights.",
+   "short_name": "Preprint_Tomkinson_2026_StellarQualityControlSingle",
+   "score": 1.084,
+   "p_pick": 0.417,
+   "match_terms": [
+    "sc/spatial method"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1101_2025.07.10.664265",
+   "doi": "10.1101/2025.07.10.664265",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.07.10.664265v2",
+   "title": "Transplant-Agents: A Multi-Agent Artificial Intelligence Framework for Reproducibility Assessment of Post-Transplant Risk Prediction and Rejection Biomarkers",
+   "authors": [
+    "S. Ding",
+    "S.  Bhattacharya",
+    "M. M.  Sarwal",
+    "M.  Sirota",
+    "A.  Butte"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-14",
+   "type": "preprint",
+   "abstract": "Reproducible biomarker identification and transplant rejection risk prediction remain fundamental yet unsolved challenges in transplantation medicine. Traditional approaches rely on hypothesis-driven analyses and domain expertise, limiting scalability and generalizability across diverse populations. We introduce Transplant-Agents, a data-driven multi-agent AI framework integrating large language models (LLMs) with machine learning algorithms for automated biomarker identification and rejection risk prediction. Agents interact through structured, iterative dialogue governed by predefined rules and criteria, converging on optimal biomarker sets reproducible across multiple iterations. We evaluated three multicenter clinical trial transplant datasets from ImmPort, comprising 683 patients across kidney, liver, and heart transplant cohorts. Transplant-Agents achieve AUROC scores of 0.93, 0.88, and 0.88. Feature importance analysis further confirms the stability, interpretability and potential generalizability of identified biomarkers. This work demonstrates that AI-agent frameworks can reliably reproduce established transplant biomarkers while enabling transparent, validated, and standardized risk prediction pipelines.",
+   "short_name": "Preprint_Ding_2026_TransplantAgentsMultiAgent",
+   "score": 1.059,
+   "p_pick": 0.411,
+   "match_terms": [
+    "multi-agent"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1038_s41586-026-10689-z",
+   "doi": "10.1038/s41586-026-10689-z",
+   "url": "https://doi.org/10.1038/s41586-026-10689-z",
+   "title": "Universal cell embedding provides a foundation model for cell biology",
+   "authors": [
+    "Yanay Rosen",
+    "Yusuf Roohani",
+    "Ayush Agrawal",
+    "Leon Samotorcan",
+    "Stephen R. Quake",
+    "Jure Leskovec"
+   ],
+   "venue": "Nature",
+   "venue_name": "Nature",
+   "journal": "Nature",
+   "date": "2026-07-08",
+   "type": "published",
+   "abstract": "Developing a universal representation space for cells that encompasses the tremendous molecular diversity of cell types across species would be transformative for cell biology. Recent work using single-cell transcriptomic approaches to create molecular definitions of cell types in the form of cell atlases has provided the necessary data for such an endeavour1-3. Here we present the universal cell embedding (UCE) foundation model. UCE was trained on a large corpus of cell data using self-supervision, creating a unified biological latent space that can represent cells across diverse tissues and species. This latent space captures important biological variation despite the presence of experimental noise. UCE's universality means that new cells can be embedded with no data labelling, model training or fine-tuning. We used UCE to create the Integrated Mega-scale Atlas, embedding 36 million cells, with more than 1,000 uniquely named cell types, from hundreds of experiments, dozens of tissues and eight species. We gain insights into the organization of cell types and tissues within the space. UCE's embedding space exhibits emergent behaviour, identifying biology that it was never trained for, such as identifying developmental lineages and embedding data from species that were not included in the training set. Overall, by enabling a universal representation for every cell state and type, UCE is a valuable tool for analysis, annotation and hypothesis generation over single-cell data.",
+   "short_name": "Nature_Rosen_2026_UniversalCellEmbeddingProvides",
+   "score": 0.95,
+   "p_pick": 0.386,
+   "match_terms": [
+    "foundation model"
+   ]
+  },
+  {
+   "id": "10.1371_journal.pcbi.1014366",
+   "doi": "10.1371/journal.pcbi.1014366",
+   "url": "https://doi.org/10.1371/journal.pcbi.1014366",
+   "title": "AgentBasedModeling.jl: A tool for stochastic simulation of structured population dynamics",
+   "authors": [
+    "Paul Piho",
+    "Philipp Thomas"
+   ],
+   "venue": "PLOSCompBiol",
+   "venue_name": "PLOS Computational Biology",
+   "journal": "PLOSCB",
+   "date": "2026-07-29",
+   "type": "published",
+   "abstract": "Agent-based modeling is a powerful approach for understanding cellular systems. Yet, many existing frameworks treat cell-level and population behaviors separately, overlooking their interplay. We present AgentBasedModeling.jl, a Julia package for simulating stochastic, continuous-time agent-based models that integrate intracellular processes with population dynamics. In our stochastic framework, agents evolve according to general continuous-time jump-diffusion dynamics and interact via continuous-rate jump processes. It supports flexible specification of the underlying measure-valued process of intracellular reaction networks and cell growth, capturing events such as cell division, death, intercellular communication, and environmental interactions. We demonstrate the use of the package by validating it on models of stochastic gene expression in growing cells and providing new insights into cell-cell communication and stochastic phage infection. Our tool provides a flexible and efficient platform for exploring how single-cell stochasticity drives emergent population-level behaviors in structured biological systems.",
+   "short_name": "PLOSCB_Piho_2026_AgentbasedmodelingJlToolStochastic",
+   "score": 0.864,
+   "p_pick": 0.368,
+   "match_terms": [
+    "sc tool/benchmark"
+   ]
+  },
+  {
+   "id": "10.64898_2026.07.01.735754",
+   "doi": "10.64898/2026.07.01.735754",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735754v1",
+   "title": "Deciphering the Tumor Microenvironment: An Integrated Single-Cell RNA-Seq and AI Framework for Novel Biomarker and Therapeutic Target Discovery in Melanoma",
+   "authors": [
+    "R. Ostwal",
+    "E.  Natarajan"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-05",
+   "type": "preprint",
+   "abstract": "BackgroundMelanoma represents a highly immunogenic and therapeutically challenging malignancy. The complex cellular ecosystem of the tumor microenvironment (TME) acts as a critical driver of immune evasion, patient prognosis, and treatment resistance. Traditional bulk sequencing often fails to resolve these high-resolution intercellular dynamics. This investigation presents an end-to-end explainable machine learning and network biology framework designed to deconstruct TME single-cell heterogeneity, discover novel candidate biomarkers, and map actionable cell-cell communication networks. MethodologyHigh-quality single-cell RNA sequencing (scRNA-seq) expression data from melanoma lesions (GSE115978) were processed using a multi-phase computational workflow. Following cellular filtration, library size normalisation, and highly variable gene (HVG) selection, cells were partitioned using unsupervised Leiden clustering and annotated via signature gene scoring matrix methods (Wolf et al., 2018; Traag et al., 2019). An optimal gradient-boosted tree ensemble classifier (XGBoost) was constructed for cross-compartment biomarker screening (Chen & Guestrin, 2016), interpreted using SHAP (SHapley Additive exPlanations) values (Lundberg & Lee, 2017), and augmented with a PyTorch deep autoencoder. Downstream systems analyses included biological pathway enrichment via gseapy (Kuleshov et al., 2016), ligand-receptor communication mapping via LIANA (Efremova et al., 2020; Dimitrov et al., 2022), and Pearson co-expression network profiling. Cross-cohort validation was conducted on an independent melanoma cohort (GSE72056) (Tirosh et al., 2016b), and prognostic utility was clinically validated using empirical patient survival data from the TCGA-SKCM cohort (TCGA Research Network, 2015; Davidson-Pilon, 2019). ResultsUnsupervised Leiden clustering partitioned the cellular atlas into seven major structural and immunological compartments: Melanoma/Tumor, T-Cells, B-Cells, Macrophages, NK Cells, Endothelial cells, and Cancer-Associated Fibroblasts (CAFs). The trained XGBoost model prioritized CD79A, MLANA, LYZ, MFAP4, and CDH5 as top candidate biomarkers across distinct microenvironmental niches. SHAP explainability analysis confirmed MLANA and S100B as key positive predictors of tumor cell identity, while highlighting a bidirectional distribution for B2M linked to antigen presentation downregulation. Functional enrichment mapped Coagulation and Epithelial-Mesenchymal Transition (EMT) as highly dysregulated pathways driving the malignant state. Cell-cell communication profiling inferred highly significant SERPINE1 signalling axes to LRP1 and PLAUR receptors. SPARC was identified as the central co-expression hub regulator. Cross-cohort screening in GSE72056 confirmed biomarker stability across independent patient profiles. Empirical clinical survival validation within the TCGA-SKCM cohort (n=314) demonstrated that heightened expression of CD79A correlates with a statistically significant survival advantage (Log-Rank p = 4.4202 x 10-3), extending median overall survival from 26.7 months to 44.8 months. ConclusionThis computational pipeline systematically resolves TME heterogeneity, revealing a robust biomarker signature centred on CD79A and MLANA, alongside SERPINE1-driven immune-stromal crosstalk. The discovery of the protective prognostic role of CD79A links single-cell immune networks directly to clinical patient outcomes, providing a reproducible roadmap for anti-tumour immune engagement and immunotherapeutic stratification.",
+   "short_name": "Preprint_Ostwal_2026_DecipheringTumorMicroenvironmentInte",
+   "score": 0.846,
+   "p_pick": 0.364,
+   "match_terms": [
+    "sc/spatial method"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.07.28.741173",
+   "doi": "10.64898/2026.07.28.741173",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.28.741173v1",
+   "title": "An organ-resolved rat FFPE phosphoproteome map enables directional kinase activity inference",
+   "authors": [
+    "E. M. Humphries",
+    "M.  Schliemann",
+    "N.  O'Sullivan",
+    "P.  Hains",
+    "P. J.  Robinson",
+    "B.  Küster"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-31",
+   "type": "preprint",
+   "abstract": "Formalin-fixed paraffin-embedded (FFPE) tissue is the dominant clinical pathology resource yet whether it faithfully preserves organ signalling biology and supports directional regulatory analysis remains unquantified. We generated a phosphoproteome map from eight healthy rat organs, separating preservation effects from biological variation. Using mass spectrometry, we quantified 54,710 phosphosites on 5,994 proteins across receptors, kinase cascades and nuclear regulators. Organ-specific phosphosite signatures matched known physiological and proliferative states. Paired antagonistic phosphosites converted into \"activating-minus-inhibitory\" indices that quantified net tissue-specific pathway activity, while a \"kinase-by-organ activity\" matrix resolved functional hierarchies. Joint analysis with an external fresh-frozen phosphoproteome dataset yielded 58,631 phosphosites total, recovering 86% of the 28,888 sites detected in the frozen dataset. Organ identity explained over 92% of the total variance after batch correction, versus under 0.5% for preservation method. Per-organ phosphosite intensities agreed closely between preservation modes except in brain. This establishes that archived pathology tissue supports biologically faithful phosphoproteome analysis at organ, pathway, and site resolution, providing a framework for retrospective signalling studies in clinical archives. Graphical Abstract O_FIG O_LINKSMALLFIG WIDTH=200 HEIGHT=105 SRC=\"FIGDIR/small/741173v1_ufig1.gif\" ALT=\"Figure 1\"> View larger version (44K): org.highwire.dtl.DTLVardef@191c1a2org.highwire.dtl.DTLVardef@3f8d21org.highwire.dtl.DTLVardef@4a8525org.highwire.dtl.DTLVardef@6b4b91_HPS_FORMAT_FIGEXP M_FIG C_FIG",
+   "short_name": "Preprint_Humphries_2026_OrganResolvedRatFfpe",
+   "score": -0.251,
+   "p_pick": 0.36,
+   "match_terms": [
+    "sc tool/benchmark"
+   ],
+   "biorxiv_category": "systems biology"
+  },
+  {
+   "id": "10.64898_2026.07.20.739063",
+   "doi": "10.64898/2026.07.20.739063",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.07.20.739063v1",
+   "title": "MGM2 as a Unified Foundation Model for Microbiome World Exploration",
+   "authors": [
+    "H. Zhang",
+    "Y.  Zhang",
+    "Y.  Qi",
+    "T.  Liu",
+    "R.  Yang",
+    "K.  Ning"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-22",
+   "type": "preprint",
+   "abstract": "Microbial communities sustain ecosystems and influence host health, yet connecting their molecular diversity to responses under intervention remains difficult. Here we introduce MGM2, a multimodal foundation model integrating DNA language-model representations of microbial sequences, quantitative abundances and sample descriptions. After pretraining on 1.8 million microbiomes, its frozen representations achieved a mean macro-AUROC of 0.91 on later MGnify projects absent from pretraining. These representations also supported fecal microbiota transplantation outcome prediction, recovering 68% of observed high-change taxa. Adding molecular structures enabled prediction of drug effects in nested five-fold evaluation, while measured perturbed states informed subsequent recovery. To interpret the learned representations, sparse decomposition resolved taxonomic, ecological and abundance-related features. Together, these results show how a shared representation of molecular identity and community context connects large-scale microbiome learning to the prediction and interpretation of community change.",
+   "short_name": "Preprint_Zhang_2026_Mgm2UnifiedFoundationModel",
+   "score": 0.643,
+   "p_pick": 0.36,
+   "match_terms": [
+    "foundation model"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.64898_2026.05.11.723319",
+   "doi": "10.64898/2026.05.11.723319",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.05.11.723319v3",
+   "title": "MechAInistic: An LLM-guided Multi-Agent System for Reasoning over Genome-Scale Constraint-Based Metabolic Models",
+   "authors": [
+    "J. Loecker",
+    "N.  Pujara",
+    "W.  Bryant",
+    "B. L.  Puniya",
+    "P.  Packrisamy",
+    "A. A.  Hamed",
+    "T.  Helikar"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-14",
+   "type": "preprint",
+   "abstract": "LLM agents are increasingly used for scientific reasoning, but their fluent-sounding outputs can diverge from verifiable computational evidence, limiting their reliability for biomedical hypothesis generation. We developed MechAInistic, a multi-agent system in which an independently configured Reviewer agent supervises a planning Architect agent at each stage of the workflow, with all reasoning grounded in executable mechanistic-model analyses rather than language-model text alone. The Reviewer scores plans and intermediate results against pre-specified rubrics and triggers re-planning or re-execution when scores fall below threshold, producing an auditable chain from a natural-language question to model-derived evidence and cited literature. We instantiate the system over paired constraint-based metabolic models using COBRApy, supporting pathway comparison, perturbation analysis, drug-target exploration, and literature interpretation across healthy and disease states. We evaluated MechAInistic on two immune-cell therapeutic hypothesis-generation tasks. For rheumatoid arthritis versus healthy naive B-cell models, it identified mitochondrial metabolic rewiring and nominated Devimistat/CPI-613 as an investigational OGDH-centered hypothesis. For multiple sclerosis CD4+ Th17 versus healthy models, it identified NADP-dependent isocitrate dehydrogenase as a candidate target and proposed ivosidenib, with vorasidenib as a mechanistically complementary alternative. Comparator analyses against general-purpose LLM systems showed that plausible biological narratives can lack auditable model grounding, whereas MechAInistic preserves the computational reasoning path from prompt to result. GRAPHICAL ABSTRACT O_FIG O_LINKSMALLFIG WIDTH=200 HEIGHT=83 SRC=\"FIGDIR/small/723319v4_ufig1.gif\" ALT=\"Figure 1\"> View larger version (19K): org.highwire.dtl.DTLVardef@4e591eorg.highwire.dtl.DTLVardef@1bceee3org.highwire.dtl.DTLVardef@e7a0f4org.highwire.dtl.DTLVardef@f80b3a_HPS_FORMAT_FIGEXP M_FIG C_FIG",
+   "short_name": "Preprint_Loecker_2026_MechainisticLlmGuidedMulti",
+   "score": 0.691,
+   "p_pick": 0.36,
+   "match_terms": [
+    "llm agent",
+    "multi-agent"
+   ],
+   "biorxiv_category": "systems biology"
+  },
+  {
+   "id": "10.64898_2026.02.20.707076",
+   "doi": "10.64898/2026.02.20.707076",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.02.20.707076v2",
+   "title": "CellAwareGNN: Single-Cell Enhanced Knowledge Graph Foundation Model for Drug Indication Prediction",
+   "authors": [
+    "X. Zhang",
+    "E.  Jeong",
+    "C.  Yan",
+    "Y.  Feng",
+    "L.  Lyu",
+    "X.  Guo",
+    "Y.  Chen"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-13",
+   "type": "preprint",
+   "abstract": "Graph foundation models have emerged as powerful tools for drug repurposing by enabling the prediction of novel drug-disease indications from large biomedical knowledge graphs. A representative example is TxGNN, which was previously developed and trained on PrimeKG, a comprehensive biomedical knowledge graph covering over 17,000 diseases. While TxGNN demonstrates strong performance, existing biomedical knowledge graphs largely lack fine-grained, cell-type-specific expression context. This limits their ability to capture disease mechanisms driven by dysregulated cellular programs, such as immune cell-specific pathways in autoimmune diseases. Moreover, prior evaluations typically test only randomly selected subsets of diseases, leaving many diseases unexamined and limiting conclusions about model performance across the full disease spectrum. To address these limitations, we first update PrimeKG to PrimeKG-U by incorporating expanded and curated biomedical knowledge and then develop TxGNN-U as a stronger graph-based baseline. Building on this foundation, we introduce CellAwareGNN, a graph foundation model that integrates single-cell genomics into PrimeKG-U. We construct a single-cell-enhanced knowledge graph, scPrimeKG, by incorporating cell-type-specific gene expression signatures from the OneK1K dataset, expanding PrimeKG from approximately 8.1 million edges and 129k nodes to over 14 million edges and 147k nodes. CellAwareGNN is pre-trained on all relation types in scPrimeKG and evaluated on drug indication prediction with explicit coverage of all diseases in the knowledge graph. CellAwareGNN consistently outperforms TxGNN and TxGNN-U. For drug indication prediction, CellAwareGNN achieves an AUPRC of 0.826, representing a 1.2% improvement over TxGNN-U (0.816) and a 3.4% improvement over TxGNN (0.799). Notably, for autoimmune diseases, CellAwareGNN attains an AUPRC of 0.864, improving by 2.0% over TxGNN-U (0.847) and 6.0% over TxGNN (0.815). Importantly, CellAwareGNN prioritizes promising repurposing candidates, including Ocrelizumab for Pemphigus via CD20-expressing B cells, Methotrexate for Pemphigus through DHFR and ATIC activity in T and B cells, and Rosiglitazone for Rheumatoid Arthritis through PPAR-{gamma} activation. These results demonstrate the value of incorporating cell-type-specific expression context to improve both predictive performance and biological interpretability in graph-based drug repurposing. CCS ConceptsO_LIApplied computing [->] Health informatics; Bioinformatics; C_LIO_LIComputing methodologies [->] Knowledge representation and reasoning; Neural networks. C_LI ACM Reference FormatXinmeng Zhang, Eugene Jeong, Chao Yan, Yubo Feng, Linshuoshuo Lyu, Xingyi Guo, and You Chen. 2026. CellAwareGNN: Single-Cell Enhanced Knowledge Graph Foundation Model for Drug Indication Prediction. In Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD 2026), August 9-13, 2026, Jeju Island, Republic of Korea. ACM, New York, NY, USA, 12 pages. https://doi.org/10.1145/3770855.3819012",
+   "short_name": "Preprint_Zhang_2026_CellawaregnnSingleCellEnhanced",
+   "score": 0.801,
+   "p_pick": 0.36,
+   "match_terms": [
+    "foundation model"
+   ],
+   "biorxiv_category": "bioinformatics"
+  },
+  {
+   "id": "10.1038_s41467-026-74501-2",
+   "doi": "10.1038/s41467-026-74501-2",
+   "url": "https://doi.org/10.1038/s41467-026-74501-2",
+   "title": "Empowering clinical trial design with agentic intelligence and real-world data",
+   "authors": [
+    "Haoyang Li",
+    "Weishen Pan",
+    "Suraj Rajendran",
+    "Chengxi Zang",
+    "Fei Wang"
+   ],
+   "venue": "NatCommun",
+   "venue_name": "Nature Communications",
+   "journal": "NC",
+   "date": "2026-07-07",
+   "type": "published",
+   "abstract": "Clinical trial design (CTD) is a time-consuming process that requires substantial domain expertise. Large-scale real-world data (RWD), such as electronic health records (EHR), encodes practice-based evidence that is of tremendous value to CTD. In recent years, many machine learning methods have been developed to extract such real-world evidence (RWE) from the RWD to inform CTD, but they still need to be communicated with the domain experts extensively in an iterative manner to be further refined and ultimately useful. In this paper, we introduce EmulatRx, an agentic framework that derives RWE for helping with CTD. Through the iterative conversation and analysis across agents with different roles, EmulatRx can autonomously refine trial protocols and finally generate a robust report containing insights that inform better CTD. We applied EmulatRx on the CTD process for both acute diseases (e.g., septic shock, acute heart failure, acute pulmonary edema, and acute kidney injury) using the MIMIC-IV data and chronic diseases (e.g., Alzheimer's disease and Parkinson's disease) using the INSIGHT Network across five New York City health systems. The results demonstrate EmulatRx's capabilities in facilitating and accelerating the CTD process.",
+   "short_name": "NC_Li_2026_EmpoweringClinicalTrialDesign",
+   "score": -0.223,
+   "p_pick": 0.36,
+   "match_terms": [
+    "agentic ai"
+   ]
+  },
+  {
+   "id": "10.1093_bioinformatics_btag282",
+   "doi": "10.1093/bioinformatics/btag282",
+   "url": "https://doi.org/10.1093/bioinformatics/btag282",
+   "title": "The 2026 ISCB Overton Prize Award—Dr Marinka Zitnik",
+   "authors": [
+    "Mallory L Wiper"
+   ],
+   "venue": "Bioinformatics",
+   "venue_name": "Bioinformatics",
+   "journal": "Bioinfo",
+   "date": "2026-07-01",
+   "type": "published",
+   "abstract": "The International Society for Computational Biology (ISCB) is pleased to present this year’s Overton Prize to Dr Marinka Zitnik, in recognition of her significant contributions to computational biology through the development of foundational AI methods to accelerate biomedical discovery. Dr Zitnik will receive her award at the 34th Intelligent Systems for Molecular Biology (ISMB) conference in Washington, D.C., this July. From a young age, Dr Marinka Zitnik had what she called “a very systematic way of problem solving,” rooted in her love of math, logic, and computer science—topics she pursued not just at school but at home too, where her hobbies included playing chess and solving logic puzzles with her parents. Though she was interested in math and logic, Zitnik’s career aspiration was to become a medical doctor. However, this aspiration changed when she learned about the emerging field of computational biology, a field combining computation with biological and medical data. Excited by the prospect of building tools that generated real hypotheses for wet lab researchers and that had a tangible impact beyond her own work, she opted to pursue computational biology as a way to combine her skills in math and computer science to systematically solve real-world problems in biology and medicine. It was Dr Blaz Zupan’s introductory course on computational biology that truly set her on her way. Soon after taking the course, she was working in Zupan’s lab as an undergraduate researcher, where she had the opportunity to collaborate with scientists at the Baylor College of Medicine to identify key genes driving resistance responses to bacterial infection in social amoebas. This collaboration allowed her to see the larger impact of the algorithms and models developed by computational biologists, cementing her desire to pursue computational biology as her focal field of research. Two mentors stand out in Zitnik’s mind as being most influential to her academic career. First was Blaz Zupan, responsible for introducing Zitnik to computational biology. What’s more, by bringing her onto a project to collaborate with researchers from Baylor College, Zupan provided Zitnik with her first opportunity to see how computational methods could be applied to questions in other fields. Zitnik also named her postdoc advisor at Stanford, Jure Leskovec, as a highly influential mentor. Something she remembers fondly about Leskovec is his can-do attitude and unwavering support of her research ideas—especially since no one else in his lab at that time was working on biological questions. Under Leskovec, Zitnik learned how best to critically assess cutting-edge AI models developed for non-biological data and, through consideration of necessary additional features, properly adapt them to a biological context. Beyond advising Zitnik in technical skills, Leskovec provided invaluable guidance on making the transition from postdoc to independent researcher. He advised her on what steps to take to set up her own lab and how best to help junior researchers become great scientists. Zitnik said that Leskovec taught her “how to become an effective mentor, an effective teacher, and an effective communicator in science”; all skills she continues to draw on as a mentor and PI in her own right. The support and openness to new ideas that Zitnik saw modeled by her mentors have shaped her own mentoring philosophy. Above all, Zitnik describes herself as a cheerleader for her students. A part of this, too, is helping her students navigate the research process, steering them away from common pitfalls and mistakes while encouraging their pursuit of ambitious ideas. As their cheerleader, Zitnik sees it as her responsibility to create opportunities for her students, whether that’s through facilitating research collaborations, supporting their applications for fellowships and internships, or helping them design research projects that best align with their strengths. Her goal is to foster her students’ growth as independent researchers, helping to position them as stand-out scientists who consistently make unique contributions to their areas of research. Zitnik also encourages an environment of collaboration within her research group, where everyone is encouraged to share ideas, engage in discussion, and contribute to the critical assessment of what projects to pursue. Rather than forcing a research direction, her group works together to identify projects and directions that will have the most meaningful impact. Relative to her time as a student, the questions she’s asking with her research pursuits might be different, but Zitnik’s core motivation for research—her innate curiosity and excitement about discovery—hasn’t changed. She remains driven by the magical moment of discovery when a researcher uncovers something new and, for a brief moment, is the only person who knows it. What has changed for Zitnik’s research is that, as a PI, there’s a greater scope and responsibility to consider. Instead of focusing on individual projects, she now must think about the broader direction of her lab, identifying research directions that will be relevant in at least the next five years—which can be difficult, especially in the fast-moving field of AI research. Zitnik works to balance long-term vision with short-term actionable plans for projects within her lab, a forward-looking perspective she didn’t always need to consider. A recent shift in Zitnik’s research has been driven by the advances of AI scientists—large language model-powered systems designed to collaborate with human researchers, biologists, and clinicians. Based on these AI scientist models, Ayush Nori, a post-graduate student in Zitnik’s lab, developed an AI model called Proton to generate predictions for three neurological diseases: Parkinson’s disease, bipolar disorder, and Alzheimer’s disease. The predictions were validated through experimentation across molecular, organoid, and clinical systems, resulting in changes expressing functional improvement. Current research in Zitnik’s lab is continuing to explore the utility of AI scientists as collaborators who can use scientific tools, query experimental and clinical data, and generate and refine hypotheses. Her lab has been dialing in on therapeutic reasoning, with most of the current projects focused on developing AI models that can help with drug discovery and repurposing, motivated by the number of rare diseases that currently lack effective treatments. She is also keenly interested in using AI to model molecules and molecular interactions with the goal of accelerating the nomination of new targets and the design of chemical compounds against them. For Zitnik, the implications are clear: “In addition to disease diagnosis, disease treatment is where AI models could provide tremendous value to help humanity.” Zitnik said she’s incredibly honored to be the 2026 Overton Prize winner, joining a community of fantastic researchers she has long admired. She also emphasized that her receipt of this award is not an individual achievement, crediting her mentors for their support, guidance, and openness to new research directions. She expressed equal gratitude for her students, whose work, creativity, and belief in and support of her research vision—especially during her early years as a PI—have been instrumental to her contributions to the computational biology community. None declared. None declared.",
+   "short_name": "Bioinfo_Wiper_2026_2026IscbOvertonPrize",
+   "score": 0.118,
+   "p_pick": 0.36,
+   "match_terms": [
+    "ai scientist"
+   ]
+  },
+  {
+   "id": "10.1101_2025.11.14.687149",
+   "doi": "10.1101/2025.11.14.687149",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.11.14.687149v2",
+   "title": "Morphological profiling of all human and mouse miRNAs in 24M cells",
+   "authors": [
+    "J. Wagner",
+    "C. L.  Smillie",
+    "T. M.  Sirey",
+    "A.  Khamseh",
+    "C. P.  Ponting",
+    "S. V.  Beentjes"
+   ],
+   "venue": "Preprint",
+   "venue_name": "bioRxiv",
+   "journal": "Preprint",
+   "date": "2026-07-01",
+   "type": "preprint",
+   "abstract": "MicroRNAs (miRNAs) are post-transcriptional regulators of gene expression whose contributions to cell biology remain underexplored. Here, we used Cell Painting to quantify the morphological effect of 2,565 human and 1,900 mouse miRNA mimics on 24 million cells across five cell lines. To do so, we developed a novel single-cell morphological profiling analysis framework, involving stringent batch correction, feature selection, and hit calling. With this, we discovered that 9% of human and 15% of mouse miRNA mimics significantly alter cell morphology in at least one cell line. Eighteen miRNAs caused significant changes in multiple cell lines, including eight orthologous miRNAs that altered morphology in both human and mouse cells. Among the replicating miRNAs were human and mouse miR-155-5p, which affected morphology in at least one replicate of four cell lines. As expected, miRNAs with identical seed sequences induced more similar morphological changes than miRNAs with different seeds. Also, morphological changes were associated with cytotoxicity and annotation confidence. This comprehensive single-cell morphological resource will help elucidate the cellular functions of human and mouse miRNAs.",
+   "short_name": "Preprint_Wagner_2026_MorphologicalProfilingAllHuman",
+   "score": 0.277,
+   "p_pick": 0.36,
+   "match_terms": [
+    "sc/spatial method"
+   ],
+   "biorxiv_category": "genomics"
+  }
+ ],
+ "added": {},
+ "added_papers": {}
+}
