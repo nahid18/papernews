@@ -44,3 +44,8 @@ python -m http.server -d site 8000
 ```
 
 In local static preview (`http.server`), likes/tags/added papers automatically fall back to `localStorage`.
+
+## Attribution
+
+Inspired by [statgenpapers/statgenpapers.github.io](https://github.com/statgenpapers/statgenpapers.github.io) ([StatGenPapers](https://statgenpapers.github.io/)), whose MIT-licensed design, `potion-base-32M` + logistic regression scoring pipeline, and monthly statistical genetics lists inspired this project.
+
