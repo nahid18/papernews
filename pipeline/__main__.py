@@ -48,16 +48,17 @@ def _idx_to_ym(idx: int) -> str:
 
 
 def expand_months(specs: list[str]) -> list[str]:
-    """Expand '2026-01..2026-10', '2026-01,2026-02', or '2026-11' into sorted unique YYYY-MM strings."""
+    """Expand '2026-01:2026-10', '2026-01..2026-10', '2026-01,2026-02', or '2026-11' into sorted unique YYYY-MM strings."""
     out: list[str] = []
     for raw in specs:
         for part in re.split(r"[\s,]+", raw.strip()):
             if not part:
                 continue
-            if ".." in part:
-                a, b = part.split("..", 1)
+            sep = ":" if ":" in part else (".." if ".." in part else "")
+            if sep:
+                a, b = part.split(sep, 1)
                 if not (MONTH_RE.fullmatch(a) and MONTH_RE.fullmatch(b)):
-                    raise ValueError(f"Invalid month range '{part}', expected YYYY-MM..YYYY-MM")
+                    raise ValueError(f"Invalid month range '{part}', expected YYYY-MM:YYYY-MM")
                 ia, ib = _ym_to_idx(a), _ym_to_idx(b)
                 if ia > ib:
                     raise ValueError(f"Month range '{part}' is reversed")

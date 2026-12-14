@@ -130,5 +130,6 @@ def test_score_feed_surfaces_perturb_seq_and_filters_offtopic():
 def test_expand_months():
     from pipeline.__main__ import expand_months
 
+    assert expand_months(["2026-01:2026-03"]) == ["2026-01", "2026-02", "2026-03"]
     assert expand_months(["2026-01..2026-03"]) == ["2026-01", "2026-02", "2026-03"]
     assert expand_months(["2026-05, 2026-02", "2026-02"]) == ["2026-02", "2026-05"]

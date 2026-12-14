@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       month:
-        description: "Month(s) to build: YYYY-MM, comma list, or range like 2026-01..2026-10 (empty = default)"
+        description: "Month or range (e.g. 2026-01:2026-10)"
         required: false
 
 permissions:
