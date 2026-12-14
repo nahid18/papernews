@@ -1,0 +1,90 @@
+name: Update PaperNews feeds
+
+# Runs every Sunday at 09:15 UTC (and on the 9th of each month to finalize the previous month),
+# plus manual runs anytime from the Actions tab.
+# Cloudflare Pages automatically rebuilds & deploys whenever `site/data/` changes on `main`.
+on:
+  schedule:
+    - cron: "15 9 * * 0"
+    - cron: "30 9 9 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Specific month to build, YYYY-MM (leave empty for default: prev if needed + current)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-feeds
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Restore rolling embedding pools (training branch, if present)
+        continue-on-error: true
+        run: |
+          if git ls-remote --exit-code --heads origin training >/dev/null 2>&1; then
+            git fetch origin training --depth=1
+            mkdir -p data/pools
+            git archive origin/training | tar -x -C data/pools
+          fi
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-potion-base-32M-v1
+
+      - name: Sync StatGen & build custom feeds
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+          PAPERNEWS_EXPORT_URL: ${{ secrets.PAPERNEWS_EXPORT_URL }}
+          PAPERNEWS_WRITE_KEY: ${{ secrets.PAPERNEWS_WRITE_KEY }}
+          MONTH: ${{ inputs.month }}
+        run: |
+          uv sync --locked || uv sync
+          uv run pytest -q
+          if [ -n "$MONTH" ]; then
+            uv run python -m pipeline --month "$MONTH"
+          else
+            uv run python -m pipeline
+          fi
+
+      - name: Commit updated site/data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+          else
+            git commit -m "Update feeds ($(date -u +%Y-%m-%d))"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Keep last 12 months of pools on branch training
+        run: |
+          if [ -d data/pools ] && ls data/pools/20??-??.npz >/dev/null 2>&1; then
+            cd data/pools
+            ls 20??-??.npz | sort | head -n -12 | xargs -r rm -f
+            git init -q
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -q --orphan training
+            git add 20??-??.npz
+            git commit -q -m "Pools ($(ls 20??-??.npz | head -1 | cut -c1-7)..$(ls 20??-??.npz | tail -1 | cut -c1-7))"
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            git push -q -f origin training:training
+          fi

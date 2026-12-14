@@ -1,0 +1,269 @@
+# PaperNews feeds & shared sources configuration.
+# Edit, commit, and push — the GitHub Action picks up changes automatically.
+
+[shared]
+# OpenAlex work types kept from journals
+work_types = ["article", "review", "letter", "preprint"]
+
+# Drop non-research items (title regexes, case-insensitive)
+junk_title = [
+  "^author correction",
+  "^publisher correction",
+  "^correction(?=\\s*(:|to\\b|$))",
+  "^erratum",
+  "^retraction",
+  "^expression of concern",
+  "^this month in",
+  "^in this issue",
+  "^news\\b",
+  "^editorial\\b",
+  "^reply to\\b",
+  "^corrigendum",
+  "^research highlight",
+  "^news & views",
+  "^meeting report",
+]
+
+# Drop Nature news/careers DOIs (10.1038/d...)
+junk_doi = ["^10\\.1038/d\\d"]
+
+# bioRxiv categories fetched into the shared preprint pool (no arXiv!)
+biorxiv_categories = [
+  "bioinformatics",
+  "genomics",
+  "systems biology",
+  "genetics",
+  "cell biology",
+]
+
+# Shared peer-reviewed journals fetched once from OpenAlex by ISSN
+[[shared.journals]]
+key = "Nature"
+name = "Nature"
+abbr = "Nature"
+issn = "0028-0836"
+
+[[shared.journals]]
+key = "NatMethods"
+name = "Nature Methods"
+abbr = "NMeth"
+issn = "1548-7091"
+
+[[shared.journals]]
+key = "NatBiotech"
+name = "Nature Biotechnology"
+abbr = "NBT"
+issn = "1087-0156"
+
+[[shared.journals]]
+key = "NG"
+name = "Nature Genetics"
+abbr = "NG"
+issn = "1061-4036"
+
+[[shared.journals]]
+key = "NatCompSci"
+name = "Nature Computational Science"
+abbr = "NCS"
+issn = "2662-8457"
+may_be_empty = true
+
+[[shared.journals]]
+key = "NatCommun"
+name = "Nature Communications"
+abbr = "NC"
+issn = "2041-1723"
+
+[[shared.journals]]
+key = "Cell"
+name = "Cell"
+abbr = "Cell"
+issn = "0092-8674"
+
+[[shared.journals]]
+key = "CellSyst"
+name = "Cell Systems"
+abbr = "CellSyst"
+issn = "2405-4712"
+may_be_empty = true
+
+[[shared.journals]]
+key = "CG"
+name = "Cell Genomics"
+abbr = "CG"
+issn = "2666-979X"
+may_be_empty = true
+
+[[shared.journals]]
+key = "MolCell"
+name = "Molecular Cell"
+abbr = "MolCell"
+issn = "1097-2765"
+
+[[shared.journals]]
+key = "Science"
+name = "Science"
+abbr = "Science"
+issn = "0036-8075"
+
+[[shared.journals]]
+key = "GenomeBiol"
+name = "Genome Biology"
+abbr = "GB"
+issn = "1474-760X"
+
+[[shared.journals]]
+key = "GenomeRes"
+name = "Genome Research"
+abbr = "GR"
+issn = "1088-9051"
+may_be_empty = true
+
+[[shared.journals]]
+key = "Bioinformatics"
+name = "Bioinformatics"
+abbr = "Bioinfo"
+issn = "1367-4803"
+
+[[shared.journals]]
+key = "PLOSCompBiol"
+name = "PLOS Computational Biology"
+abbr = "PLOSCB"
+issn = "1553-734X"
+
+[[shared.journals]]
+key = "NAR"
+name = "Nucleic Acids Research"
+abbr = "NAR"
+issn = "0305-1048"
+
+# =====================================================================
+# Feed definitions
+# =====================================================================
+
+[[feeds]]
+id = "statgen"
+name = "StatGen"
+full_name = "Statistical Genetics"
+description = "Synced directly from StatGenPapers (statistical genetics monthly shortlist)."
+mode = "sync_statgen"
+upstream_repo = "statgenpapers/statgenpapers.github.io"
+accent = "#2355d8"
+
+[[feeds]]
+id = "funcgen"
+name = "Functional Genomics"
+full_name = "Functional Genomics & Perturbation Biology"
+description = "Perturb-seq, CROP-seq, CRISPR screens, gene programs, gene regulatory networks, and perturbation modeling."
+mode = "custom"
+accent = "#0f766e"
+min_pick_chance = 0.30
+max_papers = 45
+biorxiv_categories = ["genomics", "systems biology", "genetics", "bioinformatics", "cell biology"]
+journals = ["Nature", "NatMethods", "NatBiotech", "NG", "NatCommun", "Cell", "CellSyst", "CG", "MolCell", "Science", "GenomeBiol", "GenomeRes"]
+
+# Guaranteed watch-terms: [badge_label, regex] — papers matching these always surface with a clean tag
+must_match = [
+  ["perturb-seq", "\\bperturb[-\\s]?seq\\b"],
+  ["crop-seq", "\\bcrop[-\\s]?seq\\b"],
+  ["eccite-seq", "\\beccite[-\\s]?seq\\b"],
+  ["tap-seq", "\\btap[-\\s]?seq\\b"],
+  ["direct-seq", "\\bdirect[-\\s]?seq\\b"],
+  ["sci-plex", "\\bsci[-\\s]?plex\\b"],
+  ["perturb-atac", "\\bperturb[-\\s]?atac\\b"],
+  ["crispri screen", "\\bcrispri\\s+screen"],
+  ["crispra screen", "\\bcrispra\\s+screen"],
+  ["sc-crispr screen", "\\bsingle[-\\s]cell\\s+crispr\\s+screen"],
+  ["gene programs", "\\bgene\\s+programs?\\b"],
+  ["perturbation model", "\\bperturbation\\s+(atlas|response|prediction|model|map)"],
+  ["virtual cell", "\\bvirtual\\s+cell\\b"],
+  ["optical screen", "\\boptical\\s+pooled\\s+screen"],
+]
+
+# Soft boost terms (helpful signal without forcing inclusion)
+boost_terms = [
+  "\\btranscriptional\\s+programs?\\b",
+  "\\bcrispri\\b",
+  "\\bcrispra\\b",
+  "\\bcrispr\\s+screen",
+  "\\bgene\\s+regulatory\\s+network",
+  "\\bcombinatorial\\s+perturbation",
+  "\\benhancer[-\\s]gene\\b",
+  "\\bcis[-\\s]regulatory\\b",
+  "\\bbase\\s+editing\\s+screen",
+  "\\bprime\\s+editing\\s+screen",
+  "\\bdeep\\s+mutational\\s+scan",
+  "\\bmassively\\s+parallel\\s+reporter",
+  "\\bmpra\\b",
+  "\\bco[-\\s]essentiality\\b",
+  "\\bgenetic\\s+interaction\\s+map",
+]
+
+# Cold-start semantic anchors (used until >= 15 personal likes/adds exist for this feed)
+positive_anchors = [
+  "Perturb-seq and CROP-seq single-cell CRISPR perturbation screening to map gene programs, transcriptional modules, and causal gene regulatory networks across thousands of genetic perturbations.",
+  "Genome-scale CRISPRi and CRISPRa screens coupled with single-cell RNA-seq or ATAC-seq to dissect enhancer-gene links, cis-regulatory elements, and non-coding variant function.",
+  "Computational models and virtual cell foundation models predicting transcriptional responses to genetic and chemical perturbations, combinatorial CRISPR perturbations, and cellular state transitions.",
+  "Discovery of coordinated gene expression programs, transcription factor regulatory circuits, and context-dependent regulatory modules using functional genomics and pooled perturbation assays.",
+  "Optical pooled screening, massively parallel reporter assays (MPRA), and deep mutational scanning to systematically characterize functional consequences of genetic variants and regulatory elements.",
+]
+
+negative_anchors = [
+  "Clinical randomized controlled trial evaluating patient survival, adverse drug events, hospital readmission, and surgical treatment outcomes in cohort patients.",
+  "Phylogenetic ecology, species biodiversity, conservation biology, climate change impacts on wildlife habitats, and agricultural crop yield field trials.",
+  "Organic chemical synthesis, metal-organic catalysts, crystal structure diffraction, polymer materials engineering, and quantum battery electrochemistry.",
+  "Microscopy optics hardware design, cryo-EM electron detector physics, and structural X-ray crystallography of bacterial membrane enzymes.",
+]
+
+[[feeds]]
+id = "compbio"
+name = "CompBio & Bioinfo"
+full_name = "Computational Biology & Bioinformatics"
+description = "Computational methods, algorithms, single-cell and spatial tools, statistical models, and machine learning for biology."
+mode = "custom"
+accent = "#7c3aed"
+min_pick_chance = 0.30
+max_papers = 45
+biorxiv_categories = ["bioinformatics", "genomics", "systems biology", "genetics"]
+journals = ["NatMethods", "NatBiotech", "NatCompSci", "Bioinformatics", "GenomeBiol", "GenomeRes", "CellSyst", "PLOSCompBiol", "NAR", "NatCommun", "CG", "Nature", "Science", "Cell"]
+
+must_match = [
+  ["foundation model", "\\bfoundation\\s+model\\b.{0,40}\\b(single[-\\s]cell|genom|transcriptom|dna|rna|cell)\\b"],
+  ["sc/spatial method", "\\b(single[-\\s]cell|spatial\\s+transcriptomics).{0,40}\\b(algorithm|method|framework|benchmark|package|software)\\b"],
+  ["sc tool/benchmark", "\\b(differential\\s+expression|batch\\s+correction|trajectory\\s+inference|cell[-\\s]cell\\s+communication|deconvolution|imputation).{0,40}\\b(method|model|tool|benchmark)\\b"],
+  ["vae", "\\bvariational\\s+autoencoder\\b.{0,40}\\b(single[-\\s]cell|transcriptom|genom|multi[-\\s]?omic)\\b"],
+  ["optimal transport", "\\boptimal\\s+transport\\b.{0,40}\\b(single[-\\s]cell|spatial|trajectory|cell)\\b"],
+]
+
+boost_terms = [
+  "\\bwe\\s+(present|introduce|develop|propose)\\b",
+  "\\bopen[-\\s]source\\b",
+  "\\bgithub\\.com\\b",
+  "\\bbenchmark(ing)?\\b",
+  "\\bscalable\\b",
+  "\\bprobabilistic\\s+model\\b",
+  "\\bbayesian\\b",
+  "\\bdeep\\s+learning\\b",
+  "\\bgraph\\s+neural\\s+network\\b",
+  "\\btransformer\\b",
+  "\\bmulti[-\\s]?omic(s)?\\s+integration\\b",
+  "\\bspatial\\s+transcriptomics\\b",
+  "\\blong[-\\s]read\\b",
+  "\\bpangenome\\b",
+  "\\bsingle[-\\s]cell\\b",
+]
+
+positive_anchors = [
+  "A new computational biology and bioinformatics method, statistical model, or open-source software algorithm for analyzing single-cell RNA-seq, single-cell ATAC-seq, and multimodal omics data.",
+  "Machine learning, deep learning, variational autoencoders, optimal transport, and foundation models for spatial transcriptomics, trajectory inference, cell state representation, and multi-omics integration.",
+  "Systematic benchmarking and statistical evaluation of bioinformatics pipelines, alignment algorithms, variant callers, genome assembly, pangenome graphs, and RNA velocity methods.",
+  "Scalable Bayesian and probabilistic inference algorithms for high-dimensional genomics, latent factor modeling, non-negative matrix factorization, gene expression deconvolution, and causal inference.",
+  "Sequence-to-function deep learning models predicting chromatin accessibility, splicing, transcription factor binding, and gene expression from DNA sequence.",
+]
+
+negative_anchors = [
+  "Clinical case report, randomized trial, patient survival outcomes, epidemiology survey, and hospital cohort retrospective clinical study.",
+  "Wet-lab molecular mechanism of mouse embryo development, immunohistochemistry staining, knockout mouse phenotype, and behavioral neuroscience electrophysiology.",
+  "Wildlife ecology, marine biodiversity, paleontology fossil discovery, plant taxonomy, and agricultural soil microbiome field experiment.",
+  "Quantum physics, astrophysics, astronomy, solid-state materials science, battery chemistry, and organic catalysis synthesis.",
+]

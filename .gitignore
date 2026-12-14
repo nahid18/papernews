@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.wrangler/
+node_modules/
+data/pools/
+.env
+.dev.vars

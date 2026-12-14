@@ -1,0 +1,32 @@
+{
+ "feeds": [
+  {
+   "id": "statgen",
+   "name": "StatGen",
+   "full_name": "Statistical Genetics",
+   "description": "Synced directly from StatGenPapers (statistical genetics monthly shortlist).",
+   "mode": "sync_statgen",
+   "accent": "#2355d8",
+   "upstream_repo": "statgenpapers/statgenpapers.github.io"
+  },
+  {
+   "id": "funcgen",
+   "name": "Functional Genomics",
+   "full_name": "Functional Genomics & Perturbation Biology",
+   "description": "Perturb-seq, CROP-seq, CRISPR screens, gene programs, gene regulatory networks, and perturbation modeling.",
+   "mode": "custom",
+   "accent": "#0f766e",
+   "upstream_repo": ""
+  },
+  {
+   "id": "compbio",
+   "name": "CompBio & Bioinfo",
+   "full_name": "Computational Biology & Bioinformatics",
+   "description": "Computational methods, algorithms, single-cell and spatial tools, statistical models, and machine learning for biology.",
+   "mode": "custom",
+   "accent": "#7c3aed",
+   "upstream_repo": ""
+  }
+ ],
+ "updated": "2026-12-14"
+}

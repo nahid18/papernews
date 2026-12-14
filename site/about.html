@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · PaperNews</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-top">
+    <h1 class="brand"><a class="home" href="./"><b>PaperNews</b></a></h1>
+    <div class="links"><a href="./">← back to feeds</a></div>
+  </div>
+</header>
+
+<main class="prose">
+  <h2>About PaperNews</h2>
+  <p>PaperNews is a personal, zero-cost, Hacker News–style multi-feed paper reader hosted on Cloudflare Pages and updated automatically via GitHub Actions.</p>
+
+  <h2>Feeds</h2>
+  <ol>
+    <li><strong>StatGen</strong> — Synced directly from <a href="https://statgenpapers.github.io/" target="_blank" rel="noopener noreferrer">StatGenPapers</a> (MIT-licensed upstream lists, scores, and community additions).</li>
+    <li><strong>Functional Genomics</strong> — Perturb-seq, CROP-seq, ECCITE-seq, CRISPRi/a screens, gene programs, GRNs, and perturbation modeling from bioRxiv + major journals via OpenAlex.</li>
+    <li><strong>CompBio &amp; Bioinfo</strong> — Computational biology and bioinformatics methods, single-cell/spatial algorithms, statistical/ML models, and benchmarks from bioRxiv + methods journals.</li>
+  </ol>
+
+  <h2>How Scoring Works</h2>
+  <ol>
+    <li>Every week (Sunday) and on the 9th of each month, GitHub Actions fetches bioRxiv preprints (no arXiv) and configured peer-reviewed journals from OpenAlex once into a shared pool.</li>
+    <li>Each paper's title and abstract is embedded into 512 dimensions using <a href="https://huggingface.co/minishlab/potion-base-32M" target="_blank" rel="noopener noreferrer">potion-base-32M</a> (<code>model2vec</code>).</li>
+    <li><strong>Cold start:</strong> Before you have 15 saved papers in a feed, scoring combines semantic similarity to curated domain anchors with explicit watch-term guarantees (such as <code>perturb-seq</code>, <code>crop-seq</code>, and <code>gene programs</code>).</li>
+    <li><strong>Personalized mode:</strong> Once you save 15+ papers (▲) in a feed, the pipeline automatically switches to a calibrated class-balanced logistic regression trained on your saved papers across the last 12 months of pools.</li>
+  </ol>
+
+  <h2>Keyboard Shortcuts</h2>
+  <ul>
+    <li><code>1</code>, <code>2</code>, <code>3</code> — Switch between feeds</li>
+    <li><code>/</code> — Open search</li>
+    <li><code>Esc</code> — Close open panels</li>
+  </ul>
+</main>
+
+<footer>
+  <a href="./">feeds</a>
+  <span class="sep">·</span>
+  <a href="https://github.com/nahid18/papernews" target="_blank" rel="noopener noreferrer">github</a>
+</footer>
+</body>
+</html>
