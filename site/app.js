@@ -220,18 +220,23 @@ function applyAccent(feedObj) {
 
 function renderFeedTabs() {
   const nav = $("#feed-tabs");
-  nav.innerHTML = "";
-  for (const f of ctx.feeds) {
-    const a = document.createElement("a");
-    a.href = `?feed=${encodeURIComponent(f.id)}`;
-    a.className = "feed-tab" + (f.id === ctx.feed ? " active" : "");
-    a.textContent = f.name;
-    a.title = f.full_name || f.name;
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      selectFeed(f.id);
-    });
-    nav.append(a);
+  if (!nav.children.length) {
+    for (const f of ctx.feeds) {
+      const a = document.createElement("a");
+      a.href = `?feed=${encodeURIComponent(f.id)}`;
+      a.dataset.feed = f.id;
+      a.className = "feed-tab";
+      a.textContent = f.name;
+      a.title = f.full_name || f.name;
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        selectFeed(f.id);
+      });
+      nav.append(a);
+    }
+  }
+  for (const a of nav.children) {
+    a.classList.toggle("active", a.dataset.feed === ctx.feed);
   }
 }
 
@@ -271,12 +276,19 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
   const listEl = $("#list");
   const emptyEl = $("#empty-msg");
   const tpl = $("#row-tpl");
-  listEl.innerHTML = "";
 
   const ordered = sortPapers(papers);
   currentRendered = ordered;
 
+  // Fetch any needed tags.tsv BEFORE touching the DOM to avoid empty-list flash
+  const tagsMapCache = new Map();
+  if (ordered.length) {
+    const uniqueFeeds = [...new Set(ordered.map((p) => p._feed))];
+    await Promise.all(uniqueFeeds.map(async (f) => tagsMapCache.set(f, await getFeedTagsTsv(f))));
+  }
+
   if (!ordered.length) {
+    listEl.replaceChildren();
     emptyEl.hidden = false;
     emptyEl.textContent = ctx.viewMode === "saved"
       ? "No saved papers in this feed yet. Click ▲ on any paper to save it and train your feed."
@@ -284,11 +296,6 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
     return;
   }
   emptyEl.hidden = true;
-
-  const tagsMapCache = new Map();
-  for (const f of new Set(ordered.map((p) => p._feed))) {
-    tagsMapCache.set(f, await getFeedTagsTsv(f));
-  }
 
   const frag = document.createDocumentFragment();
   for (const p of ordered) {
@@ -402,7 +409,7 @@ async function renderList(papers, { showFeedBadge = false } = {}) {
 
     frag.append(node);
   }
-  listEl.append(frag);
+  listEl.replaceChildren(frag);
 }
 
 function updateSavedBadge() {
@@ -503,31 +510,54 @@ function refreshCurrentView() {
   return renderMonthView();
 }
 
+let feedSwitchSeq = 0;
+
 async function selectFeed(feedId, desiredMonth = null) {
-  ctx.feed = feedId;
+  const seq = ++feedSwitchSeq;
   const fObj = ctx.feedMap.get(feedId);
+
+  // Immediately update active tab styling so click feels instant
+  ctx.feed = feedId;
   applyAccent(fObj);
   renderFeedTabs();
   document.title = `${fObj?.name || feedId} · PaperNews`;
+  updateSavedBadge();
 
+  // Fetch index & month data BEFORE swapping select options or list DOM
   const months = await getFeedIndex(feedId);
+  if (seq !== feedSwitchSeq) return;
+
+  const targetMonth = (desiredMonth && months.includes(desiredMonth))
+    ? desiredMonth
+    : (months[months.length - 1] || new Date().toISOString().slice(0, 7));
+
+  await getMonthData(feedId, targetMonth);
+  if (seq !== feedSwitchSeq) return;
+
   const sel = $("#month-select");
-  sel.innerHTML = "";
+  const opts = document.createDocumentFragment();
   for (const m of [...months].reverse()) {
     const opt = document.createElement("option");
     opt.value = m;
     opt.textContent = m.replace("-", "/");
-    sel.append(opt);
+    opts.append(opt);
   }
-
-  if (desiredMonth && months.includes(desiredMonth)) {
-    ctx.month = desiredMonth;
-  } else {
-    ctx.month = months[months.length - 1] || new Date().toISOString().slice(0, 7);
-  }
+  sel.replaceChildren(opts);
+  ctx.month = targetMonth;
   sel.value = ctx.month;
-  updateSavedBadge();
+
   await renderMonthView();
+}
+
+function prefetchOtherFeeds() {
+  for (const f of ctx.feeds) {
+    if (f.id === ctx.feed) continue;
+    getFeedIndex(f.id).then((months) => {
+      const latest = months[months.length - 1];
+      if (latest) getMonthData(f.id, latest);
+      getFeedTagsTsv(f.id);
+    }, () => {});
+  }
 }
 
 function buildTsv(papers) {
@@ -760,6 +790,7 @@ async function init() {
   const initialFeed = ctx.feedMap.has(q.get("feed")) ? q.get("feed") : (ctx.feeds[0]?.id || "funcgen");
   const initialMonth = q.get("month");
   await selectFeed(initialFeed, initialMonth);
+  prefetchOtherFeeds();
 }
 
 init().catch((err) => {

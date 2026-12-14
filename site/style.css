@@ -37,6 +37,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { scrollbar-gutter: stable; overflow-y: scroll; }
 
 body {
   margin: 0;
@@ -111,7 +112,8 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
 
 .feed-tab {
   font-size: var(--fs-meta);
-  padding: .22rem .6rem;
+  font-weight: 500;
+  padding: .22rem .65rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -127,7 +129,6 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  font-weight: 600;
 }
 
 .bar-sub {
@@ -153,6 +154,8 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
 #month-select {
   font-size: var(--fs-meta);
   padding: .12rem .35rem;
+  min-width: 5.5rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .panel {
@@ -328,7 +331,9 @@ form button[type="submit"]:hover { background: var(--accent-soft); }
 .pick {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: .3rem;
+  min-width: 3.4rem;
   font-size: var(--fs-meta);
   font-variant-numeric: tabular-nums;
   color: var(--muted);
