@@ -49,3 +49,7 @@ In local static preview (`http.server`), likes/tags/added papers automatically f
 
 Inspired by [statgenpapers/statgenpapers.github.io](https://github.com/statgenpapers/statgenpapers.github.io) ([StatGenPapers](https://statgenpapers.github.io/)), whose MIT-licensed design, `potion-base-32M` + logistic regression scoring pipeline, and monthly statistical genetics lists inspired this project.
 
+## License
+
+Released under the [MIT License](LICENSE).
+

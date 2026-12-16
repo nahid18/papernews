@@ -114,6 +114,10 @@ def _fresh(path: Path) -> bool:
     return path.exists() and (time.time() - path.stat().st_mtime) < CACHE_DAYS * 86400
 
 
+def _redact_secrets(text: str) -> str:
+    return re.sub(r"(?i)(api_key|token|authorization)=([^&\s'\"]+)", r"\1=[REDACTED]", text)
+
+
 def _get_json(url: str, params: dict | None = None, tries: int = 5) -> dict:
     cache_path: Path | None = None
     if HTTP_CACHE:
@@ -135,13 +139,13 @@ def _get_json(url: str, params: dict | None = None, tries: int = 5) -> dict:
                     tmp.write_text(json.dumps(data), encoding="utf-8")
                     os.replace(tmp, cache_path)
                 return data
-            last_err = f"HTTP {r.status_code}: {r.text[:200]}"
+            last_err = f"HTTP {r.status_code}: {_redact_secrets(r.text[:200])}"
             if r.status_code in (400, 401, 403, 404):
                 break
         except requests.RequestException as exc:
-            last_err = repr(exc)
+            last_err = _redact_secrets(repr(exc))
         time.sleep(min(2**attempt, 16))
-    raise RuntimeError(f"GET failed for {url}: {last_err}")
+    raise RuntimeError(f"GET failed for {_redact_secrets(url)}: {last_err}")
 
 
 def fetch_biorxiv(start: date, end: date, categories: set[str]) -> list[Paper]:
